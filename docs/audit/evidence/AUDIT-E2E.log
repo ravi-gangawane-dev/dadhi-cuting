@@ -1,0 +1,8 @@
+npm error Missing script: "test:e2e"
+npm error
+npm error Did you mean this?
+npm error   npm run test:db # run the "test:db" package script
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: C:\Users\ravig\AppData\Local\npm-cache\_logs\2026-12-18T20_43_51_766Z-debug-0.log

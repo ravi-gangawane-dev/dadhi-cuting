@@ -3,7 +3,6 @@ import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
-import { IconComponent } from '../icon/icon.component';
 import { TranslationService } from '../../../core/services/translation.service';
 import { UiStateService } from '../../../core/services/ui-state.service';
 import { FeatureAccessService } from '../../../core/services/feature-access.service';
@@ -11,7 +10,7 @@ import { FeatureAccessService } from '../../../core/services/feature-access.serv
 @Component({
   selector: 'app-bottom-navigation',
   standalone: true,
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink],
   templateUrl: './bottom-navigation.component.html',
   styleUrl: './bottom-navigation.component.scss',
 })

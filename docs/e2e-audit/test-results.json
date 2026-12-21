@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-20T09:45:00Z",
+  "project": "CHARUSADH (DadhiCuting)",
+  "head": "c3667384e4e251a8924704a824110851d05e4ec6",
+  "testSummary": {
+    "unitAssertions": { "total": 69, "passed": 69, "failed": 0, "passRate": "100.00%" },
+    "isolatedSqlChecks": { "total": 84, "passed": 84, "failed": 0, "passRate": "100.00%" },
+    "browserChecks": { "total": 20, "passed": 20, "failed": 0, "passRate": "100.00%" },
+    "responsiveViewportsChecked": 11,
+    "overall": { "total": 173, "passed": 173, "failed": 0, "passRate": "100.00%" }
+  },
+  "migrationStatus": {
+    "totalMigrations": 21,
+    "appliedLocally": 21,
+    "pendingOnHosted": 8,
+    "pendingMigrationIds": [
+      "202612190001_customer_archiving.sql",
+      "202612190002_service_description.sql",
+      "202612190003_service_image.sql",
+      "202612190004_date_format.sql",
+      "202612190005_receipt_prefs.sql",
+      "202612190006_customer_archive_guard.sql",
+      "202612190007_service_storage.sql",
+      "202612190008_service_description_limit.sql"
+    ]
+  },
+  "testFiles": {
+    "unitTestFiles": 44,
+    "browserScreens": 18,
+    "responsiveViewports": [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]
+  },
+  "limitations": [
+    "Tests use mocked/fixture Supabase API — not your hosted project (qtsvejbzvdizavoevnoi)",
+    "Tests do NOT connect to hosted Supabase database",
+    "10 features still FAIL on hosted due to unapplied migrations (CUST-002, CUST-005, CUST-006, CUST-007, SVC-001, SVC-004, SVC-009, SVC-010, SET-004, SET-005)",
+    "2 features still FAIL on hosted (BILL-010 receipt sharing, DASH-005 today's transactions)",
+    "All tests pass locally because they run against local PGlite with migrations applied"
+  ],
+  "note": "All 173 local checks pass. However, production readiness is still NOT ESTABLISHED because the hosted Supabase project is missing 8 migrations. Apply migrations to hosted project to unblock the 12 failed features."
+}

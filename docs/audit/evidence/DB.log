@@ -1,0 +1,94 @@
+Command: npm run test:db
+Started: 2026-12-18T17:59:20.068Z
+
+> dadhi-cuting@0.0.0 test:db
+> node scripts/test-database.mjs
+
+Migration applied: 202610240001_core.sql
+Migration applied: 202610240002_operations.sql
+Migration applied: 202610240003_storage.sql
+Migration applied: 202610240004_integrity.sql
+Migration applied: 202610240005_onboarding.sql
+Migration applied: 202610240006_corrections.sql
+Migration applied: 202610240007_mobile_login.sql
+Migration applied: 202610250001_platform_rbac.sql
+Migration applied: 202610250002_feature_flags.sql
+Migration applied: 202610250003_platform_admin_verdict_rpc.sql
+Migration applied: 202610250004_owner_role_additions.sql
+Migration applied: 202610250005_feature_state_scope.sql
+Migration applied: 202610250006_staff_permissions.sql
+PASS owner CRUD and server-calculated discounted invoice
+PASS service-entry retry is idempotent
+PASS idempotency rejects changed invoice payload
+PASS invalid item rolls back entire invoice
+PASS direct financial inserts and total edits denied
+PASS partial payment and repeated tap yield one receipt
+PASS overpayment and negative payment denied
+PASS missing receipt confirmation denied
+PASS split receipt transaction completes remaining balance
+PASS report uses exact revenue, receipts, and expenses
+PASS NaN amounts and null RPC payloads rejected
+PASS appointment overlap rejected without rejecting adjacent bookings
+PASS receipt reversal restores the outstanding balance
+PASS unpaid invoice voids, paid invoice is protected
+PASS appointment can be rescheduled and deleted with audit
+PASS expense can be deleted on an open day
+PASS receptionist cannot void financial documents
+PASS own profile editable without role escalation or identity changes
+PASS owner cannot self-assign memberships or provision another salon
+PASS cross-salon SELECT returns no rows
+PASS cross-salon mutations and RPC denied
+PASS cross-salon foreign key rejected
+PASS receptionist cannot manage staff, expenses or close days
+PASS employee reads only linked work and cannot collect payments
+PASS private storage tenant isolation
+PASS other salon cannot read private files or notifications
+PASS closing calculates cash and variance on server
+PASS duplicate closing and late expense mutations rejected
+PASS closed day blocks receipt reversal and expense deletion
+PASS audit and notifications are server generated
+PASS self-service onboarding creates one owner salon
+PASS onboarding rejects signed-out callers
+PASS mobile sign-in resolves the account email for signed-out callers
+PASS one mobile number belongs to one account
+PASS flag registry reports implemented and planned features
+PASS non platform-admin cannot set flags, overrides or read platform audit
+PASS suspended member sees nothing and cannot escape by onboarding
+PASS accountant reads financial records but cannot mutate anything
+PASS owner restores and suspends staff through the audited RPC
+PASS owner cannot suspend an owner membership or grant platform-ish roles
+PASS owner re-roles staff inside the allowed set
+PASS non-owner cannot manage memberships
+PASS service-role bootstraps the platform admin list, browsers cannot
+PASS platform admin exists with cross-salon inspect rights and no owner powers
+PASS admin verdict RPC lives in the public schema for the browser
+PASS platform-admin self-onboarding is blocked
+PASS platform admin manages registry lifecycle with audit
+PASS salon entitlement overrides cannot exceed platform availability
+PASS disabling a salon entitlement is enforced by policies and RPCs
+PASS owner observes (not controls) a disabled feature
+PASS payments flag gates receipt recording; re-enabling restores it
+PASS platform audit records every privileged change
+PASS lifecycle day-lock still governs closing after flag changes
+PASS self-onboarding stays available by default (platform-controlled flag seeded enabled)
+PASS super admin can switch self-onboarding off centrally
+PASS a disabled lifecycle fails closed too
+PASS restoring the flag re-enables self-onboarding
+PASS a member sees the full feature state of the salon they belong to
+PASS a stranger cannot probe another salon feature state
+PASS a platform admin still reads any salon feature state
+PASS employee cannot create service entries without a capability grant
+PASS employee cannot read customer records without a grant
+PASS owner grants record_services to the employee
+PASS unknown capability rejected
+PASS owner membership cannot receive grants
+PASS owner grant is audited
+PASS granted employee creates a service entry
+PASS granted employee can read the customers needed to record visits
+PASS granted employee still cannot manage staff accounts
+PASS staff cannot write capability rows directly
+PASS owner revokes the capability
+PASS revoked employee loses the added access again
+72 database integration checks passed (isolated PGlite PostgreSQL, mocked Auth/Storage schemas).
+
+Exit code: 0

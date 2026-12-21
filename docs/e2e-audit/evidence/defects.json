@@ -1,0 +1,805 @@
+[
+  {
+    "id": "BUG-DEPLOY-001",
+    "title": "Hosted schema is eight migrations behind the current frontend",
+    "severity": "HIGH",
+    "priority": "P1",
+    "featureIds": [
+      "CUST-002",
+      "CUST-005",
+      "CUST-006",
+      "CUST-007",
+      "SVC-001",
+      "SVC-004",
+      "SVC-009",
+      "SVC-010",
+      "SET-005",
+      "SET-008"
+    ],
+    "module": "Customer Management; Service Management; Application Settings",
+    "route": "/customers; /customers/:id; /catalog/services; /settings; /settings/salon",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Hosted SELECT contracts fail: customers.active, services.description/image_url and salons.date_format/receipt_preferences are absent. Customer list requests return HTTP 400. Local implementations pass isolated tests; hosted writes were not attempted. Service/settings failures are schema-contract failures, not observed mutation responses.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/core/data-access/salon-data.service.ts:75",
+      "src/app/core/services/salon-store.service.ts:720",
+      "supabase/migrations/202612190001_customer_archiving.sql:1"
+    ],
+    "evidence": [
+      "evidence/live-tests.json",
+      "evidence/hosted-schema.json"
+    ],
+    "fix": "Review and apply all eight pending migrations to dedicated staging, then test compatibility and rollback/backup before an authorized production release.",
+    "regressionImpact": "Customer listing; Customer archiving; Customer search; Pagination; Service creation; Service editing; Service description; Service image; Date format configuration; Receipt preferences",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-RECEIPT-001",
+    "title": "Receipt counts unpaid balance as received money",
+    "severity": "HIGH",
+    "priority": "P1",
+    "featureIds": [
+      "BILL-003",
+      "BILL-007",
+      "BILL-011",
+      "PAY-007",
+      "DUE-004"
+    ],
+    "module": "Billing and Invoice Management; Payment Management; Pending Payment Management",
+    "route": "/payments; /payments/collect; /receipts/:id; /payments; /payments/collect; /payments",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Synthetic invoice INR 200, actual cash received INR 50: receipt incorrectly shows Paid INR 200 and Balance INR 0. Pending INR 150 is a display-only payment row included in the sum. Database corruption is not demonstrated.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/payments/receipt/receipt.component.ts:130",
+      "src/app/core/services/salon-store.service.ts:908",
+      "src/app/core/data-access/salon-mappers.ts:184"
+    ],
+    "evidence": [
+      "evidence/receipt-tests.json",
+      "evidence/receipt/RECEIPT-PARTIAL.png",
+      "evidence/receipt/RECEIPT-trace.zip"
+    ],
+    "fix": "Sum actual non-voided receipts only; keep outstanding rows separate. Assert unpaid, partial, split, full and reversed receipts agree with database totals.",
+    "regressionImpact": "Invoice details; Accurate final totals; Receipt generation; Payment history; Remaining balance calculation",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-ROLE-001",
+    "title": "Frontend denies an employee granted record_services",
+    "severity": "HIGH",
+    "priority": "P1",
+    "featureIds": [
+      "ROLE-006",
+      "ROLE-007",
+      "ROLE-008"
+    ],
+    "module": "Authentication and Authorization",
+    "route": "protected routes; /employees/:id",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Database capability grant passes isolated SQL; browser role guard redirects the granted employee from /services/new to /dashboard. Component canOperate also restricts by role. No privilege escalation was observed.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/app.routes.ts:67",
+      "src/app/core/services/salon-store.service.ts:87"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Resolve route and component access from the same server-enforced capabilities; test grant, revoke, refresh and direct navigation for every role.",
+    "regressionImpact": "Permission management; Route-level authorization; Component-level authorization",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-TOOLING-001",
+    "title": "Dependency audit flags the development build chain",
+    "severity": "HIGH",
+    "priority": "P1",
+    "featureIds": [],
+    "module": "Cross-cutting quality",
+    "route": "Build / global UI",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "npm audit reports seven affected packages: four critical and three moderate, including a shared Vite root advisory. npm audit --omit=dev reports zero. These package counts are not seven independent product vulnerabilities; exposure/exploitability was not tested.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "package.json:43"
+    ],
+    "evidence": [
+      "evidence/logs/DEPS.log",
+      "evidence/logs/DEPS-PROD.log"
+    ],
+    "fix": "Review the current evidence and remediate the specific quality gap; rerun relevant suites.",
+    "regressionImpact": "Cross-cutting release quality",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-LANGUAGE-001",
+    "title": "Language toggle resets and translation coverage is incomplete",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "SET-003",
+      "SET-009"
+    ],
+    "module": "Application Settings",
+    "route": "/settings; /settings/salon",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Marathi can be selected but reload restores salon default; multiple feature templates contain English literals. Business-setting persistence is a separate operation.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/core/services/salon-store.service.ts:245",
+      "src/app/features/settings/settings.component.ts:193",
+      "src/app/features/dashboard/dashboard.component.html:44"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Persist the agreed user/salon language preference, translate all required screens and test reload plus Marathi layout.",
+    "regressionImpact": "Marathi language; Settings persistence",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-SETTINGS-001",
+    "title": "Language shortcut opens salon profile",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "SET-007"
+    ],
+    "module": "Application Settings",
+    "route": "/settings; /settings/salon",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Language shortcut routes to /settings/salon instead of the language controls. Other settings controls render.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/settings/settings.component.ts:60"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Point the shortcut at the correct accessible language control and verify navigation.",
+    "regressionImpact": "User preferences",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-POS-001",
+    "title": "POS cannot enter quantities greater than one",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "POS-007",
+      "BILL-005"
+    ],
+    "module": "POS / Quick Service Entry; Billing and Invoice Management",
+    "route": "/services/new; /payments; /payments/collect",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Database supports quantity, but UI has no quantity control and service-entry payload sets quantity: 1. Unit quantity billing works in isolated workflows.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/core/services/salon-store.service.ts:481"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Add validated quantity controls and propagate quantities through preview, discount, persisted items and receipt; test boundaries and historical prices.",
+    "regressionImpact": "Quantity management; Quantity calculation",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-POS-002",
+    "title": "POS has no new-customer creation flow",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "POS-003"
+    ],
+    "module": "POS / Quick Service Entry",
+    "route": "/services/new",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "POS selector offers walk-in and existing customers only. Separate customer creation does not fulfill in-POS creation.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/services/add-service/add-service.component.html:1"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Provide an in-POS customer creation flow that preserves the bill draft, validates contact information and selects the persisted customer.",
+    "regressionImpact": "New customer creation",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-EMP-001",
+    "title": "Employee pagination is absent",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "EMP-010"
+    ],
+    "module": "Employee Management",
+    "route": "/employees; /employees/:id",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Employee list has no paging controls; broad store loading is not user-facing pagination.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/employees/employees-list/employees-list.component.html:1"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Implement bounded server paging with stable ordering and search/filter reset; verify multiple pages.",
+    "regressionImpact": "Pagination",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-EXP-001",
+    "title": "Expense text search is absent",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "EXP-011"
+    ],
+    "module": "Expense Management",
+    "route": "/expenses; /expenses/new",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Expense date/category filters exist but no text search is available.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/expenses/expenses-list/expenses-list.component.html:1"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Add text search with filter composition and clear empty/error states.",
+    "regressionImpact": "Expense search",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-BILL-001",
+    "title": "Invoice search excludes identifiers and card filter is absent",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "BILL-009",
+      "BILL-010"
+    ],
+    "module": "Billing and Invoice Management",
+    "route": "/payments; /payments/collect",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Search matches customer, employee and reference, not invoice ID. Method filters contain all/cash/upi/pending, not card.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/payments/payments-list/payments-list.component.ts:23"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Include canonical/display invoice IDs in search and all recorded methods in filters; test split and pending entries.",
+    "regressionImpact": "Invoice search; Invoice filtering",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-SHARE-001",
+    "title": "Shared receipt URL requires staff login",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "BILL-012"
+    ],
+    "module": "Billing and Invoice Management",
+    "route": "/payments; /payments/collect; /receipts/:id",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Share copies the current authenticated receipt URL. A signed-out recipient is redirected to login; on localhost it is also not remotely reachable. No public data leak is observed.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/payments/receipt/receipt.component.ts:98",
+      "src/app/app.routes.ts:128"
+    ],
+    "evidence": [
+      "evidence/receipt-tests.json",
+      "evidence/receipt/RECEIPT-PARTIAL.png",
+      "evidence/receipt/RECEIPT-trace.zip"
+    ],
+    "fix": "Provide an authorized shareable receipt artifact or an explicitly designed secure recipient flow; do not remove authentication from the staff route.",
+    "regressionImpact": "Receipt sharing",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-CUSTOMER-001",
+    "title": "Customer profile omits financial history and full service details",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "CUST-010",
+      "CUST-011",
+      "CUST-012"
+    ],
+    "module": "Customer Management",
+    "route": "/customers; /customers/:id",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Recent visits show only entry.services[0]?.name; multi-service visit details are incomplete. Profile has visit count, spend and recent visits; no payment-history or outstanding-balance section.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/customers/customer-profile/customer-profile.component.html:37"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Add payment history and current outstanding totals; show every item of each visit and reconcile partial payments.",
+    "regressionImpact": "Customer service history; Payment history; Outstanding balance",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-REPORT-001",
+    "title": "Required report detail is incomplete on screen",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "EXP-012",
+      "REP-005",
+      "REP-006",
+      "REP-010",
+      "REP-011"
+    ],
+    "module": "Expense Management; Reports and Analytics",
+    "route": "/expenses; /expenses/new; /reports",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Summary RPC/CSV carry expense and payment aggregates, but reports screen does not present expense or payment-method detail; customer report is a visit count. A downloaded CSV is not a complete customer report.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/reports/reports.component.html:1",
+      "src/app/features/reports/reports.component.ts:1"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Expose the required expense/payment/method and customer report views, define aggregation semantics and reconcile each with non-empty staging records.",
+    "regressionImpact": "Expense report; Expense reports; Payment reports; Customer reports; Payment method breakdown",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-CLOSE-001",
+    "title": "Closing date and adjustment scope do not meet the baseline",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "CLOSE-001",
+      "CLOSE-007",
+      "CLOSE-015"
+    ],
+    "module": "Daily Closing (additional)",
+    "route": "/closing",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Closing date is read-only today. Open-day reversal and audit exist; refund-ledger and authorized historical adjustment workflows are not established. Existing project policy restricts past-day changes, so resolve that conflict explicitly without silently removing baseline requirements.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/daily-closing/daily-closing.component.html:3",
+      "src/app/core/services/salon-store.service.ts:844"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Agree allowable dates/refunds/corrections; implement only the approved controlled flow with server authorization, audit trail and closed-day regression coverage.",
+    "regressionImpact": "Business date selection; Refund adjustments; Authorized adjustments and audit trail",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-CURRENCY-001",
+    "title": "Currency configuration is absent",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "SET-004"
+    ],
+    "module": "Application Settings",
+    "route": "/settings; /settings/salon",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "INR formatting exists, but no currency setting/control can be established. Fixed INR display does not implement currency configuration.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/app/features/settings/settings.component.html:1",
+      "src/app/features/dashboard/dashboard.component.html:50"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Confirm allowed currencies under the baseline, add validated configuration and consistent formatting; do not imply foreign-exchange accounting.",
+    "regressionImpact": "Currency configuration",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-PERF-001",
+    "title": "Single-run page measurements exceed reference targets",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [],
+    "module": "Cross-cutting quality",
+    "route": "Build / global UI",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Current expenses LCP 3.288 seconds; customer CLS 0.316. Single-run small-data lab observation.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/styles.css:1"
+    ],
+    "evidence": [
+      "evidence/performance-summary.json"
+    ],
+    "fix": "Review the current evidence and remediate the specific quality gap; rerun relevant suites.",
+    "regressionImpact": "Cross-cutting release quality",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-QUALITY-001",
+    "title": "No lint command or CI quality gate",
+    "severity": "LOW",
+    "priority": "P3",
+    "featureIds": [],
+    "module": "Cross-cutting quality",
+    "route": "Build / global UI",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "package.json has no lint script and no repository CI workflow was found. Build and unit success do not substitute for lint or a release pipeline.",
+    "rootCause": "Source and/or current named checks reproduce the finding; see linked evidence. Historical reproduction remains archived.",
+    "sources": [
+      "src/styles.css:1"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Review the current evidence and remediate the specific quality gap; rerun relevant suites.",
+    "regressionImpact": "Cross-cutting release quality",
+    "retest": "Failed",
+    "origin": "Unresolved previous finding"
+  },
+  {
+    "id": "BUG-DASH-002",
+    "title": "Dashboard discards monetary precision",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "DASH-001",
+      "DASH-002",
+      "DASH-007",
+      "DASH-008",
+      "DASH-010",
+      "DASH-016",
+      "DASH-017",
+      "DASH-018",
+      "DASH-022"
+    ],
+    "module": "Dashboard",
+    "route": "/dashboard",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Load two synthetic invoices totalling 600.75 and receipts with fractional rupees; compare all monetary cards with inputs.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "600.75 revenue displays 601; 20.20 expenses display 20; 50.25 cash displays 50.",
+    "rootCause": "Confirmed: money() uses Math.round before formatting.",
+    "sources": [
+      "src/app/features/dashboard/dashboard.component.ts:123"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json",
+      "evidence/screenshots/DASH19-01.png"
+    ],
+    "fix": "Use agreed currency precision consistently; reconcile paise on cards, tables, charts and employee summaries.",
+    "regressionImpact": "Today's revenue; Weekly revenue; Total expenses (dashboard today period); Pending payments; Revenue charts; Net income / operating surplus; Cash collection; UPI collection; Employee performance summary",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-DASH-003",
+    "title": "Dashboard counts visits and service units as customers and transactions",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "DASH-004",
+      "DASH-014"
+    ],
+    "module": "Dashboard",
+    "route": "/dashboard",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "One customer visiting twice displays 2 customers; two invoices with three items display 3 transactions.",
+    "rootCause": "Confirmed: todayVisits feeds customers and todayServicesCount feeds transactions.",
+    "sources": [
+      "src/app/features/dashboard/dashboard.component.ts:150"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Define distinct customer and transaction identifiers and aggregate separately; test walk-ins, repeats and multiple items.",
+    "regressionImpact": "Today's customer count; Today's transactions",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-DASH-004",
+    "title": "Range controls do not control all dashboard aggregates",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "DASH-003",
+      "DASH-011"
+    ],
+    "module": "Dashboard",
+    "route": "/dashboard",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Yesterday/month changes recent rows, while cards remain today and chart remains weekly.",
+    "rootCause": "Confirmed: periodEntries uses range(); kpis/collections use store.today* and weekly uses weeklyChart.",
+    "sources": [
+      "src/app/features/dashboard/dashboard.component.ts:90"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Apply an explicit, consistent date-range contract or clearly scope controls; verify timezone-boundary data and every metric.",
+    "regressionImpact": "Monthly revenue; Date filters",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-DASH-005",
+    "title": "Upcoming appointments include elapsed time slots",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "DASH-020"
+    ],
+    "module": "Dashboard",
+    "route": "/dashboard",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "An earlier same-day 09:00 appointment remains in Upcoming appointments.",
+    "rootCause": "Confirmed: filter compares calendar dates, not start times; excludes neither elapsed times nor explicitly sorts by future start.",
+    "sources": [
+      "src/app/features/dashboard/dashboard.component.ts:247"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Filter and sort by salon-local start timestamp; cover today, tomorrow, midnight and cancellation.",
+    "regressionImpact": "Upcoming appointments",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-DASH-006",
+    "title": "Quick actions ignore role visibility",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "DASH-023"
+    ],
+    "module": "Dashboard",
+    "route": "/dashboard",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Employee sees Add Expense; server/route restrictions still deny access.",
+    "rootCause": "Confirmed: quickActions template loops all actions without canAccess/feature availability.",
+    "sources": [
+      "src/app/features/dashboard/dashboard.component.html:51"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Use existing authorized navigation checks while retaining server enforcement; test every role and disabled feature.",
+    "regressionImpact": "Quick action buttons",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-APT-001",
+    "title": "Reschedule initializes a different duration",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "APT-004"
+    ],
+    "module": "Appointment Management",
+    "route": "/appointments",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "09:00–10:30 appointment opens with end time 09:30.",
+    "rootCause": "Confirmed: openReschedule computes start + 30 rather than using original end time.",
+    "sources": [
+      "src/app/features/appointments/appointments.component.ts:99"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Preserve original end time/duration; changing only notes must not change the reserved slot.",
+    "regressionImpact": "Reschedule appointment",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-APT-002",
+    "title": "Appointment-to-invoice conversion is missing",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "APT-010"
+    ],
+    "module": "Appointment Management",
+    "route": "/appointments",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "No conversion button or linked transaction operation is established.",
+    "rootCause": "Source review and browser absence check; complete workflow 5 cannot be achieved.",
+    "sources": [
+      "src/app/features/appointments/appointments.component.html:1"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Implement the agreed conversion contract separately with authorization, idempotency and appointment linkage.",
+    "regressionImpact": "Convert appointment to linked transaction and invoice",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-NAV-001",
+    "title": "Pending shortcut highlights a filter that was not applied",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [
+      "NAV-003",
+      "DUE-009"
+    ],
+    "module": "Workspace Navigation (additional); Pending Payment Management",
+    "route": "Authenticated shell; /payments",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "?filter=pending leaves the list on all.",
+    "rootCause": "Confirmed: sidebar adds query state, payments component initializes all and never consumes that query.",
+    "sources": [
+      "src/app/shared/components/app-sidebar/app-sidebar.component.ts:52",
+      "src/app/features/payments/payments-list/payments-list.component.ts:25"
+    ],
+    "evidence": [
+      "evidence/targeted-tests.json"
+    ],
+    "fix": "Synchronize URL and list filter; test direct navigation/back/forward and sidebar selection.",
+    "regressionImpact": "Pending-payment shortcut and query state; Search and filtering",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-A11Y-001",
+    "title": "Small dashboard text misses contrast target",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [],
+    "module": "Cross-cutting quality",
+    "route": "Build / global UI",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "12px secondary text rgb(138,127,114) on rgb(247,243,236) has 3.54:1 contrast, below 4.5:1 for normal text.",
+    "rootCause": "Computed foreground/background sample; screenshot visually inspected. Other candidate pairs need compositing/disabled-state review.",
+    "sources": [
+      "src/styles.css:1"
+    ],
+    "evidence": [
+      "evidence/contrast-findings.json",
+      "evidence/screenshots/DASH19-01.png"
+    ],
+    "fix": "Adjust secondary text colors and verify normal/hover/focus/disabled combinations; complete screen-reader and zoom checks.",
+    "regressionImpact": "Cross-cutting release quality",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-SALON-001",
+    "title": "Public preview is an exposed placeholder",
+    "severity": "LOW",
+    "priority": "P3",
+    "featureIds": [
+      "SALON-015"
+    ],
+    "module": "Salon Profile Management",
+    "route": "/settings/salon",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Public preview only reports unavailable.",
+    "rootCause": "Confirmed onPreview handler has no navigation or public implementation.",
+    "sources": [
+      "src/app/features/settings/salon-profile/salon-profile.component.ts:213"
+    ],
+    "evidence": [
+      "evidence/source-assessments.json"
+    ],
+    "fix": "Resolve the intended scope with product requirements and clearly label unavailable functionality; do not claim the preview works.",
+    "regressionImpact": "Exposed public-salon preview action",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  },
+  {
+    "id": "BUG-BRAND-001",
+    "title": "Application still presents DADHICUTING branding",
+    "severity": "MEDIUM",
+    "priority": "P2",
+    "featureIds": [],
+    "module": "Cross-cutting quality",
+    "route": "Build / global UI",
+    "preconditions": "Audited source snapshot; synthetic fixture or read-only hosted evidence as specified.",
+    "steps": "Open the identified route with the referenced test setup; execute the linked test and compare expected/actual values.",
+    "expected": "Named feature meets its recorded acceptance criteria without the documented discrepancy.",
+    "actual": "Current login and shell show DADHICUTING instead of requested CHARUSADH. Local export pack also contains old branding.",
+    "rootCause": "Current screenshots and template literals; approval/version conflict remains unresolved.",
+    "sources": [
+      "src/app/features/login/login.component.html:1",
+      "src/app/shared/components/app-sidebar/app-sidebar.component.html:1"
+    ],
+    "evidence": [
+      "evidence/screenshots/01_Login-390.png",
+      "evidence/design-inventory.json"
+    ],
+    "fix": "Confirm latest approved brand assets and apply the CHARUSADH identity in a separate authorized UI change.",
+    "regressionImpact": "Cross-cutting release quality",
+    "retest": "Failed",
+    "origin": "Newly detected in expanded audit; introduction date not proven"
+  }
+]

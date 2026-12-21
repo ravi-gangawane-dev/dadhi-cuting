@@ -1,0 +1,18 @@
+﻿Defect ID,Severity,Priority,Module,Feature(s),Route,Root Cause,Status,Retest Status
+BUG-DEPLOY-001,High,P1,Customer Management / Service Management / Application Settings,CUST-002 CUST-005 CUST-006 CUST-007 SVC-001 SVC-004 SVC-009 SVC-010 SET-004 SET-005,/customers /catalog/services /settings /settings/salon,Eight hosted database migrations unapplied; missing columns: customers.active, services.description, services.image_url, salons.date_format, salons.receipt_preferences,Unresolved,Pending (requires migration application)
+BUG-DASH-002,Medium,P2,Dashboard,DASH-001 DASH-002 DASH-007 DASH-008 DASH-010 DASH-017 DASH-018 DASH-019,/dashboard,DashboardComponent.money() uses Math.round and discards paise,Unresolved,Pending
+BUG-DASH-003,Medium,P2,Dashboard,DASH-004 DASH-005,/dashboard,todayVisits feeds customers and todayServicesCount feeds transactions (conflates visits and service units),Unresolved,Pending
+BUG-DASH-004,Medium,P2,Dashboard,DASH-003,/dashboard,KPI cards remain today; revenue chart remains last seven days; no complete selected-range aggregate,Unresolved,Pending
+BUG-RECEIPT-001,Medium,P2,Billing / Payment Management,BILL-003 BILL-007 BILL-011 PAY-007 DUE-004,/payments /payments/collect /receipts/:id,Receipt includes display-only pending rows in paid sum; outstanding shows 0 when partial payment made,Unresolved,Pending
+BUG-CLOSE-001,Medium,P2,Daily Closing,CLOSE-001 CLOSE-007 CLOSE-010,/closing,Closing date is read-only; refund-ledger and authorized historical adjustment workflows not established,Unresolved,Pending
+BUG-REPORT-001,Medium,P2,Reports / Expense Management,EXP-012 REP-005 REP-006 REP-010 REP-011,/reports /expenses /expenses/new,Reports screen lacks expense/payment-method detail; customer report is visit count only; CSV incomplete,Unresolved,Pending
+BUG-ROLE-001,Medium,P2,Authentication and Authorization,ROLE-006 ROLE-007 ROLE-008,protected routes /employees/:id,Browser role guard redirects granted employee from /services/new to /dashboard; component canOperate also restricts by role,Unresolved,Pending
+BUG-LANGUAGE-001,Medium,P2,Application Settings,SET-003 SET-007,/settings /settings/salon,Reload restores salon default language; English literals in templates,Unresolved,Pending
+BUG-POS-001,Medium,P2,POS / Billing,POS-007 BILL-005,/services/new /payments /payments/collect,UI has no quantity control; service-entry payload sets quantity: 1,Unresolved,Pending
+BUG-BILL-001,Medium,P2,Billing,BILL-009 BILL-010,/payments /payments/collect,Search does not match invoice ID; method filters lack "card",Unresolved,Pending
+BUG-NAV-001,Medium,P2,Pending Payment / Workspace Navigation,DUE-009 NAV-003,/payments Authenticated shell,Payment component starts at "all" and does not read ?filter=pending query parameter,Unresolved,Pending
+BUG-APT-001,Medium,P2,Appointment Management,APT-004,/appointments,Reschedule dialog initializes end time to 09:30 for 09:00-10:30 slot (changes 90-min to 30-min),Unresolved,Pending
+BUG-SHARE-001,Medium,P2,Billing,BILL-010,/payments /payments/collect /receipts/:id,Share copies authenticated receipt URL; signed-out recipient redirected to login; not remotely reachable on localhost,Unresolved,Pending
+BUG-SETTINGS-001,Medium,P2,Application Settings,SET-006,/settings /settings/salon,Language shortcut routes to /settings/salon instead of language controls,Unresolved,Pending
+BUG-CURRENCY-001,Low,P2,Application Settings,SET-002,/settings /settings/salon,No currency configuration control; fixed INR display,Unresolved,Pending
+BUG-EXP-001,Low,P2,Expense Management,EXP-005,/expenses /expenses/new,Expense report lacks detail (covered under BUG-REPORT-001),Unresolved,Pending

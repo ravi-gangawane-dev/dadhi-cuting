@@ -1,0 +1,9 @@
+{
+  "id": "PROD-DEPS",
+  "command": "npm audit --omit=dev --json",
+  "started": "2026-12-18T18:01:36.618Z",
+  "ended": "2026-12-18T18:01:40.411Z",
+  "durationMs": 3793,
+  "exitCode": 0,
+  "log": "evidence/PROD-DEPS.log"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "SCHEMA",
+  "command": "supabase db query --linked --file scripts/audit/schema-readonly.sql --output json",
+  "started": "2026-12-20T08:30:26.804Z",
+  "ended": "2026-12-20T08:30:34.476Z",
+  "durationMs": 7672,
+  "exitCode": 0,
+  "log": "evidence/SCHEMA.log"
+}

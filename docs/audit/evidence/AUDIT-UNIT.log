@@ -1,0 +1,132 @@
+
+> dadhi-cuting@0.0.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [5.856 seconds] - 2026-12-18T20:42:58.331Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90mC:/Users/ravig/OneDrive/Desktop/website/DadhiCuting[39m
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/custom-dialog/custom-dialog.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 475[2mms[22m[39m
+   [32m✓[39m CustomDialogComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 466[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/more-menu-sheet/more-menu-sheet.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 427[2mms[22m[39m
+   [32m✓[39m MoreMenuSheetComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 418[2mms[22m[39m
+[90mstderr[2m | src/app/features/signup/signup.component.spec.ts[2m > [22m[2mSignupComponent[2m > [22m[2mrejects an empty form
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:06.587Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/login/login.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 608[2mms[22m[39m
+   [32m✓[39m LoginComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 604[2mms[22m[39m
+[90mstderr[2m | src/app/features/signup/signup.component.spec.ts[2m > [22m[2mSignupComponent[2m > [22m[2maccepts a filled form with a 10-digit mobile
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:2 (2.118.0) 2026-12-18T20:43:06.721Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/dashboard/dashboard.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 530[2mms[22m[39m
+   [32m✓[39m DashboardComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 525[2mms[22m[39m
+[90mstderr[2m | src/app/features/signup/signup.component.spec.ts[2m > [22m[2mSignupComponent[2m > [22m[2mflags mismatched passwords
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:3 (2.118.0) 2026-12-18T20:43:06.856Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/signup/signup.component.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 637[2mms[22m[39m
+   [32m✓[39m SignupComponent [2m(4)[22m
+     [33m[2m✓[22m[39m should create[33m 303[2mms[22m[39m
+[90mstderr[2m | src/app/shared/components/bottom-navigation/bottom-navigation.component.spec.ts[2m > [22m[2mBottomNavigationComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:06.897Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/bottom-navigation/bottom-navigation.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/customers/customers-list/customers-list.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 626[2mms[22m[39m
+   [32m✓[39m CustomersListComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 619[2mms[22m[39m
+[90mstderr[2m | src/app/features/settings/salon-profile/salon-profile.component.spec.ts[2m > [22m[2mSalonProfileComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:06.963Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/settings/salon-profile/salon-profile.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 94[2mms[22m[39m
+[90mstderr[2m | src/app/features/onboarding/onboarding.component.spec.ts[2m > [22m[2mOnboardingComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:4 (2.118.0) 2026-12-18T20:43:07.040Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+[90mstderr[2m | src/app/features/onboarding/onboarding.component.spec.ts[2m > [22m[2mOnboardingComponent[2m > [22m[2mkeeps the create button disabled until a name is entered
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:5 (2.118.0) 2026-12-18T20:43:07.065Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/onboarding/onboarding.component.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/settings/settings.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 712[2mms[22m[39m
+   [32m✓[39m SettingsComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 706[2mms[22m[39m
+[90mstderr[2m | src/app/features/customers/customer-profile/customer-profile.component.spec.ts[2m > [22m[2mCustomerProfileComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:07.183Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/customers/customer-profile/customer-profile.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 33[2mms[22m[39m
+[90mstderr[2m | src/app/features/reports/reports.component.spec.ts[2m > [22m[2mReportsComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:06.944Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/employees/employees-list/employees-list.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 850[2mms[22m[39m
+   [32m✓[39m EmployeesListComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 847[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/reports/reports.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 324[2mms[22m[39m
+   [32m✓[39m ReportsComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 324[2mms[22m[39m
+[90mstderr[2m | src/app/features/employees/employee-profile/employee-profile.component.spec.ts[2m > [22m[2mEmployeeProfileComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:6 (2.118.0) 2026-12-18T20:43:07.264Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/employees/employee-profile/employee-profile.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 60[2mms[22m[39m
+[90mstderr[2m | src/app/shared/components/app-header/app-header.component.spec.ts[2m > [22m[2mAppHeaderComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:07.272Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/expenses/expenses-list/expenses-list.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 912[2mms[22m[39m
+   [32m✓[39m ExpensesListComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 909[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/payments/payments-list/payments-list.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 886[2mms[22m[39m
+   [32m✓[39m PaymentsListComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 882[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/app-header/app-header.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 100[2mms[22m[39m
+[90mstderr[2m | src/app/features/daily-closing/daily-closing.component.spec.ts[2m > [22m[2mDailyClosingComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:2 (2.118.0) 2026-12-18T20:43:07.238Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/daily-closing/daily-closing.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 125[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/empty-state/empty-state.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 35[2mms[22m[39m
+[90mstderr[2m | src/app/features/payments/collect-payment/collect-payment.component.spec.ts[2m > [22m[2mCollectPaymentComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:2 (2.118.0) 2026-12-18T20:43:07.325Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+[90mstderr[2m | src/app/features/notifications/notifications.component.spec.ts[2m > [22m[2mNotificationsComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:2 (2.118.0) 2026-12-18T20:43:07.351Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/notifications/notifications.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/payments/collect-payment/collect-payment.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/data-access/salon-mappers.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/customer-card/customer-card.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/page-container/page-container.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/services/date-format.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/services/services-list/services-list.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 909[2mms[22m[39m
+   [32m✓[39m ServicesListComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 903[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/stat-card/stat-card.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/search-input/search-input.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/icon/icon.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/primary-button/primary-button.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 25[2mms[22m[39m
+[90mstderr[2m | src/app/features/services/add-service/add-service.component.spec.ts[2m > [22m[2mAddServiceComponent[2m > [22m[2mshould create
+[22m[39mGoTrueClient@sb-qtsvejbzvdizavoevnoi-auth-token:1 (2.118.0) 2026-12-18T20:43:07.434Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/services/csv.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/service-card/service-card.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/features/services/add-service/add-service.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 327[2mms[22m[39m
+   [32m✓[39m AddServiceComponent [2m(1)[22m
+     [33m[2m✓[22m[39m should create[33m 327[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/services/auth.guard.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/chart-container/chart-container.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/services/auth-errors.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/toast/toast.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/status-badge/status-badge.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/transaction-card/transaction-card.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/employee-card/employee-card.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/services/mobile.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/shared/components/form-input/form-input.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m DadhiCuting [49m[39m src/app/core/services/business-date.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m44 passed[39m[22m[90m (44)[39m
+[2m      Tests [22m [1m[32m69 passed[39m[22m[90m (69)[39m
+[2m   Start at [22m 02:12:58
+[2m   Duration [22m 8.77s[2m (environment 79%, setup 6%, import 5%, transform 4%, tests 4%)[22m
+

@@ -1,1 +1,120 @@
-:host { display: block; }
+:host {
+  display: block;
+}
+
+.dc-page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px 16px;
+}
+
+.dc-page-head-text {
+  min-width: 0;
+}
+
+.dc-eyebrow {
+  color: #716457;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.dc-page-head h1 {
+  margin: 6px 0 0;
+  color: #2b2118;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.dc-page-head-subtitle {
+  margin-top: 8px;
+  max-width: 65ch;
+  color: #716457;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.dc-back,
+.dc-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #e4dbcf;
+  border-radius: 12px;
+  background: #fffdf9;
+  color: #65472f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.dc-back:hover,
+.dc-language:hover {
+  border-color: #b89b7b;
+  background: #f3ebe0;
+  color: #2b2118;
+}
+
+.dc-back:focus-visible,
+.dc-language:focus-visible {
+  outline: 2px solid #7a4a2b;
+  outline-offset: 3px;
+}
+
+.dc-language {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 64px;
+  justify-self: end;
+}
+
+.has-back .dc-back {
+  justify-self: start;
+}
+
+.has-back .dc-page-head-text {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+@media (min-width: 768px) {
+  .dc-page-head {
+    gap: 20px;
+    padding: 28px 32px 16px;
+  }
+
+  .has-back {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .has-back .dc-page-head-text {
+    grid-column: 2;
+    grid-row: 1;
+    padding-left: 20px;
+    border-left: 1px solid #e4dbcf;
+  }
+
+  .has-back .dc-language {
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-back,
+  .dc-language {
+    transition: none;
+  }
+}

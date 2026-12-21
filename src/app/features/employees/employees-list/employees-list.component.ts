@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
 import { CustomDialogComponent } from '../../../shared/components/custom-dialog/custom-dialog.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SalonStoreService } from '../../../core/services/salon-store.service';
 import { TranslationService } from '../../../core/services/translation.service';
 
@@ -11,7 +12,7 @@ type MemberRole = 'manager' | 'receptionist' | 'employee' | 'accountant';
 @Component({
   selector: 'app-employees-list',
   standalone: true,
-  imports: [FormsModule, AppHeaderComponent, CustomDialogComponent],
+  imports: [FormsModule, AppHeaderComponent, CustomDialogComponent, IconComponent],
   templateUrl: './employees-list.component.html',
   styleUrl: './employees-list.component.scss',
 })
@@ -49,6 +50,9 @@ export class EmployeesListComponent {
   readonly loginError = signal('');
   readonly issuedPassword = signal('');
   readonly issuedName = signal('');
+  // Display-only placeholders for fields not present in the employee model.
+  readonly placeholderNames = ['Ram', 'Ravi G', 'Sumit'];
+  readonly placeholderLastLogin = 'Today, 02:45 PM';
 
   readonly totalTeamServices = computed(() => {
     return this.store.employees().reduce((s, e) => s + e.servicesToday, 0);
@@ -57,6 +61,27 @@ export class EmployeesListComponent {
   readonly totalTeamSales = computed(() => {
     return this.store.employees().reduce((s, e) => s + e.salesToday, 0);
   });
+
+  displayName(name: string, index: number): string {
+    const trimmed = name?.trim();
+    if (trimmed) return trimmed;
+    return this.placeholderNames[index % this.placeholderNames.length];
+  }
+
+  displayRole(roleDisplay: string): string {
+    const trimmed = roleDisplay?.trim();
+    return trimmed || 'barber';
+  }
+
+  displayLoginStatus(userId: string | null): 'Active' | 'Suspended' {
+    // Uses real account status when available; falls back to Active for display-only cases.
+    if (!userId) return 'Active';
+    return this.store.memberStatuses().get(userId)?.active === false ? 'Suspended' : 'Active';
+  }
+
+  hasAvatar(url: string | null | undefined): boolean {
+    return typeof url === 'string' && /^(https?:|data:|blob:)/.test(url);
+  }
 
   goToProfile(id: string): void {
     this.router.navigate(['/employees', id]);

@@ -1,0 +1,270 @@
+{
+  "counts": {
+    "N": 195,
+    "W": 8,
+    "P": 25,
+    "F": 11,
+    "M": 9,
+    "B": 142
+  },
+  "metrics": {
+    "verifiedCompletion": "4.10%",
+    "implementationPresence": "22.56%",
+    "featureVerificationCoverage": "8.72%",
+    "testExecutionCoverage": "66.09%",
+    "testPassRate": "81.92%",
+    "blockedFeatures": "72.82%",
+    "weightedEstimate": "10.51%"
+  },
+  "tests": {
+    "planned": 519,
+    "passed": 281,
+    "failed": 62,
+    "blocked": 176,
+    "notExecuted": 0,
+    "notApplicable": 0,
+    "executed": 343
+  },
+  "severities": {
+    "CRITICAL": 0,
+    "HIGH": 4,
+    "MEDIUM": 14,
+    "LOW": 1
+  },
+  "modules": [
+    [
+      1,
+      "Authentication",
+      11,
+      7,
+      0,
+      0,
+      0,
+      4,
+      "63.64%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      2,
+      "Salon Profile",
+      10,
+      1,
+      0,
+      0,
+      0,
+      9,
+      "10.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      3,
+      "Dashboard",
+      13,
+      0,
+      1,
+      0,
+      3,
+      9,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      4,
+      "Employee Management",
+      12,
+      0,
+      0,
+      0,
+      1,
+      11,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      5,
+      "Customer Management",
+      12,
+      0,
+      1,
+      4,
+      2,
+      5,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      6,
+      "Service Categories",
+      7,
+      0,
+      0,
+      0,
+      0,
+      7,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      7,
+      "Service Management",
+      13,
+      0,
+      0,
+      4,
+      0,
+      9,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      8,
+      "POS and Service Entry",
+      14,
+      0,
+      1,
+      0,
+      1,
+      12,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      9,
+      "Billing",
+      13,
+      0,
+      6,
+      1,
+      0,
+      6,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      10,
+      "Payment Management",
+      14,
+      0,
+      1,
+      0,
+      0,
+      13,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      11,
+      "Pending Payments",
+      10,
+      0,
+      1,
+      0,
+      0,
+      9,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      12,
+      "Expense Management",
+      13,
+      0,
+      1,
+      0,
+      1,
+      11,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      13,
+      "Daily Closing",
+      15,
+      0,
+      3,
+      0,
+      0,
+      12,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      14,
+      "Reports and Analytics",
+      15,
+      0,
+      4,
+      0,
+      0,
+      11,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      15,
+      "Role Management",
+      13,
+      0,
+      3,
+      0,
+      0,
+      10,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ],
+    [
+      16,
+      "Settings",
+      10,
+      0,
+      3,
+      2,
+      1,
+      4,
+      "0.00%",
+      "PARTIALLY WORKING"
+    ]
+  ],
+  "top10": [
+    {
+      "id": "BUG-DEPLOY-001",
+      "title": "Hosted schema is eight migrations behind the current frontend"
+    },
+    {
+      "id": "BUG-RECEIPT-001",
+      "title": "Receipt counts unpaid balance as received money"
+    },
+    {
+      "id": "BUG-ROLE-001",
+      "title": "Frontend denies an employee granted record_services"
+    },
+    {
+      "id": "BUG-TOOLING-001",
+      "title": "Dependency audit flags the development build chain"
+    },
+    {
+      "id": "BUG-LANGUAGE-001",
+      "title": "Language toggle resets and translation coverage is incomplete"
+    },
+    {
+      "id": "BUG-SETTINGS-001",
+      "title": "Language shortcut opens salon profile"
+    },
+    {
+      "id": "BUG-POS-001",
+      "title": "POS cannot enter quantities greater than one"
+    },
+    {
+      "id": "BUG-POS-002",
+      "title": "POS has no new-customer creation flow"
+    },
+    {
+      "id": "BUG-BILL-001",
+      "title": "Invoice search excludes identifiers and card filter is absent"
+    },
+    {
+      "id": "BUG-SHARE-001",
+      "title": "Shared receipt URL requires staff login"
+    }
+  ]
+}

@@ -3,31 +3,32 @@
     routerLink="/dashboard"
     [class.active]="isTabActive('/dashboard')"
     [attr.aria-current]="isTabActive('/dashboard') ? 'page' : null"
-    ><app-icon name="home" [size]="24" /><span>{{ i18n.t('home') }}</span></a
+    ><span>Home</span></a
   >
-  @if (flags.flags()['services']?.available !== false) {
-    <a routerLink="/catalog/services" [class.active]="isTabActive('/catalog/services')"
-      ><app-icon name="scissors" [size]="24" /><span>{{ i18n.t('services') }}</span></a
-    >
-  }
   @if (store.canOperate() && flags.flags()['services']?.available !== false) {
-    <a routerLink="/services/new" class="dc-nav-add" aria-label="Add new service"
-      ><span class="dc-add-circle"><app-icon name="plus" [size]="28" /></span
-      ><span>{{ i18n.t('add') }}</span></a
+    <a
+      routerLink="/services/new"
+      [class.active]="isTabActive('/services/new')"
+      [attr.aria-current]="isTabActive('/services/new') ? 'page' : null"
+      ><span>POS</span></a
     >
   }
-  @if (store.canOperate() && flags.flags()['payments']?.available !== false) {
-    <a routerLink="/payments" [class.active]="isTabActive('/payments')"
-      ><app-icon name="wallet" [size]="24" /><span>{{ i18n.t('payments') }}</span></a
+  @if (flags.flags()['customers']?.available !== false) {
+    <a
+      routerLink="/customers"
+      [class.active]="isTabActive('/customers')"
+      [attr.aria-current]="isTabActive('/customers') ? 'page' : null"
+      ><span>Clients</span></a
     >
   }
   <button
     type="button"
+    class="dc-unrestricted"
     (click)="openMore()"
     [class.active]="isMoreActive()"
     [attr.aria-expanded]="uiState.isMoreMenuOpen()"
     aria-label="More options"
   >
-    <app-icon name="more" [size]="24" /><span>{{ i18n.t('more') }}</span>
+    <span>More</span>
   </button>
 </nav>

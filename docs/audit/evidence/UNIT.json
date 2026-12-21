@@ -1,0 +1,9 @@
+{
+  "id": "UNIT",
+  "command": "npm test -- --watch=false",
+  "started": "2026-12-18T17:59:09.903Z",
+  "ended": "2026-12-18T17:59:36.559Z",
+  "durationMs": 26656,
+  "exitCode": 0,
+  "log": "evidence/UNIT.log"
+}

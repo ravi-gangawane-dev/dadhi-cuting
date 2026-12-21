@@ -67,23 +67,23 @@ export class NotificationsComponent {
 
   getIconBg(type: string): string {
     const map: Record<string, string> = {
-      payment: '#E5F4EA',
-      expense: '#FEE2E2',
-      closing: '#F0EDE8',
-      customer: '#EFF6FF',
-      pending: '#FFF9EB',
+      payment: '#e6f2e7',
+      expense: '#f9e9e3',
+      closing: '#f3ebe0',
+      customer: '#f3e7d8',
+      pending: '#f8e9cf',
     };
-    return map[type] ?? '#F0EDE8';
+    return map[type] ?? '#f3ebe0';
   }
 
   getIconColor(type: string): string {
     const map: Record<string, string> = {
-      payment: '#268A65',
-      expense: '#DC2626',
-      closing: '#77817A',
-      customer: '#3B82F6',
-      pending: '#BC8B42',
+      payment: '#2f7d4f',
+      expense: '#b4442f',
+      closing: '#6f4630',
+      customer: '#7a4a2b',
+      pending: '#8a5a12',
     };
-    return map[type] ?? '#77817A';
+    return map[type] ?? '#6f4630';
   }
 }

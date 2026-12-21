@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SalonStoreService } from '../../../core/services/salon-store.service';
 import { TranslationService } from '../../../core/services/translation.service';
 import { ToastService } from '../../../core/services/toast.service';
@@ -10,7 +11,7 @@ import { ToastService } from '../../../core/services/toast.service';
 @Component({
   selector: 'app-add-expense',
   standalone: true,
-  imports: [FormsModule, AppHeaderComponent],
+  imports: [FormsModule, AppHeaderComponent, IconComponent],
   templateUrl: './add-expense.component.html',
   styleUrl: './add-expense.component.scss',
 })

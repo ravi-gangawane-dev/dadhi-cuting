@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-BUILD-DEV",
+  "command": "npm run build -- --configuration development --output-path tmp/audit-development-build",
+  "started": "2026-12-19T18:04:43.439Z",
+  "ended": "2026-12-19T18:04:55.342Z",
+  "durationMs": 11903,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-BUILD-DEV.log"
+}

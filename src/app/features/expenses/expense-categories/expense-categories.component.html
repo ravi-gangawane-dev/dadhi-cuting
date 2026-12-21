@@ -1,0 +1,127 @@
+<app-header title="Expense Categories" eyebrow="Expense Management" [showBack]="true" backUrl="/expenses" />
+
+<div class="ec-page">
+  <section class="ec-kpis" aria-label="Category summary">
+    <article class="ec-card ec-kpi">
+      <span class="ec-tile"><app-icon name="menu" [size]="18" /></span>
+      <div>
+        <p class="ec-kicker">Total categories</p>
+        <strong class="ec-value">{{ rows().length }}</strong>
+      </div>
+    </article>
+    <article class="ec-card ec-kpi">
+      <span class="ec-tile"><app-icon name="check" [size]="18" /></span>
+      <div>
+        <p class="ec-kicker">Categories in use</p>
+        <strong class="ec-value">{{ usedCount() }}</strong>
+      </div>
+    </article>
+    <article class="ec-card ec-kpi">
+      <span class="ec-tile"><app-icon name="rupee" [size]="18" /></span>
+      <div>
+        <p class="ec-kicker">Spent in these categories</p>
+        <strong class="ec-value">{{ formatCurrency(usedTotal()) }}</strong>
+      </div>
+    </article>
+  </section>
+
+  <section class="ec-card ec-add" aria-label="Add category">
+    <div>
+      <h2 class="ec-heading">Add a category</h2>
+      <p class="ec-note">New categories are ready at once in the Add expense form.</p>
+    </div>
+    <div class="ec-add-row">
+      <input
+        class="ec-input"
+        name="newCategory"
+        type="text"
+        aria-label="New category name"
+        placeholder="Category name"
+        [ngModel]="newCategory()"
+        (ngModelChange)="newCategory.set($event)"
+        (keyup.enter)="addCategory()"
+      />
+      <button
+        type="button"
+        class="ec-btn"
+        (click)="addCategory()"
+        [disabled]="store.saving() || !newCategory().trim()"
+      >
+        <app-icon name="plus" [size]="15" />
+        <span>Add category</span>
+      </button>
+    </div>
+  </section>
+
+  <section aria-label="Categories">
+    <h2 class="ec-heading">All categories</h2>
+    <div class="ec-card ec-list">
+      @for (row of rows(); track row.id) {
+        <article class="ec-row">
+          <span class="ec-avatar">{{ row.name.slice(0, 1).toUpperCase() }}</span>
+          <div class="ec-row-copy">
+            <strong>{{ row.name }}</strong>
+            <span class="ec-meta">
+              {{ row.count }} {{ row.count === 1 ? 'expense' : 'expenses' }} · {{ formatCurrency(row.total) }}
+            </span>
+          </div>
+          <div class="ec-actions">
+            <button type="button" class="ec-action" (click)="startRename(row.id, row.name)">
+              <app-icon name="edit" [size]="14" />
+              <span>Rename</span>
+            </button>
+            <button
+              type="button"
+              class="ec-action ec-danger"
+              (click)="deleting.set({ id: row.id, name: row.name })"
+            >
+              <app-icon name="trash" [size]="14" />
+              <span>Delete</span>
+            </button>
+          </div>
+        </article>
+        @if (renamingId() === row.id) {
+          <div class="ec-rename">
+            <input
+              class="ec-input"
+              name="renamingName"
+              type="text"
+              aria-label="Category name"
+              [ngModel]="renamingName()"
+              (ngModelChange)="renamingName.set($event)"
+              (keyup.enter)="saveRename()"
+            />
+            <button type="button" class="ec-btn" (click)="saveRename()" [disabled]="store.saving()">
+              Save category
+            </button>
+          </div>
+        }
+      } @empty {
+        <div class="ec-empty">
+          <p class="ec-empty-title">No categories yet</p>
+          <p class="ec-note">Add your first expense category above.</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+<app-custom-dialog
+  [isOpen]="deleting() !== null"
+  title="Delete category"
+  (closed)="deleting.set(null)"
+>
+  <div class="ec-dialog">
+    <p class="ec-note">
+      Delete {{ deleting()?.name }}? A category used by expenses cannot be deleted. Rename it or delete those expenses first.
+    </p>
+    <button
+      type="button"
+      class="ec-btn ec-danger-btn"
+      (click)="confirmDelete()"
+      [disabled]="store.saving()"
+    >
+      Delete category
+    </button>
+  </div>
+</app-custom-dialog>

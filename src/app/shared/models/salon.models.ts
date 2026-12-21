@@ -17,6 +17,12 @@ export interface Salon {
   currency: string;
   timezone: string;
   language: 'en' | 'mr';
+  dateFormat: string;
+  receiptPreferences: Record<string, boolean | string>;
+  /** Optional profile extras kept inside salons.opening_hours JSON (no schema change). */
+  email?: string;
+  weeklyHolidays?: string[];
+  businessInfoEditable?: boolean;
 }
 
 export interface Employee {
@@ -50,6 +56,7 @@ export interface Customer {
   lastVisit: string;
   badge: string;
   notes?: string;
+  active: boolean;
 }
 
 export interface SalonService {
@@ -62,6 +69,8 @@ export interface SalonService {
   price: number; // In Rupees
   active: boolean;
   codeLetter: string;
+  description: string;
+  imageUrl: string | null;
 }
 
 export interface ServiceItem {

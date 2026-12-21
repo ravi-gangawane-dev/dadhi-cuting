@@ -1,0 +1,48 @@
+Command: npm run build -- --configuration development --output-path tmp/audit-development-build
+Started: 2026-12-18T18:01:08.928Z
+
+> dadhi-cuting@0.0.0 build
+> ng build --configuration development --output-path tmp/audit-development-build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names                           |  Raw size
+chunk-H5V5AKSR.js   | -                               |   1.68 MB | 
+chunk-QBPGP4JV.js   | -                               | 261.83 kB | 
+chunk-GHAPPSPB.js   | -                               | 169.76 kB | 
+chunk-GHQ46QJ4.js   | -                               |  69.28 kB | 
+chunk-6ZEXN5Z5.js   | -                               |  58.70 kB | 
+styles.css          | styles                          |  50.66 kB | 
+main.js             | main                            |  50.35 kB | 
+chunk-T5H4UCIM.js   | -                               |  21.56 kB | 
+chunk-YPICMXMZ.js   | -                               |   6.09 kB | 
+chunk-K5M72ID6.js   | -                               |   4.70 kB | 
+chunk-XSXHILAM.js   | -                               |   3.16 kB | 
+chunk-IRPUN6VB.js   | -                               |   1.74 kB | 
+
+                    | Initial total                   |   2.38 MB
+
+Lazy chunk files    | Names                           |  Raw size
+chunk-XKBBTI3G.js   | -                               | 165.12 kB | 
+chunk-2HK76RTD.js   | employees-list-component        |  43.35 kB | 
+chunk-BF2FRICS.js   | signup-component                |  35.51 kB | 
+chunk-HIHTPQV7.js   | appointments-component          |  34.97 kB | 
+chunk-PAKEL3DF.js   | login-component                 |  32.63 kB | 
+chunk-UXQSEGDB.js   | customers-list-component        |  31.82 kB | 
+chunk-DTDDOVWJ.js   | services-list-component         |  29.78 kB | 
+chunk-6J6BQ74D.js   | add-service-component           |  29.43 kB | 
+chunk-QZUPDCYK.js   | collect-payment-component       |  24.70 kB | 
+chunk-4SPCD3AS.js   | platform-salon-detail-component |  24.24 kB | 
+chunk-X4GLTEK7.js   | settings-component              |  24.21 kB | 
+chunk-D35ZJ5BN.js   | dashboard-component             |  22.56 kB | 
+chunk-QRCXWML3.js   | reports-component               |  21.41 kB | 
+chunk-SVW6Z5B6.js   | employee-profile-component      |  21.30 kB | 
+chunk-GLYF7GE7.js   | expenses-list-component         |  20.51 kB | 
+...and 24 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [20.303 seconds] - 2026-12-18T18:01:34.936Z
+
+Output location: C:\Users\ravig\OneDrive\Desktop\website\DadhiCuting\tmp\audit-development-build
+
+
+Exit code: 0

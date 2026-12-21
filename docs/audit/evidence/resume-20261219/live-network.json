@@ -1,0 +1,1802 @@
+[
+  {
+    "path": "/auth/v1/token",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 400,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salons",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/user_profiles",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/employees",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/payments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/customers",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/services",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/appointments",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entries",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expenses",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/daily_closings",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/expense_categories",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/service_entry_items",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/notifications",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/feature_state",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/report_summary",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/salon_members",
+    "status": 200,
+    "method": "GET",
+    "durationMs": null
+  },
+  {
+    "path": "/rest/v1/rpc/is_platform_admin",
+    "status": 200,
+    "method": "POST",
+    "durationMs": null
+  },
+  {
+    "path": "/auth/v1/logout",
+    "status": 204,
+    "method": "POST",
+    "durationMs": null
+  }
+]

@@ -1,19 +1,24 @@
 import { ChartContainerComponent } from '../../shared/components/chart-container/chart-container.component';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { SalonStoreService } from '../../core/services/salon-store.service';
 import { ToastService } from '../../core/services/toast.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { AppHeaderComponent } from '../../shared/components/app-header/app-header.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 
 import { ReportSummary } from '../../core/data-access/database.types';
 import { periodStart } from '../../core/services/business-date';
+import { formatDate } from '../../core/services/date-format';
+import { toCsv } from '../../core/services/csv';
 type Period = 'today' | 'week' | 'month' | 'year';
+type ReportView = 'overview' | 'collections' | 'expenses' | 'outstanding' | 'profit';
 
 @Component({
   selector: 'app-reports',
   standalone: true,
-  imports: [ChartContainerComponent, FormsModule, AppHeaderComponent],
+  imports: [ChartContainerComponent, FormsModule, RouterLink, AppHeaderComponent, IconComponent],
   templateUrl: './reports.component.html',
   styleUrl: './reports.component.scss',
 })
@@ -22,6 +27,14 @@ export class ReportsComponent {
   readonly i18n = inject(TranslationService);
   private readonly toast = inject(ToastService);
   readonly selectedPeriod = signal<Period | 'custom'>('month');
+  readonly view = signal<ReportView>('overview');
+  readonly views: { key: ReportView; label: string }[] = [
+    { key: 'overview', label: 'Overview' },
+    { key: 'collections', label: 'Collections' },
+    { key: 'expenses', label: 'Expenses' },
+    { key: 'outstanding', label: 'Outstanding' },
+    { key: 'profit', label: 'Profit summary' },
+  ];
   readonly periods: { key: Period; label: string }[] = [
     { key: 'today', label: 'Today' },
     { key: 'week', label: 'This Week' },
@@ -33,7 +46,10 @@ export class ReportsComponent {
   readonly report = signal<ReportSummary | null>(null);
   readonly loading = signal(false);
   readonly error = signal('');
-  readonly rangeLabel = computed(() => `${this.from()} → ${this.to()}`);
+  readonly rangeLabel = computed(() => {
+    const fmt = this.store.salon().dateFormat;
+    return `${formatDate(this.from(), fmt)} → ${formatDate(this.to(), fmt)}`;
+  });
   readonly periodRevenue = computed(() => this.report()?.revenue ?? 0);
   readonly previousRevenue = signal<number | null>(null);
   readonly growthPercentage = computed(() => {
@@ -109,6 +125,39 @@ export class ReportsComponent {
     return rows.map((s) => ({ ...s, percent: Math.round((s.revenue / max) * 100) }));
   });
   readonly chartData = computed(() => this.report()?.chart ?? []);
+  readonly collectionRows = computed(() => {
+    const methods = this.report()?.methods ?? {};
+    const rows = [
+      { label: 'Cash', amount: methods.cash ?? 0 },
+      { label: 'UPI', amount: methods.upi ?? 0 },
+      { label: 'Card', amount: methods.card ?? 0 },
+    ];
+    const total = rows.reduce((s, r) => s + r.amount, 0);
+    return {
+      total,
+      rows: rows.map((r) => ({
+        ...r,
+        percent: total > 0 ? Math.round((r.amount / total) * 100) : 0,
+      })),
+    };
+  });
+  readonly expenseRows = computed(() => {
+    const from = this.from();
+    const to = this.to();
+    return this.store
+      .expenses()
+      .filter((e) => e.date >= from && e.date <= to)
+      .sort((a, b) => b.date.localeCompare(a.date));
+  });
+  readonly outstandingRows = computed(() =>
+    this.store.payments().filter((p) => p.status === 'pending'),
+  );
+  readonly profit = computed(() => {
+    const revenue = this.report()?.revenue ?? 0;
+    const expenses = this.report()?.expenses ?? 0;
+    const net = revenue - expenses;
+    return { revenue, expenses, net, margin: revenue > 0 ? Math.round((net / revenue) * 100) : 0 };
+  });
   readonly performance = computed(() =>
     this.store.employees().map((e) => ({
       ...e,
@@ -119,12 +168,16 @@ export class ReportsComponent {
     return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
   }
 
+  initials(name: string): string {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? parts[0]?.[1] ?? '')).toUpperCase() || '?';
+  }
+
   /** Exports the already-loaded report; no extra query is made. */
   exportCsv() {
     const r = this.report();
     if (!r) return;
-    const cell = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-    const rows: string[][] = [
+    const rows: unknown[][] = [
       ['Section', 'Label', 'Count', 'Revenue'],
       ['Summary', 'Revenue', '', String(r.revenue)],
       ['Summary', 'Services', String(r.services), ''],
@@ -138,7 +191,7 @@ export class ReportsComponent {
       ...r.employees.map((e) => ['Employee', e.employee_id, String(e.visits), String(e.revenue)]),
       ...r.chart.map((c) => ['Day', c.label, '', String(c.value)]),
     ];
-    const csv = rows.map((row) => row.map(cell).join(',')).join('\r\n');
+    const csv = toCsv(rows);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;

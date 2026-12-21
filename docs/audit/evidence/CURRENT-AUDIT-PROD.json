@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-AUDIT-PROD",
+  "command": "npm audit --omit=dev --json",
+  "started": "2026-12-19T18:04:41.262Z",
+  "ended": "2026-12-19T18:04:43.331Z",
+  "durationMs": 2069,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-AUDIT-PROD.log"
+}

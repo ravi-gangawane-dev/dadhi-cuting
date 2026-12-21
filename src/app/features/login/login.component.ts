@@ -5,13 +5,14 @@ import { SalonStoreService } from '../../core/services/salon-store.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { ToastService } from '../../core/services/toast.service';
 import { CustomDialogComponent } from '../../shared/components/custom-dialog/custom-dialog.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 import { isMobile, normaliseMobile } from '../../core/services/mobile';
 import { otpErrorMessage } from '../../core/services/auth-errors';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, RouterLink, CustomDialogComponent],
+  imports: [FormsModule, RouterLink, CustomDialogComponent, IconComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })

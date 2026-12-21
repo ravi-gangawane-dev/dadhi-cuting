@@ -1,0 +1,9 @@
+{
+  "id": "TYPES",
+  "command": "npx tsc --noEmit -p tsconfig.app.json",
+  "started": "2026-12-20T08:27:27.027Z",
+  "ended": "2026-12-20T08:27:38.601Z",
+  "durationMs": 11574,
+  "exitCode": 0,
+  "log": "evidence/TYPES.log"
+}

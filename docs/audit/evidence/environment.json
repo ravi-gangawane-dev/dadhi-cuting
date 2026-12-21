@@ -1,0 +1,24 @@
+{
+  "auditId": "DC-AUDIT-20261218175839",
+  "timestamp": "2026-12-18T17:58:39.134Z",
+  "localTimestamp": "18/12/2026, 11:28:39 pm",
+  "timezone": "Asia/Calcutta",
+  "repository": "DadhiCuting",
+  "branch": "main",
+  "commit": "c3667384e4e251a8924704a824110851d05e4ec6",
+  "initialWorktree": "?? scripts/audit/",
+  "node": "v22.22.3",
+  "platform": "win32",
+  "packages": {
+    "@angular/core": "22.2.3",
+    "@angular/cli": "22.2.4",
+    "typescript": "6.0.3",
+    "@supabase/supabase-js": "2.118.0",
+    "@playwright/test": "1.64.1",
+    "vitest": "5.0.5",
+    "@electric-sql/pglite": "0.5.11",
+    "tailwindcss": "4.3.3"
+  },
+  "environment": "Local production-build browser fixture + isolated PGlite; connected hosted Supabase treated as production-like, read-only business-data access only",
+  "baselineCount": 195
+}

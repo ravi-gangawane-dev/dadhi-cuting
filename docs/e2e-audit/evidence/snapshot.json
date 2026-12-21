@@ -1,0 +1,1007 @@
+{
+  "timestamp": "2026-12-20T08:27:25.542Z",
+  "commit": "c3667384e4e251a8924704a824110851d05e4ec6",
+  "status": "A  docs/audit/DADHICUTING_AUDIT_PROGRESS.json\nA  docs/audit/DADHICUTING_BUG_REPORT.md\nA  docs/audit/DADHICUTING_DATABASE_AUDIT.md\nA  docs/audit/DADHICUTING_DATABASE_MIGRATION_REPORT.md\nA  docs/audit/DADHICUTING_E2E_TEST_REPORT.md\nA  docs/audit/DADHICUTING_EXECUTIVE_SUMMARY.md\nA  docs/audit/DADHICUTING_FEATURE_STATUS.csv\nA  docs/audit/DADHICUTING_FINAL_RELEASE_CHECKLIST.md\nA  docs/audit/DADHICUTING_IMPLEMENTATION_REPORT.md\nA  docs/audit/DADHICUTING_IMPLEMENTATION_SPECIFICATION.md\nA  docs/audit/DADHICUTING_MVP_AUDIT_REPORT.md\nA  docs/audit/DADHICUTING_PERFORMANCE_REPORT.md\nA  docs/audit/DADHICUTING_REGRESSION_TEST_REPORT.md\nA  docs/audit/DADHICUTING_RELEASE_READINESS.md\nA  docs/audit/DADHICUTING_REMEDIATION_PLAN.md\nA  docs/audit/DADHICUTING_REQUIREMENTS_TRACEABILITY.csv\nA  docs/audit/DADHICUTING_SECURITY_AUDIT.md\nA  docs/audit/DADHICUTING_SECURITY_VALIDATION.md\nA  docs/audit/DADHICUTING_TEST_CASES.csv\nA  docs/audit/DADHICUTING_UI_UX_AUDIT.md\nA  docs/audit/evidence/AUDIT-BROWSER.log\nA  docs/audit/evidence/AUDIT-BUILD.log\nA  docs/audit/evidence/AUDIT-DB.log\nA  docs/audit/evidence/AUDIT-E2E.log\nA  docs/audit/evidence/AUDIT-LINT.log\nA  docs/audit/evidence/AUDIT-NPM-AUDIT-PROD.err\nA  docs/audit/evidence/AUDIT-NPM-AUDIT-PROD.json\nA  docs/audit/evidence/AUDIT-UNIT.log\nA  docs/audit/evidence/BROWSER-EXTENDED.json\nA  docs/audit/evidence/BROWSER-EXTENDED.log\nA  docs/audit/evidence/BROWSER-TARGETED.json\nA  docs/audit/evidence/BROWSER-TARGETED.log\nA  docs/audit/evidence/BROWSER.json\nA  docs/audit/evidence/BROWSER.log\nA  docs/audit/evidence/BUILD-DEV.json\nA  docs/audit/evidence/BUILD-DEV.log\nA  docs/audit/evidence/BUILD-PROD.json\nA  docs/audit/evidence/BUILD-PROD.log\nA  docs/audit/evidence/CURRENT-AUDIT-ALL.json\nA  docs/audit/evidence/CURRENT-AUDIT-ALL.log\nA  docs/audit/evidence/CURRENT-AUDIT-PROD.json\nA  docs/audit/evidence/CURRENT-AUDIT-PROD.log\nA  docs/audit/evidence/CURRENT-BROWSER.json\nA  docs/audit/evidence/CURRENT-BROWSER.log\nA  docs/audit/evidence/CURRENT-BUILD-DEV.json\nA  docs/audit/evidence/CURRENT-BUILD-DEV.log\nA  docs/audit/evidence/CURRENT-BUILD.json\nA  docs/audit/evidence/CURRENT-BUILD.log\nA  docs/audit/evidence/CURRENT-DB-EXTENDED.json\nA  docs/audit/evidence/CURRENT-DB-EXTENDED.log\nA  docs/audit/evidence/CURRENT-DB.json\nA  docs/audit/evidence/CURRENT-DB.log\nA  docs/audit/evidence/CURRENT-LIVE-SCHEMA.json\nA  docs/audit/evidence/CURRENT-LIVE-SCHEMA.log\nA  docs/audit/evidence/CURRENT-LIVE.json\nA  docs/audit/evidence/CURRENT-LIVE.log\nA  docs/audit/evidence/CURRENT-RECEIPT.json\nA  docs/audit/evidence/CURRENT-RECEIPT.log\nA  docs/audit/evidence/CURRENT-TYPES.json\nA  docs/audit/evidence/CURRENT-TYPES.log\nA  docs/audit/evidence/CURRENT-UNIT.json\nA  docs/audit/evidence/CURRENT-UNIT.log\nA  docs/audit/evidence/DB-EXTENDED.json\nA  docs/audit/evidence/DB-EXTENDED.log\nA  docs/audit/evidence/DB.json\nA  docs/audit/evidence/DB.log\nA  docs/audit/evidence/DEPENDENCIES.json\nA  docs/audit/evidence/DEPENDENCIES.log\nA  docs/audit/evidence/LIVE-SCHEMA.json\nA  docs/audit/evidence/LIVE-SCHEMA.log\nA  docs/audit/evidence/LIVE.json\nA  docs/audit/evidence/LIVE.log\nA  docs/audit/evidence/PROD-DEPS.json\nA  docs/audit/evidence/PROD-DEPS.log\nA  docs/audit/evidence/TYPES.json\nA  docs/audit/evidence/TYPES.log\nA  docs/audit/evidence/UNIT.json\nA  docs/audit/evidence/UNIT.log\nA  docs/audit/evidence/VULNERABILITIES.json\nA  docs/audit/evidence/VULNERABILITIES.log\nA  docs/audit/evidence/additional-browser-tests-attempt1.json\nA  docs/audit/evidence/additional-browser-tests.json\nA  docs/audit/evidence/baseline.json\nA  docs/audit/evidence/browsers.json\nA  docs/audit/evidence/database-extended.json\nA  docs/audit/evidence/environment.json\nA  docs/audit/evidence/financial-reconciliation.json\nA  docs/audit/evidence/fixture-tests.json\nA  docs/audit/evidence/live-dataset.json\nA  docs/audit/evidence/live-network.json\nA  docs/audit/evidence/live-reconciliation.json\nA  docs/audit/evidence/live-tests.json\nA  docs/audit/evidence/performance.json\nA  docs/audit/evidence/report-fixture.csv\nA  docs/audit/evidence/responsive.json\nA  docs/audit/evidence/resume-20261219/additional-browser-tests.json\nA  docs/audit/evidence/resume-20261219/browsers.json\nA  docs/audit/evidence/resume-20261219/fixture-tests.json\nA  docs/audit/evidence/resume-20261219/live-dataset.json\nA  docs/audit/evidence/resume-20261219/live-network.json\nA  docs/audit/evidence/resume-20261219/live-reconciliation.json\nA  docs/audit/evidence/resume-20261219/live-tests.json\nA  docs/audit/evidence/resume-20261219/performance.json\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_AUDIT_PROGRESS.json\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_BUG_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_DATABASE_AUDIT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_DATABASE_MIGRATION_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_E2E_TEST_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_EXECUTIVE_SUMMARY.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_FEATURE_STATUS.csv\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_FINAL_RELEASE_CHECKLIST.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_IMPLEMENTATION_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_IMPLEMENTATION_SPECIFICATION.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_MVP_AUDIT_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_PERFORMANCE_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_REGRESSION_TEST_REPORT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_RELEASE_READINESS.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_REMEDIATION_PLAN.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_REQUIREMENTS_TRACEABILITY.csv\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_SECURITY_AUDIT.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_SECURITY_VALIDATION.md\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_TEST_CASES.csv\nA  docs/audit/evidence/resume-20261219/prior-reports/DADHICUTING_UI_UX_AUDIT.md\nA  docs/audit/evidence/resume-20261219/receipt-tests.json\nA  docs/audit/evidence/resume-20261219/receipt/RECEIPT-PARTIAL.png\nA  docs/audit/evidence/resume-20261219/receipt/RECEIPT-trace.zip\nA  docs/audit/evidence/resume-20261219/report-fixture.csv\nA  docs/audit/evidence/resume-20261219/report-statistics.json\nA  docs/audit/evidence/resume-20261219/report-validation.json\nA  docs/audit/evidence/resume-20261219/responsive.json\nA  docs/audit/evidence/resume-20261219/revision-validation.json\nA  docs/audit/evidence/resume-20261219/screen-observations.json\nA  docs/audit/evidence/resume-20261219/screenshots/01_Login-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/01_Login-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/02_Dashboard-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/02_Dashboard-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/03_Add_Service-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/03_Add_Service-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/04_Services___Pricing-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/04_Services___Pricing-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/05_Employee_List-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/05_Employee_List-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/06_Employee_Profile-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/06_Employee_Profile-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/07_Customer_List-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/07_Customer_List-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/08_Customer_Profile-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/08_Customer_Profile-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/09_Payments-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/09_Payments-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/10_Collect_Payment-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/10_Collect_Payment-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/11_Expenses-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/11_Expenses-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/12_Add_Expense-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/12_Add_Expense-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/13_Daily_Closing-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/13_Daily_Closing-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/14_Reports___Insights-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/14_Reports___Insights-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/15_Notifications-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/15_Notifications-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/16_Settings-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/16_Settings-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/17_Salon_Profile-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/17_Salon_Profile-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/18_Appointments-1366.png\nA  docs/audit/evidence/resume-20261219/screenshots/18_Appointments-390.png\nA  docs/audit/evidence/resume-20261219/screenshots/19_dashboard_chart.png\nA  docs/audit/evidence/resume-20261219/screenshots/20_Receipt.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-catalog-services.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-closing.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-customers.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-dashboard.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-employees.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-expenses.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-payments.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-reports.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-services-new.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-settings-salon.png\nA  docs/audit/evidence/resume-20261219/screenshots/LIVE-settings.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-EMP-PAGING.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-EXP-SEARCH.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-INVOICE-SEARCH.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-LANGUAGE-LINK.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-LANGUAGE.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-POS-CUSTOMER.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-QUANTITY.png\nA  docs/audit/evidence/resume-20261219/screenshots/UI-ROLE-CAPABILITY.png\nA  docs/audit/evidence/resume-20261219/screenshots/marathi-320.png\nA  docs/audit/evidence/resume-20261219/snapshot.json\nA  docs/audit/evidence/resume-20261219/source-review.json\nA  docs/audit/evidence/screen-observations.json\nA  docs/audit/evidence/screenshots/01_Login-1366.png\nA  docs/audit/evidence/screenshots/01_Login-390.png\nA  docs/audit/evidence/screenshots/02_Dashboard-1366.png\nA  docs/audit/evidence/screenshots/02_Dashboard-390.png\nA  docs/audit/evidence/screenshots/03_Add_Service-1366.png\nA  docs/audit/evidence/screenshots/03_Add_Service-390.png\nA  docs/audit/evidence/screenshots/04_Services___Pricing-1366.png\nA  docs/audit/evidence/screenshots/04_Services___Pricing-390.png\nA  docs/audit/evidence/screenshots/05_Employee_List-1366.png\nA  docs/audit/evidence/screenshots/05_Employee_List-390.png\nA  docs/audit/evidence/screenshots/06_Employee_Profile-1366.png\nA  docs/audit/evidence/screenshots/06_Employee_Profile-390.png\nA  docs/audit/evidence/screenshots/07_Customer_List-1366.png\nA  docs/audit/evidence/screenshots/07_Customer_List-390.png\nA  docs/audit/evidence/screenshots/08_Customer_Profile-1366.png\nA  docs/audit/evidence/screenshots/08_Customer_Profile-390.png\nA  docs/audit/evidence/screenshots/09_Payments-1366.png\nA  docs/audit/evidence/screenshots/09_Payments-390.png\nA  docs/audit/evidence/screenshots/10_Collect_Payment-1366.png\nA  docs/audit/evidence/screenshots/10_Collect_Payment-390.png\nA  docs/audit/evidence/screenshots/11_Expenses-1366.png\nA  docs/audit/evidence/screenshots/11_Expenses-390.png\nA  docs/audit/evidence/screenshots/12_Add_Expense-1366.png\nA  docs/audit/evidence/screenshots/12_Add_Expense-390.png\nA  docs/audit/evidence/screenshots/13_Daily_Closing-1366.png\nA  docs/audit/evidence/screenshots/13_Daily_Closing-390.png\nA  docs/audit/evidence/screenshots/14_Reports___Insights-1366.png\nA  docs/audit/evidence/screenshots/14_Reports___Insights-390.png\nA  docs/audit/evidence/screenshots/15_Notifications-1366.png\nA  docs/audit/evidence/screenshots/15_Notifications-390.png\nA  docs/audit/evidence/screenshots/16_Settings-1366.png\nA  docs/audit/evidence/screenshots/16_Settings-390.png\nA  docs/audit/evidence/screenshots/17_Salon_Profile-1366.png\nA  docs/audit/evidence/screenshots/17_Salon_Profile-390.png\nA  docs/audit/evidence/screenshots/18_Appointments-1366.png\nA  docs/audit/evidence/screenshots/18_Appointments-390.png\nA  docs/audit/evidence/screenshots/19_dashboard_chart.png\nA  docs/audit/evidence/screenshots/LIVE-catalog-services.png\nA  docs/audit/evidence/screenshots/LIVE-closing.png\nA  docs/audit/evidence/screenshots/LIVE-customers.png\nA  docs/audit/evidence/screenshots/LIVE-dashboard.png\nA  docs/audit/evidence/screenshots/LIVE-employees.png\nA  docs/audit/evidence/screenshots/LIVE-expenses.png\nA  docs/audit/evidence/screenshots/LIVE-payments.png\nA  docs/audit/evidence/screenshots/LIVE-reports.png\nA  docs/audit/evidence/screenshots/LIVE-services-new.png\nA  docs/audit/evidence/screenshots/LIVE-settings-salon.png\nA  docs/audit/evidence/screenshots/LIVE-settings.png\nA  docs/audit/evidence/screenshots/UI-EMP-PAGING.png\nA  docs/audit/evidence/screenshots/UI-EXP-SEARCH.png\nA  docs/audit/evidence/screenshots/UI-INVOICE-SEARCH.png\nA  docs/audit/evidence/screenshots/UI-LANGUAGE-LINK.png\nA  docs/audit/evidence/screenshots/UI-LANGUAGE.png\nA  docs/audit/evidence/screenshots/UI-POS-CUSTOMER.png\nA  docs/audit/evidence/screenshots/UI-QUANTITY.png\nA  docs/audit/evidence/screenshots/UI-ROLE-CAPABILITY.png\nA  docs/audit/evidence/screenshots/marathi-320.png\nA  docs/audit/evidence/test-data-inventory.json\nA  docs/figma-implementation/01-design-audit.md\nA  docs/figma-implementation/02-screen-route-mapping.md\nA  docs/figma-implementation/03-design-system.md\nA  docs/figma-implementation/04-component-inventory.md\nA  docs/figma-implementation/05-implementation-plan.md\nA  docs/figma-implementation/06-implementation-progress.md\nA  docs/figma-implementation/07-responsive-testing.md\nA  docs/figma-implementation/08-visual-regression-report.md\nA  docs/figma-implementation/09-functional-regression-report.md\nA  docs/figma-implementation/10-accessibility-report.md\nA  docs/figma-implementation/11-known-issues.md\nA  docs/figma-implementation/12-files-changed.md\nA  docs/figma-implementation/13-final-implementation-report.md\nA  docs/figma-implementation/evidence/browser-tests.log\nA  docs/figma-implementation/evidence/build.log\nA  docs/figma-implementation/evidence/comparison-results.json\nA  docs/figma-implementation/evidence/db-tests.log\nA  docs/figma-implementation/evidence/unit-tests.log\nA  docs/figma-implementation/evidence/visual-regression.log\nA  docs/figma-implementation/visual-regression/actual/01-login-desktop.png\nA  docs/figma-implementation/visual-regression/actual/01-login-mobile.png\nA  docs/figma-implementation/visual-regression/actual/02-dashboard-desktop.png\nA  docs/figma-implementation/visual-regression/actual/02-dashboard-mobile.png\nA  docs/figma-implementation/visual-regression/actual/03-pos-walkin-entry-desktop.png\nA  docs/figma-implementation/visual-regression/actual/03-pos-walkin-entry-mobile.png\nA  docs/figma-implementation/visual-regression/actual/04-service-catalogue-desktop.png\nA  docs/figma-implementation/visual-regression/actual/04-service-catalogue-mobile.png\nA  docs/figma-implementation/visual-regression/actual/05-employee-directory-desktop.png\nA  docs/figma-implementation/visual-regression/actual/05-employee-directory-mobile.png\nA  docs/figma-implementation/visual-regression/actual/06-customer-directory-desktop.png\nA  docs/figma-implementation/visual-regression/actual/06-customer-directory-mobile.png\nA  docs/figma-implementation/visual-regression/actual/07-expense-overview-desktop.png\nA  docs/figma-implementation/visual-regression/actual/07-expense-overview-mobile.png\nA  docs/figma-implementation/visual-regression/actual/08-expense-add-desktop.png\nA  docs/figma-implementation/visual-regression/actual/08-expense-add-mobile.png\nA  docs/figma-implementation/visual-regression/actual/09-payment-overview-desktop.png\nA  docs/figma-implementation/visual-regression/actual/09-payment-overview-mobile.png\nA  docs/figma-implementation/visual-regression/actual/10-daily-closing-desktop.png\nA  docs/figma-implementation/visual-regression/actual/10-daily-closing-mobile.png\nA  docs/figma-implementation/visual-regression/actual/11-revenue-report-desktop.png\nA  docs/figma-implementation/visual-regression/actual/11-revenue-report-mobile.png\nA  docs/figma-implementation/visual-regression/actual/12-general-settings-desktop.png\nA  docs/figma-implementation/visual-regression/actual/12-general-settings-mobile.png\nA  docs/figma-implementation/visual-regression/actual/13-profile-overview-desktop.png\nA  docs/figma-implementation/visual-regression/actual/13-profile-overview-mobile.png\nA  docs/figma-implementation/visual-regression/actual/14-salon-profile-editor-1600.png\nA  docs/figma-implementation/visual-regression/actual/15-dashboard-theme-desktop.png\nA  docs/figma-implementation/visual-regression/actual/15-dashboard-theme-mobile.png\nA  docs/figma-implementation/visual-regression/comparison-results.json\nA  docs/figma-implementation/visual-regression/differences/01-login-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/01-login-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/02-dashboard-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/02-dashboard-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/03-pos-walkin-entry-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/03-pos-walkin-entry-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/04-service-catalogue-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/04-service-catalogue-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/05-employee-directory-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/05-employee-directory-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/06-customer-directory-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/06-customer-directory-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/07-expense-overview-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/07-expense-overview-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/08-expense-add-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/08-expense-add-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/09-payment-overview-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/09-payment-overview-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/10-daily-closing-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/10-daily-closing-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/11-revenue-report-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/11-revenue-report-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/12-general-settings-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/12-general-settings-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/13-profile-overview-desktop-diff.png\nA  docs/figma-implementation/visual-regression/differences/13-profile-overview-mobile-diff.png\nA  docs/figma-implementation/visual-regression/differences/14-salon-profile-editor-design1600-diff.png\nA  docs/figma-implementation/visual-regression/reference/01-login-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/01-login-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/02-dashboard-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/02-dashboard-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/03-pos-walkin-entry-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/03-pos-walkin-entry-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/04-service-catalogue-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/04-service-catalogue-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/05-employee-directory-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/05-employee-directory-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/06-customer-directory-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/06-customer-directory-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/07-expense-overview-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/07-expense-overview-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/08-expense-add-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/08-expense-add-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/09-payment-overview-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/09-payment-overview-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/10-daily-closing-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/10-daily-closing-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/11-revenue-report-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/11-revenue-report-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/12-general-settings-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/12-general-settings-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/13-profile-overview-desktop-reference.png\nA  docs/figma-implementation/visual-regression/reference/13-profile-overview-mobile-reference.png\nA  docs/figma-implementation/visual-regression/reference/14-salon-profile-editor-design.webp\nA  docs/ui-implementation/DESIGN_SYSTEM.md\nA  docs/ui-implementation/FIGMA_ANGULAR_COMPONENT_MAPPING.md\nA  docs/ui-implementation/FIGMA_DESIGN_INVENTORY.md\nA  docs/ui-implementation/FINAL_UI_IMPLEMENTATION_REPORT.md\nA  docs/ui-implementation/UI_IMPLEMENTATION_GAPS.md\nA  docs/ui-implementation/UI_IMPLEMENTATION_PLAN.md\nA  docs/ui-implementation/UI_IMPLEMENTATION_PROGRESS.md\nA  public/assets/images/salon-cover.jpg\nM  reports/figma-responsive-results.json\nM  reports/figma-screenshots/01_Login-1440.png\nM  reports/figma-screenshots/01_Login-390.png\nM  reports/figma-screenshots/02_Dashboard-1440.png\nM  reports/figma-screenshots/02_Dashboard-390.png\nM  reports/figma-screenshots/03_Add_Service-1440.png\nM  reports/figma-screenshots/03_Add_Service-390.png\nM  reports/figma-screenshots/04_Services___Pricing-1440.png\nM  reports/figma-screenshots/04_Services___Pricing-390.png\nM  reports/figma-screenshots/05_Employee_List-1440.png\nM  reports/figma-screenshots/05_Employee_List-390.png\nM  reports/figma-screenshots/06_Employee_Profile-1440.png\nM  reports/figma-screenshots/06_Employee_Profile-390.png\nM  reports/figma-screenshots/07_Customer_List-1440.png\nM  reports/figma-screenshots/07_Customer_List-390.png\nM  reports/figma-screenshots/08_Customer_Profile-1440.png\nM  reports/figma-screenshots/08_Customer_Profile-390.png\nM  reports/figma-screenshots/09_Payments-1440.png\nM  reports/figma-screenshots/09_Payments-390.png\nM  reports/figma-screenshots/10_Collect_Payment-1440.png\nM  reports/figma-screenshots/10_Collect_Payment-390.png\nM  reports/figma-screenshots/11_Expenses-1440.png\nM  reports/figma-screenshots/11_Expenses-390.png\nM  reports/figma-screenshots/12_Add_Expense-1440.png\nM  reports/figma-screenshots/12_Add_Expense-390.png\nM  reports/figma-screenshots/13_Daily_Closing-1440.png\nM  reports/figma-screenshots/13_Daily_Closing-390.png\nM  reports/figma-screenshots/14_Reports___Insights-1440.png\nM  reports/figma-screenshots/14_Reports___Insights-390.png\nM  reports/figma-screenshots/15_Notifications-1440.png\nM  reports/figma-screenshots/15_Notifications-390.png\nM  reports/figma-screenshots/16_Settings-1440.png\nM  reports/figma-screenshots/16_Settings-390.png\nM  reports/figma-screenshots/17_Salon_Profile-1440.png\nM  reports/figma-screenshots/17_Salon_Profile-390.png\nM  reports/figma-screenshots/18_Appointments-1440.png\nM  reports/figma-screenshots/18_Appointments-390.png\nM  reports/figma-screenshots/19_dashboard_chart.png\nA  reports/figma-screenshots/20_Receipt.png\nM  reports/figma-screenshots/marathi-320.png\nA  scripts/audit/browser-fixture.generated.mjs\nA  scripts/audit/database-extended.mjs\nA  scripts/audit/discover.mjs\nA  scripts/audit/generate-reports.mjs\nA  scripts/audit/live-readonly.mjs\nA  scripts/audit/prepare-fixture.mjs\nA  scripts/audit/prepare-receipt.mjs\nA  scripts/audit/receipt.generated.mjs\nA  scripts/audit/run-command.mjs\nA  scripts/audit/schema-readonly.sql\nA  scripts/audit/validate-reports.mjs\nM  scripts/test-browser.mjs\nM  scripts/test-database.mjs\nA  scripts/visual-regression.mjs\nM  src/app/app.html\nM  src/app/app.routes.ts\nM  src/app/app.ts\nM  src/app/core/data-access/database.types.ts\nM  src/app/core/data-access/salon-data.service.ts\nM  src/app/core/data-access/salon-mappers.ts\nM  src/app/core/data-access/storage.service.ts\nA  src/app/core/services/csv.spec.ts\nA  src/app/core/services/csv.ts\nA  src/app/core/services/date-format.spec.ts\nA  src/app/core/services/date-format.ts\nM  src/app/core/services/salon-store.service.ts\nM  src/app/core/services/ui-state.service.ts\nM  src/app/features/appointments/appointments.component.html\nM  src/app/features/customers/customer-profile/customer-profile.component.html\nM  src/app/features/customers/customers-list/customers-list.component.html\nM  src/app/features/customers/customers-list/customers-list.component.ts\nM  src/app/features/daily-closing/daily-closing.component.html\nM  src/app/features/dashboard/dashboard.component.html\nM  src/app/features/dashboard/dashboard.component.ts\nM  src/app/features/employees/employee-profile/employee-profile.component.html\nM  src/app/features/employees/employees-list/employees-list.component.html\nM  src/app/features/expenses/add-expense/add-expense.component.html\nM  src/app/features/expenses/expenses-list/expenses-list.component.html\nM  src/app/features/login/login.component.html\nM  src/app/features/notifications/notifications.component.html\nM  src/app/features/payments/collect-payment/collect-payment.component.html\nM  src/app/features/payments/payments-list/payments-list.component.html\nM  src/app/features/payments/payments-list/payments-list.component.ts\nA  src/app/features/payments/receipt/receipt.component.html\nA  src/app/features/payments/receipt/receipt.component.scss\nA  src/app/features/payments/receipt/receipt.component.ts\nM  src/app/features/reports/reports.component.html\nM  src/app/features/reports/reports.component.ts\nM  src/app/features/services/add-service/add-service.component.html\nM  src/app/features/services/services-list/services-list.component.html\nM  src/app/features/services/services-list/services-list.component.ts\nM  src/app/features/settings/salon-profile/salon-profile.component.html\nM  src/app/features/settings/salon-profile/salon-profile.component.scss\nM  src/app/features/settings/salon-profile/salon-profile.component.ts\nM  src/app/features/settings/settings.component.html\nM  src/app/features/settings/settings.component.ts\nM  src/app/shared/components/app-header/app-header.component.html\nM  src/app/shared/components/app-header/app-header.component.ts\nA  src/app/shared/components/app-sidebar/app-sidebar.component.html\nA  src/app/shared/components/app-sidebar/app-sidebar.component.scss\nA  src/app/shared/components/app-sidebar/app-sidebar.component.ts\nM  src/app/shared/components/bottom-navigation/bottom-navigation.component.html\nM  src/app/shared/components/bottom-navigation/bottom-navigation.component.ts\nM  src/app/shared/components/chart-container/chart-container.component.html\nM  src/app/shared/components/icon/icon.component.html\nM  src/app/shared/models/salon.models.ts\nM  src/styles.css\nA  supabase/migrations/202612190001_customer_archiving.sql\nA  supabase/migrations/202612190002_service_description.sql\nA  supabase/migrations/202612190003_service_image.sql\nA  supabase/migrations/202612190004_date_format.sql\nA  supabase/migrations/202612190005_receipt_prefs.sql\nA  supabase/migrations/202612190006_customer_archive_guard.sql\nA  supabase/migrations/202612190007_service_storage.sql\nA  supabase/migrations/202612190008_service_description_limit.sql\n?? scripts/e2e-audit/\n",
+  "files": [
+    {
+      "path": "public/favicon.ico",
+      "sha256": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f"
+    },
+    {
+      "path": "scripts/visual-regression.mjs",
+      "sha256": "8057bea1f6691b930a8e2d170f1bb96b97601e556231062f6129104fd5054933"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "04231f38cd1c523ba22389920617b8b21c4696117e2466fad14d1eb609798375"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "a53d8bf50034149a8d8b171377d40bfa2cb72535f30894af63a4429355332c76"
+    },
+    {
+      "path": "scripts/totp.mjs",
+      "sha256": "bd6bc660a84815ef74a7a906616b70a65ce2b71cac796f48395e492c2862c494"
+    },
+    {
+      "path": "src/index.html",
+      "sha256": "3a871bd0a31f643242bc7791ee006da7bbc9eaf9c3607f1554d1ea4c18047189"
+    },
+    {
+      "path": "scripts/test-database.mjs",
+      "sha256": "83f899ad318c30cf5790838f35fa81d5c486f72a18a740c5f0b9fe2abcb34805"
+    },
+    {
+      "path": "scripts/test-browser.mjs",
+      "sha256": "7047a2e29e71e13d05f0bf914d9fec0b229c0855055d7237c33c896f52c02ae8"
+    },
+    {
+      "path": "scripts/read-mail.mjs",
+      "sha256": "be2baab5b80762226590face4db49f94eab3bb1292504b7209b2a749bf165e21"
+    },
+    {
+      "path": "scripts/enable-phone-provider.mjs",
+      "sha256": "7d375c0503fbaa57b3406c3eef7e99149bfb40012717190ba6cd1f227fd43a3f"
+    },
+    {
+      "path": "src/environments/environment.ts",
+      "sha256": "2b277cfc8df775e00a5c011e6e39abe692a29548aaca33fc321766f47600d80e"
+    },
+    {
+      "path": "scripts/bootstrap-super-admin.mjs",
+      "sha256": "b9f47cda17aee25444a2dfe2858e32221e3d988da3a955d84f7e16605e2436ad"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sha256": "d4b04293aa9d1a673885804e0cd95cd75e452a6ebd49420b52c3cf1590297985"
+    },
+    {
+      "path": "scripts/configure-environment.mjs",
+      "sha256": "86856d44a426bda63ad98b30c00cb23a631b22fd9a5609065b04e379729dd72a"
+    },
+    {
+      "path": "supabase/inspect.sql",
+      "sha256": "9bf21e08ef25ad8d2279119b49de288eaf3ea9ff4512cf395e950eeb5712c6e0"
+    },
+    {
+      "path": "public/assets/images/salon-cover.jpg",
+      "sha256": "abceb9505aa7fe3b56380cdb9a386041866488316c507232761c9712d36e1d26"
+    },
+    {
+      "path": "public/assets/images/logo.png",
+      "sha256": "66ce78cb76b798ae278ed5c343b70dbb7055f6b6e6012e331af1f817454dfe0b"
+    },
+    {
+      "path": "public/assets/images/dadhicutting-logo.svg",
+      "sha256": "ed6431591c60b2eb78b83bdab64fc67cc277786a74be824a2ba25668493df8f3"
+    },
+    {
+      "path": "supabase/migrations/202612190008_service_description_limit.sql",
+      "sha256": "ca125020c33e0c9dbed7eaef5901db9747eaa7a84473aeda60e097324ea9d27b"
+    },
+    {
+      "path": "supabase/migrations/202612190007_service_storage.sql",
+      "sha256": "369f13c9aa0edb79c24dc33f9c84dba98a6f20f1c562126e8d497e9377412f13"
+    },
+    {
+      "path": "supabase/migrations/202612190006_customer_archive_guard.sql",
+      "sha256": "5dcaddc1f0123eb5fd4a1298a3a94017090f672b2de4b7d10a08b6da6267b758"
+    },
+    {
+      "path": "supabase/migrations/202612190005_receipt_prefs.sql",
+      "sha256": "df3e773a3949c0894623d7e483306f4f12e0064812e60e12f04974057efcdb77"
+    },
+    {
+      "path": "supabase/migrations/202612190004_date_format.sql",
+      "sha256": "8226f8921a521dd4a0043fd60663e93ffaa3aca8c520d7cdf19252453df497b4"
+    },
+    {
+      "path": "supabase/migrations/202612190003_service_image.sql",
+      "sha256": "8097f4eef80e328be78d9091a10f5103fba56a68db3c72f8a08d5299e89b69cb"
+    },
+    {
+      "path": "supabase/migrations/202612190002_service_description.sql",
+      "sha256": "1034db2c31c52c5e629d09550a0029a448c7162d1fae5f7b4e65bb9cac109902"
+    },
+    {
+      "path": "supabase/migrations/202612190001_customer_archiving.sql",
+      "sha256": "6962073b433d854c7a0a4e96af1dddb594c10db8accfa69513c11d1aeb2b3722"
+    },
+    {
+      "path": "supabase/migrations/202610250006_staff_permissions.sql",
+      "sha256": "1b43d8c1e9bc1176732ba95637ac343849c4d0e83556200484516d296ad9cfce"
+    },
+    {
+      "path": "supabase/migrations/202610250005_feature_state_scope.sql",
+      "sha256": "e9bbdd8e3e3deb60233b82d2e5a4157ead2032c66a7215a3b51419b5bcc80d15"
+    },
+    {
+      "path": "supabase/migrations/202610250004_owner_role_additions.sql",
+      "sha256": "eb01b71747517b53c577952f9739473999eaf861bcbe6e0de4559cacf12974d2"
+    },
+    {
+      "path": "supabase/migrations/202610250003_platform_admin_verdict_rpc.sql",
+      "sha256": "ef68e7cbc772cc2296a89ea1f28e7bdc563384c44b8465db3f44abb346e59e99"
+    },
+    {
+      "path": "supabase/migrations/202610250002_feature_flags.sql",
+      "sha256": "c89870be0bb7003079346d3f2fe8bbaa6e7d2c83e18151baf3e3bcbb2c2ccf6a"
+    },
+    {
+      "path": "supabase/migrations/202610250001_platform_rbac.sql",
+      "sha256": "635ca8f0b0c26040a0b8509a4f19a8cbfe6808688aa3a06c0ded6e34ff3c1585"
+    },
+    {
+      "path": "supabase/migrations/202610240007_mobile_login.sql",
+      "sha256": "c935e7811692dae3b006d565e7951f588949c54e1d32e25e70a569fdf72c859a"
+    },
+    {
+      "path": "supabase/migrations/202610240006_corrections.sql",
+      "sha256": "459dc596ce8a0b2a207e5ebe1cb51c84b79b7addd56f8e2b5df351859cc4f26d"
+    },
+    {
+      "path": "supabase/migrations/202610240005_onboarding.sql",
+      "sha256": "2bcc1c871710bcc828bc2d0629cec8f49629423aafe2c164f2f3b87f9046521c"
+    },
+    {
+      "path": "supabase/migrations/202610240004_integrity.sql",
+      "sha256": "8a9eb0b8fbd4dfe3d008a85ebe5a06733d6e62eb3e10af0a506a5080bc8225e1"
+    },
+    {
+      "path": "supabase/migrations/202610240003_storage.sql",
+      "sha256": "219d9972029766ec6d94c155a20f1c40dabf6121b15a6e8c1961fcbf3c7d6e75"
+    },
+    {
+      "path": "supabase/migrations/202610240002_operations.sql",
+      "sha256": "4634efeeee247715f72ba0ddc87109e011d6728df91a39e0e878b014f97dcdef"
+    },
+    {
+      "path": "supabase/migrations/202610240001_core.sql",
+      "sha256": "3aae4259ce9ed9c2c9edb850836ce17bfc56adc3fabea7767c74b25d261dff32"
+    },
+    {
+      "path": "src/app/app.routes.ts",
+      "sha256": "d1825b86cb0f42d6c3102a098a878af895fd7ab00086ca9da6a5aec3ab1ae05e"
+    },
+    {
+      "path": "src/app/app.html",
+      "sha256": "ff6394e08a472a56ee761b24f213dec0d21463adf511181251c0e3970a8c8a5d"
+    },
+    {
+      "path": "src/app/app.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/app/app.config.ts",
+      "sha256": "3d3529d3a911e1517647c0c48c5cd093692cc2ae0e8d423412edad13f1230be6"
+    },
+    {
+      "path": "src/app/app.spec.ts",
+      "sha256": "9db9a5493b11d274b86ef84a4fe3d46ebd309f4b4859857dc1a44b099c6259bc"
+    },
+    {
+      "path": "src/app/app.scss",
+      "sha256": "5f53e0504afb5165bbde366758eb932fa9e20eba89580527543f554438f70fba"
+    },
+    {
+      "path": "src/app/app.ts",
+      "sha256": "bfa55bd8cd990efdcaf28f7e8b829e3585377c21dd127742a27c90624d9ce8be"
+    },
+    {
+      "path": "supabase/functions/manage-employee-account/index.ts",
+      "sha256": "5a7f3cb7624b89006c1e911000763fba9068d52312cf278eb45ff9a651d09bde"
+    },
+    {
+      "path": "supabase/functions/platform-admin-ops/index.ts",
+      "sha256": "a74db1ce69e109f72491ab0db8b28ad6846ea8bd9907f2038263d20e24a8d91c"
+    },
+    {
+      "path": "src/app/shared/models/salon.models.ts",
+      "sha256": "ab71b08685a93b58eb385d9dd6bc9c89b7b7a47ebb00a1d09e0408ca7a9a8db7"
+    },
+    {
+      "path": "src/app/core/data-access/supabase.service.ts",
+      "sha256": "2f8efcc68ade47dfcba7bbaacf5074e1e60c99ea4d1cd211313f5ec7bcdf2d57"
+    },
+    {
+      "path": "src/app/core/data-access/storage.service.ts",
+      "sha256": "bb8314df316281a2677eabc9c5f83ab6d2f075b7693dad7d393321f41e0960f7"
+    },
+    {
+      "path": "src/app/core/data-access/salon-mappers.ts",
+      "sha256": "d66dcb88cfd116cca4aebb30b024c1a6887113e838b6d1168dff9e675115a705"
+    },
+    {
+      "path": "src/app/core/data-access/salon-mappers.spec.ts",
+      "sha256": "cba63b753d7b5dc9ee54ede0a6f6fd79d765feadcefdd721b38cb4a16038b52b"
+    },
+    {
+      "path": "src/app/core/data-access/salon-data.service.ts",
+      "sha256": "ce32de7a5c258f517e67d5b859f516aa06a97315a1ab75012e1707e0375d1922"
+    },
+    {
+      "path": "src/app/core/data-access/platform-data.service.ts",
+      "sha256": "72a8850d7830a9746e2d252d108c7982148a64a512d1e8f28a9ec71688dd3416"
+    },
+    {
+      "path": "src/app/core/data-access/database.types.ts",
+      "sha256": "2bd8332205b38045546af6c2eafce6163128cbf788d8a2958f9cfd36d02bc61a"
+    },
+    {
+      "path": "src/app/core/services/ui-state.service.ts",
+      "sha256": "08f770f0ec2ff1d7c413563e4172f69b4782d0666eb2351d257691d9fbaef9d2"
+    },
+    {
+      "path": "src/app/core/services/translation.service.ts",
+      "sha256": "d299a14f058ffd7372b34e69d0a671510ee769aad33af613d9c6ffec502549b8"
+    },
+    {
+      "path": "src/app/core/services/toast.service.ts",
+      "sha256": "0c2048887acb31dca965ff46968b55f62db34efca99391ed557a21adbd1349fa"
+    },
+    {
+      "path": "src/app/core/services/salon-store.service.ts",
+      "sha256": "b67713395e2b9b5526eaf4a678dd61bea211803f2f55ea248cc58b15a617760d"
+    },
+    {
+      "path": "src/app/core/services/platform.guard.ts",
+      "sha256": "620fdc81e35533f7ad1d5517f1d8523464c262eab5227af9fcc682fa17fa0479"
+    },
+    {
+      "path": "src/app/core/services/platform-auth.service.ts",
+      "sha256": "3ba0dcd3a191f0b55a7c9a2feb7108b3885db45eec0479445e883709086a4b78"
+    },
+    {
+      "path": "src/app/core/services/mobile.ts",
+      "sha256": "6f9ca8a3b1effa27bf89d27c08e02db83bebd9881d5a59527680972bd4a665d0"
+    },
+    {
+      "path": "src/app/core/services/mobile.spec.ts",
+      "sha256": "a4d84d23a47ab330b09d81dc9730a163633c1066648f32e0e4af055adf8d4ce5"
+    },
+    {
+      "path": "src/app/core/services/feature.guard.ts",
+      "sha256": "243f4a39f4ae1442f349a280090a8caa9a697345a142363eba622d8b6983b6d9"
+    },
+    {
+      "path": "src/app/core/services/feature-access.service.ts",
+      "sha256": "1e271fcfaf3a12bae34acf67a4a9370f9caeb4864e945d3c76a0eaa531094610"
+    },
+    {
+      "path": "src/app/core/services/date-format.ts",
+      "sha256": "8ff8fddbcb6a1e5594ce351a23198969805a734ab2af4e6f832252f449b4f76f"
+    },
+    {
+      "path": "src/app/core/services/date-format.spec.ts",
+      "sha256": "8e56d8871593470879c89282261ef5d2359934077bfb61c9308b24e3ccf06511"
+    },
+    {
+      "path": "src/app/core/services/csv.ts",
+      "sha256": "9b4ab8c33a22cb088e8618f8ec0bc4db6fd6335353ee861cd430b2871e866a3b"
+    },
+    {
+      "path": "src/app/core/services/csv.spec.ts",
+      "sha256": "d9afb6387081cab843a7093c5aa0998bdb1c38ab9511dd8b84954ab550d20c98"
+    },
+    {
+      "path": "src/app/core/services/business-date.ts",
+      "sha256": "8e6b5b63f489583c26b680e3252af7aae8a477bfb3ad9c04ca8f0a3854840f38"
+    },
+    {
+      "path": "src/app/core/services/business-date.spec.ts",
+      "sha256": "a694e3a4d4e1f4e7cd33766318872da093c9b2d3643396e032687aead8385f98"
+    },
+    {
+      "path": "src/app/core/services/auth.service.ts",
+      "sha256": "f5f69f9187c136d4033d00493eaf899270d0bb06f5f1572990d922d4c7058fd0"
+    },
+    {
+      "path": "src/app/core/services/auth.guard.ts",
+      "sha256": "904b857c7d96a1f0df90028f326fcdaa63ae8de96f28e04aa08c58ce25e03024"
+    },
+    {
+      "path": "src/app/core/services/auth.guard.spec.ts",
+      "sha256": "e8a105469e062c88c845dd7019a188d2ee0bdfe96f1e98eb38b31b90e82fdeb9"
+    },
+    {
+      "path": "src/app/core/services/auth-errors.ts",
+      "sha256": "10018c0b75c357f0e2c80073f40a6635aa6f3150bdd9b42072269291aa6bd388"
+    },
+    {
+      "path": "src/app/core/services/auth-errors.spec.ts",
+      "sha256": "0b0ee11a69c4e21cf9ee8cab6f9bcf744eaf6e4a1d8e89cc00d8981e95e6a41b"
+    },
+    {
+      "path": "src/app/features/signup/signup.component.ts",
+      "sha256": "47ecdb7f96ecceb1a61e6ecc21ac4486257b9b1283e070cff3c5ed3a916fda3e"
+    },
+    {
+      "path": "src/app/features/signup/signup.component.spec.ts",
+      "sha256": "8c15f66c0db8c1cbbf3c636eb56aa122fb0c701079dca5d0cfe61fc530df18e4"
+    },
+    {
+      "path": "src/app/features/signup/signup.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/signup/signup.component.html",
+      "sha256": "6dc5d8d62e9a3e81492a4819461b6ce3a72505c2fd3210fe37f7e390e36d55f3"
+    },
+    {
+      "path": "src/app/features/account-locked/account-locked.component.ts",
+      "sha256": "567c7505cbd8ad44914f3fc1e3b46089af51e32ceffd22d1c223b3690c42987a"
+    },
+    {
+      "path": "src/app/features/employees/employees-list/employees-list.component.ts",
+      "sha256": "d7a2cb5093fae4e37f285f686302402b14147d6c61637694199d022a90f06200"
+    },
+    {
+      "path": "src/app/features/employees/employees-list/employees-list.component.spec.ts",
+      "sha256": "4a4ca32c33cab8455f3c63d6c86b72855593fd43f9d2a45787c2df84af7e8790"
+    },
+    {
+      "path": "src/app/features/employees/employees-list/employees-list.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/employees/employees-list/employees-list.component.html",
+      "sha256": "863612cfb000353cb2ee30965c2eaf0f54d5e0c43945269434b2824b2beb4624"
+    },
+    {
+      "path": "src/app/features/customers/customers-list/customers-list.component.ts",
+      "sha256": "938608edce57f19c2145a60b49e1dedd17bf2cddbbae23d3267247bd8fd760a4"
+    },
+    {
+      "path": "src/app/features/customers/customers-list/customers-list.component.spec.ts",
+      "sha256": "f9b612a300b3ea3bccb2814584977ed58e11e494d8171ebb3cee1d6bd2259d58"
+    },
+    {
+      "path": "src/app/features/customers/customers-list/customers-list.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/customers/customers-list/customers-list.component.html",
+      "sha256": "42e6503c7f01d1ca7f2bf8064bd10bbd8a6fbd9ce19fce46773275344d5e8177"
+    },
+    {
+      "path": "src/app/features/customers/customer-list/customer-list.component.html",
+      "sha256": "8d1aad2a426d13421bf764f9aa12e925944e53868832f00b12b715fd2b0695b6"
+    },
+    {
+      "path": "src/app/features/settings/settings.component.ts",
+      "sha256": "06db8a884f3b2751e6e0992984dda70a02016fd335ed2e620e267613c6a79ed0"
+    },
+    {
+      "path": "src/app/features/settings/settings.component.spec.ts",
+      "sha256": "ce20160c9105e5c0b5fa9183130ebf6e6ad3e7e0446df4438788bb838793dcb5"
+    },
+    {
+      "path": "src/app/features/settings/settings.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/settings/settings.component.html",
+      "sha256": "ca20be573c41b3b6a91e40761431e6b8086924ad9b4a60d9e375f012b0e81702"
+    },
+    {
+      "path": "src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "sha256": "754fb7bd965c1f863e9235e9364163a3491b9cbde8126c67dec0a825fb0013cf"
+    },
+    {
+      "path": "src/app/features/employees/employee-profile/employee-profile.component.spec.ts",
+      "sha256": "6d752bf480bef381e2a2ad2da2b53ec2f6a9f4760c1468a34a765449e6d79ac7"
+    },
+    {
+      "path": "src/app/features/employees/employee-profile/employee-profile.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/employees/employee-profile/employee-profile.component.html",
+      "sha256": "443ab6f8f93e4ab8e65c1e09eba31719493bbc56e38a8e1da67ce2430a2be06a"
+    },
+    {
+      "path": "src/app/shared/components/transaction-card/transaction-card.component.ts",
+      "sha256": "91fa07f02ae1ebc44e71d8f075b6066dd9a4669a38eef3ebfc1bed42a2eeac20"
+    },
+    {
+      "path": "src/app/shared/components/transaction-card/transaction-card.component.spec.ts",
+      "sha256": "4d6548eef3acfd9d4f76adf74b7d9c7a82f6a66ace4a021aa8fed09974193ff6"
+    },
+    {
+      "path": "src/app/shared/components/transaction-card/transaction-card.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/transaction-card/transaction-card.component.html",
+      "sha256": "4a2261e8eccd44b1e57ada831bb86a172153d9efeed068112550a9cc5060cf03"
+    },
+    {
+      "path": "src/app/features/appointments/appointments.component.ts",
+      "sha256": "89827b5995a051a21ac5abb7e6a6c7c502072d4d033fbea57dc2ae0d8f0a6303"
+    },
+    {
+      "path": "src/app/features/appointments/appointments.component.scss",
+      "sha256": "d0988322def55cbaf177894e6b5e2070fc33efff451efde06e7a0ef978f6f05a"
+    },
+    {
+      "path": "src/app/features/appointments/appointments.component.html",
+      "sha256": "54a51e95f9c19f44aeaab7e415dce2f2b4b89ca9d5af3b659812bf8a315e57d5"
+    },
+    {
+      "path": "src/app/features/customers/customer-profile/customer-profile.component.html",
+      "sha256": "cf2a719fbba50059851b88436fe0a37af580f653642fc09460cb510d770326dc"
+    },
+    {
+      "path": "src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "sha256": "9903e4453275f1c8a3e2e337b8d8f18c70f7ca9b6e52d8881ffdd12bac8d393e"
+    },
+    {
+      "path": "src/app/features/customers/customer-profile/customer-profile.component.spec.ts",
+      "sha256": "6872c2f0e005f91a8fe0587c3e6646b86dc2e3a95134810cef528c4ec363f5d2"
+    },
+    {
+      "path": "src/app/features/customers/customer-profile/customer-profile.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/daily-closing/daily-closing.component.html",
+      "sha256": "2eed73dffc2378fea0c127c1a97d006ee419105f6b154a0a9fb1874a96a1e858"
+    },
+    {
+      "path": "src/app/features/daily-closing/daily-closing.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/daily-closing/daily-closing.component.ts",
+      "sha256": "6c73071d1927f1bf67ba7091a7337a8c2654c17f8f13a25534149fa34887bf26"
+    },
+    {
+      "path": "src/app/shared/components/app-sidebar/app-sidebar.component.ts",
+      "sha256": "aefc7c5868b31eee7ec50481d4646b3f296445f4f89e263dbb8ebf0e510fc82e"
+    },
+    {
+      "path": "src/app/features/daily-closing/daily-closing.component.spec.ts",
+      "sha256": "22653116d8eb41ff17c0a76be84974b4bd883f09e8296291a60ec0c54862ded8"
+    },
+    {
+      "path": "src/app/shared/components/app-sidebar/app-sidebar.component.scss",
+      "sha256": "185f1bd23a4b83e324051c74f3774b75125be6f369eca23f4cdac89b8f10c730"
+    },
+    {
+      "path": "src/app/shared/components/app-sidebar/app-sidebar.component.html",
+      "sha256": "9184c68ebfe56945e18fd48271f76583231f23e7a10accb70bca965189f4df9b"
+    },
+    {
+      "path": "src/app/shared/components/more-menu-sheet/more-menu-sheet.component.ts",
+      "sha256": "2583d2fa93d441b932a72996558ff285b2db129ae35ff85c20c1db9ddde62ffe"
+    },
+    {
+      "path": "src/app/shared/components/more-menu-sheet/more-menu-sheet.component.spec.ts",
+      "sha256": "29d10cebd178843d5e8fd5035fae41a9f2de38a3389cdbb52bcee65ce49dfe0b"
+    },
+    {
+      "path": "src/app/shared/components/more-menu-sheet/more-menu-sheet.component.scss",
+      "sha256": "185f1bd23a4b83e324051c74f3774b75125be6f369eca23f4cdac89b8f10c730"
+    },
+    {
+      "path": "src/app/shared/components/more-menu-sheet/more-menu-sheet.component.html",
+      "sha256": "8861ac52aa1fffbdff0a997e8dc04ecdc1c4a6640bc0446bee6415aa2abc3ab9"
+    },
+    {
+      "path": "src/app/features/dashboard/dashboard.component.ts",
+      "sha256": "0dba8acfee88e6662d32c9710e13bceb28d08ec8e1c5af1b807bff1639c1ad29"
+    },
+    {
+      "path": "src/app/features/dashboard/dashboard.component.spec.ts",
+      "sha256": "b50f9563617baec3b1718f620e81c9e06737af419b8b66583e377c5685925870"
+    },
+    {
+      "path": "src/app/features/dashboard/dashboard.component.scss",
+      "sha256": "a19a49df04d1356f6bd0241a92491989ee12793176eecb522f50526e52bccae6"
+    },
+    {
+      "path": "src/app/features/dashboard/dashboard.component.html",
+      "sha256": "d1d5e3ba9eb72db6f0d395e3e303ec7170e8c2551c0884dfb926ae4e34f392a8"
+    },
+    {
+      "path": "src/app/shared/components/custom-dialog/custom-dialog.component.ts",
+      "sha256": "d3fdb21816487ca43eb9e07d3c2049e18d1d2fae64cd0926a4c6296d301cb83d"
+    },
+    {
+      "path": "src/app/shared/components/custom-dialog/custom-dialog.component.spec.ts",
+      "sha256": "6b54c135b3a30c630afd43ada4e611859e156f8bf54854662d64c850f7c95f81"
+    },
+    {
+      "path": "src/app/shared/components/custom-dialog/custom-dialog.component.scss",
+      "sha256": "185f1bd23a4b83e324051c74f3774b75125be6f369eca23f4cdac89b8f10c730"
+    },
+    {
+      "path": "src/app/shared/components/custom-dialog/custom-dialog.component.html",
+      "sha256": "f7d0ecd801003c413af51aed023ab28c882a0eb4595215ede02df803d052e7f2"
+    },
+    {
+      "path": "src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "sha256": "8d48c0361b69c853388965f3b323d0f37a455f0a5037e9862134742adec1d4ae"
+    },
+    {
+      "path": "src/app/features/settings/salon-profile/salon-profile.component.spec.ts",
+      "sha256": "86fb24aedad9e3bfd67e127cc659efb945be091b17ff9e63d306eedae2a4f641"
+    },
+    {
+      "path": "src/app/features/settings/salon-profile/salon-profile.component.scss",
+      "sha256": "19144370e9a20eae45bbe1994571aab773c338c70a5f06d1873b3c31dea19921"
+    },
+    {
+      "path": "src/app/features/settings/salon-profile/salon-profile.component.html",
+      "sha256": "3af5aeaf0f2e195278b158c70ffab2c43812f80873ab4c128d515dad5288b4f0"
+    },
+    {
+      "path": "src/app/features/login/login.component.ts",
+      "sha256": "11389e5df9d9c4ea9ce4143cfcc07db332b2e3f7ca98f8b7840d2aa9f76fe187"
+    },
+    {
+      "path": "src/app/features/login/login.component.spec.ts",
+      "sha256": "e1db64336bf40ddc0d57efcac4bab2b88f287d9aa06e7e4116075c0a1cc363fe"
+    },
+    {
+      "path": "src/app/features/login/login.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/login/login.component.html",
+      "sha256": "9d3b2c9cd694077ba85e7e75798d8b3a0e7cdd85a9426be11e0d31d6ba6e99c5"
+    },
+    {
+      "path": "src/app/features/payments/receipt/receipt.component.ts",
+      "sha256": "b53b711d50fc7f1d49faac45af603f79ab001a1be26148b6bec8e64fed2434bf"
+    },
+    {
+      "path": "src/app/features/onboarding/onboarding.component.ts",
+      "sha256": "67d4252c9ae6e165b59ace16f7ba15623f922d78ee57e96b139432b93dde7e65"
+    },
+    {
+      "path": "src/app/features/onboarding/onboarding.component.spec.ts",
+      "sha256": "ed517be233c934ea6e692574db5a7076bbf262420738048408c9271c617acaac"
+    },
+    {
+      "path": "src/app/features/payments/receipt/receipt.component.scss",
+      "sha256": "a92a22643aca030a7e0be18824f96e4aeada231f287921b07dfb031ff20fd49e"
+    },
+    {
+      "path": "src/app/features/onboarding/onboarding.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/payments/receipt/receipt.component.html",
+      "sha256": "552aa07cf3255459042aed18d964e6bb1fcb98ad212c851c1691ca5895980100"
+    },
+    {
+      "path": "src/app/features/onboarding/onboarding.component.html",
+      "sha256": "701eaee58da6955a3a1085f2f10cbccb9724d59226f87ccf3460b5b41d89f47e"
+    },
+    {
+      "path": "src/app/features/notifications/notifications.component.ts",
+      "sha256": "f7826391b4d1a667701895667356f81798761732531a08265c2e1ae50c0fe0d7"
+    },
+    {
+      "path": "src/app/features/notifications/notifications.component.spec.ts",
+      "sha256": "f9e97f149382e7c1bc6b07f54206faeddbedbf598d8f0dd2c858922fe056d372"
+    },
+    {
+      "path": "src/app/features/notifications/notifications.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/notifications/notifications.component.html",
+      "sha256": "fc61b4f4578f251794a8984ce05c11e2869d1cf407e700059eebba4c1ac07fe2"
+    },
+    {
+      "path": "src/app/shared/components/app-header/app-header.component.ts",
+      "sha256": "1a9785437aa0bbe8e8521844128a5a24cc4bcef8046f440296769767643b41b6"
+    },
+    {
+      "path": "src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "sha256": "824b1f730e81cc7136b33a9361026fd18e16414afd0a10672f5028d660e67c71"
+    },
+    {
+      "path": "src/app/features/payments/collect-payment/collect-payment.component.spec.ts",
+      "sha256": "1916c9aad753b9c9c32b28e767782a81da30c0fb493ca529dc3dd43f1860f71c"
+    },
+    {
+      "path": "src/app/shared/components/app-header/app-header.component.spec.ts",
+      "sha256": "5ad0156203b888f78097fa898db20e8c01b2718841c82f30e676e8a33b83ebee"
+    },
+    {
+      "path": "src/app/features/payments/collect-payment/collect-payment.component.scss",
+      "sha256": "9e58e6ca644407b219dfd10d1090599a6d743f5f68403ae9506dfd05a26231ab"
+    },
+    {
+      "path": "src/app/shared/components/app-header/app-header.component.scss",
+      "sha256": "c483ff224f1484acb700866912871b7e5c89b6f8fd751c798859cf5ef8b16b4a"
+    },
+    {
+      "path": "src/app/features/payments/collect-payment/collect-payment.component.html",
+      "sha256": "04f95c101861aaa086acca2099fd377ffa6d28dd60ff0e294f90e681c8ac9712"
+    },
+    {
+      "path": "src/app/shared/components/app-header/app-header.component.html",
+      "sha256": "0c1e7db26ea61e2014a5584740e165cbbdb493fc35acc64dde31a1e7232c3f5d"
+    },
+    {
+      "path": "src/app/shared/components/icon/icon.component.ts",
+      "sha256": "e162ec39140cccc9177c970f308b51176dadb01a8f6cbd0e7ce8af9cc22e5396"
+    },
+    {
+      "path": "src/app/shared/components/icon/icon.component.spec.ts",
+      "sha256": "f5bed25a5f368e56a959a48a050a760089f1a0221c2e86ce2db4cb10de7b8b73"
+    },
+    {
+      "path": "src/app/shared/components/icon/icon.component.scss",
+      "sha256": "034c11c7e192e856b9726cd8135ae64a5c7b2be068cf316e07f521b41cc8efee"
+    },
+    {
+      "path": "src/app/shared/components/icon/icon.component.html",
+      "sha256": "6ef730a2577335f550285e046f7bc726891b1ad97104be8ece3333032ffb57e9"
+    },
+    {
+      "path": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "sha256": "47a472bcf42e0ba50adeeed9e470229f8b8f626ab2bbb517bd2aed2223b177f3"
+    },
+    {
+      "path": "src/app/features/payments/payments-list/payments-list.component.spec.ts",
+      "sha256": "7d68355f704d612dac11056edbec6f4f36a995d843ee02ab0091627052a62cd0"
+    },
+    {
+      "path": "src/app/features/payments/payments-list/payments-list.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/payments/payments-list/payments-list.component.html",
+      "sha256": "8e75e329699af765473c014f87ab7a7ca1f41e277e5da53eafbf4134a01049e0"
+    },
+    {
+      "path": "src/app/shared/components/chart-container/chart-container.component.ts",
+      "sha256": "7ab48665c9f8f0641645923d0238cbb62271d93041e82ba0ffb009274d567596"
+    },
+    {
+      "path": "src/app/shared/components/chart-container/chart-container.component.spec.ts",
+      "sha256": "786b3dc681d1c4b2ac805f2a6642419a1552df44b628fe08dd3c251b8ed375bb"
+    },
+    {
+      "path": "src/app/shared/components/chart-container/chart-container.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/chart-container/chart-container.component.html",
+      "sha256": "24d37b3110a4fbd64f708c789ee9f4b746f0e08d2b3e47d439d56d00d675b703"
+    },
+    {
+      "path": "src/app/shared/components/bottom-navigation/bottom-navigation.component.ts",
+      "sha256": "4868f8b260d889b77d9583f1621d888132bf335b221a96b7a39ba15c1217b73c"
+    },
+    {
+      "path": "src/app/shared/components/bottom-navigation/bottom-navigation.component.spec.ts",
+      "sha256": "e9bdc3a6a5c789b9b8131458401917ba9357229ac94a4f13002477a19d360c99"
+    },
+    {
+      "path": "src/app/shared/components/bottom-navigation/bottom-navigation.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/shared/components/bottom-navigation/bottom-navigation.component.html",
+      "sha256": "a65e1c5fe754802c38436826e61882f387a7f43ce0ad6085a026e44558dacb33"
+    },
+    {
+      "path": "src/app/features/reports/reports.component.ts",
+      "sha256": "c8fb7c1c4d9e66e6cf6717cda7243ff6af7c64531f49cabe7a70007375033933"
+    },
+    {
+      "path": "src/app/features/reports/reports.component.spec.ts",
+      "sha256": "12a4c2c59472c8e47e8dadb16767a24beaed947a59ca308b82376af9e8d73efa"
+    },
+    {
+      "path": "src/app/features/reports/reports.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/reports/reports.component.html",
+      "sha256": "d2987378f479c683f6a138cf30ad7deb8ee7575583ec07b1b167ae6bb46efcf7"
+    },
+    {
+      "path": "src/app/features/expenses/add-expense/add-expense.component.ts",
+      "sha256": "82983b4ea086ac4d02b3749a13c97c0f536b9d86a5dbc77d8b51e41452e506d5"
+    },
+    {
+      "path": "src/app/features/expenses/add-expense/add-expense.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/features/expenses/add-expense/add-expense.component.html",
+      "sha256": "4356b20cb41dda6464861bb576cc1f0135b6e693e4ded735830a99a6b8f4b53f"
+    },
+    {
+      "path": "src/app/shared/components/file-upload/file-upload.component.ts",
+      "sha256": "64092fbba49a8d9eeee38b5c2ae6519045ea7ca995f5d0a79ecdc18a13a3b1fc"
+    },
+    {
+      "path": "src/app/features/salon-profile/salon-profile.component.html",
+      "sha256": "c57a110da043da9400f9c14661680a9154e299bb183eb2aaeab27881c2bb2710"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-dashboard.component.ts",
+      "sha256": "bd8c1cb23fb1026c70a5ae484bc643cf30279367dd7960dd7a904a012b9011e8"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-audit.component.ts",
+      "sha256": "e3b4a48d5cdc089a8588cd7d1279b8e5a05ac4598581a01a56aa804741c1d5b7"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-features.component.ts",
+      "sha256": "237d70233c28c4330996a80c4181571d802f7ccc14b32eb5eec8f61708d8cab5"
+    },
+    {
+      "path": "src/app/features/services/services-list/services-list.component.ts",
+      "sha256": "36b725811c18bd403cd6138cb33b76c90a48a279aca55b5863137c4b0cb9756c"
+    },
+    {
+      "path": "src/app/features/services/services-list/services-list.component.spec.ts",
+      "sha256": "3bea84e68c8ebd374bc86d91295fe96b4d17db1ac6b4166581261f7d111ed5b2"
+    },
+    {
+      "path": "src/app/features/services/services-list/services-list.component.scss",
+      "sha256": "9ccaa8ca7c48078fff6f24fabf597fc10c10621e2465d07b0c4db2689e621e51"
+    },
+    {
+      "path": "src/app/features/services/services-list/services-list.component.html",
+      "sha256": "af595fe033b788eeecbd4398eeb9457e5011e5419f753a652c8e96533340500a"
+    },
+    {
+      "path": "src/app/shared/components/form-input/form-input.component.html",
+      "sha256": "215f9f10d3a29ded19ecade0a290ce8d634fd7bbef6c2736cf72f047a3fbb318"
+    },
+    {
+      "path": "src/app/shared/components/form-input/form-input.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-users.component.ts",
+      "sha256": "fb2870df0d21e214d6c692d31d8ba1dd5c9dfb9a9cd4be4bc53bb681029fdecc"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-shell.component.ts",
+      "sha256": "14c449a39f90f1e822757436a6eca9331f007d14cc3fd830f94266805a706f0f"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-settings.component.ts",
+      "sha256": "47710d1f44f08ef40a60e8b9a7d9046fb3feb4136f2e42f49ef5f9dd8a3f3804"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-salons.component.ts",
+      "sha256": "fd419b2aa446439a90f14a29d9d9fc01f52c770d463f57e1df6e0f11937a3e8c"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-salon-detail.component.ts",
+      "sha256": "2c4380db09171e86148e5fa6ae9433577b579eea882e362616267ae53e1adbb9"
+    },
+    {
+      "path": "src/app/features/platform-admin/platform-mfa.component.ts",
+      "sha256": "347599be9439e2967f7a443cbc5d9a870ec6c80006b22ace6ad07ae6518fec75"
+    },
+    {
+      "path": "src/app/features/services/add-service/add-service.component.ts",
+      "sha256": "bb2cf2c71dbf716299037fef068e414900635408ae0dcd5c5374dbc3ce876f8a"
+    },
+    {
+      "path": "src/app/shared/components/form-input/form-input.component.ts",
+      "sha256": "7d9f4fc93786f851793f275794972b3024a81feb4e6d45f7e7f9940a1bf506a7"
+    },
+    {
+      "path": "src/app/features/services/add-service/add-service.component.spec.ts",
+      "sha256": "188eb2e8aa94cc3b0bb79164509ef2093fea4a5ffe035f909305cc2f787d7601"
+    },
+    {
+      "path": "src/app/shared/components/form-input/form-input.component.spec.ts",
+      "sha256": "267f338b9adf0454eb70fb529754f6a12730826819f64a8a8c62783180aaac8c"
+    },
+    {
+      "path": "src/app/features/services/add-service/add-service.component.scss",
+      "sha256": "df8396bcf7c4626242bd7d923619299ca2d9c9455cafd510bd44e9e8c9a43966"
+    },
+    {
+      "path": "src/app/features/services/add-service/add-service.component.html",
+      "sha256": "120209a19d24a5738cab1fb3218eb8201c1fdbf8a683059b777ef3ee3663226d"
+    },
+    {
+      "path": "src/app/shared/components/empty-state/empty-state.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/empty-state/empty-state.component.html",
+      "sha256": "18cc20264ed2fb1f7e2df23d9711df46f15da41ddfdeddfd1c5c3aa45a3a072b"
+    },
+    {
+      "path": "src/app/shared/components/empty-state/empty-state.component.spec.ts",
+      "sha256": "81d03a59d69b960b2aa202f503ec555c59f492c68e1f91c389b3cc9abb28e28c"
+    },
+    {
+      "path": "src/app/shared/components/empty-state/empty-state.component.ts",
+      "sha256": "fc909f5187cbe678829bbf94b4759498ea693ff00349661b08be1530300b83d7"
+    },
+    {
+      "path": "src/app/shared/components/search-input/search-input.component.ts",
+      "sha256": "fd4e006d1537161f5e161df0eeedba265beb8b2c3024c30facc80127881edc52"
+    },
+    {
+      "path": "src/app/shared/components/search-input/search-input.component.spec.ts",
+      "sha256": "99eb1b4bba169d0bd583d5cd7c57dcf0c28ebb872655a85f4e289119564b934d"
+    },
+    {
+      "path": "src/app/shared/components/search-input/search-input.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/search-input/search-input.component.html",
+      "sha256": "2171fa3d67b18c106e259f660e78768a92fe17bc381d0facc836f501f9d47afb"
+    },
+    {
+      "path": "src/app/shared/components/customer-card/customer-card.component.html",
+      "sha256": "39d7b080288b291c26b9244c036f5890f2add9769ce87cd58f520d65d752e1e6"
+    },
+    {
+      "path": "src/app/shared/components/customer-card/customer-card.component.ts",
+      "sha256": "9bbd1b95a3fa05a5c4bfea1dc69de70ef9db9405900883ee7950add3661441c6"
+    },
+    {
+      "path": "src/app/shared/components/customer-card/customer-card.component.spec.ts",
+      "sha256": "dbec00870ab7b93f6b764d08b2aad8fe664a137960c619965a0381e2f203e679"
+    },
+    {
+      "path": "src/app/shared/components/customer-card/customer-card.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/features/expenses/expenses-list/expenses-list.component.html",
+      "sha256": "5adf0fc8c0e26390ff2321915cb4049d27afb28ad540749dda4f9cf8dc842e41"
+    },
+    {
+      "path": "src/app/features/expenses/expenses-list/expenses-list.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/shared/components/toast/toast.component.html",
+      "sha256": "45dbaaf40a6cf23e7bcc6bfe48d0c55dd47116bd95f70d2b2348c03087c266c5"
+    },
+    {
+      "path": "src/app/shared/components/toast/toast.component.scss",
+      "sha256": "185f1bd23a4b83e324051c74f3774b75125be6f369eca23f4cdac89b8f10c730"
+    },
+    {
+      "path": "src/app/shared/components/toast/toast.component.spec.ts",
+      "sha256": "dcebcc0806e216271a7133b2906d3f523fe21df4204689cab95ebc7dfa731ed3"
+    },
+    {
+      "path": "src/app/shared/components/toast/toast.component.ts",
+      "sha256": "df61d79b06c88271fb29405c369494f98ede05034ed5a4b17edfa7ea13c23c44"
+    },
+    {
+      "path": "src/app/shared/components/status-badge/status-badge.component.html",
+      "sha256": "21db594840973166235062799dcefebc073114b209ff873d5810f903f0225ea4"
+    },
+    {
+      "path": "src/app/features/expenses/expenses-list/expenses-list.component.ts",
+      "sha256": "c51739f6b458800d6438b44a2a770131c3660d907a9aac8564bbbd0ac4559b49"
+    },
+    {
+      "path": "src/app/features/expenses/expenses-list/expenses-list.component.spec.ts",
+      "sha256": "ad6c40f9fc353d16659e2289fe2330361bacf48e434abd532d4b70afef265a3d"
+    },
+    {
+      "path": "src/app/shared/components/status-badge/status-badge.component.scss",
+      "sha256": "1ea6f58f703a32e18c8c28246ae670bb25d73a0a64af61a1aaf91b7b3d18b25a"
+    },
+    {
+      "path": "src/app/shared/components/status-badge/status-badge.component.spec.ts",
+      "sha256": "04a7a9cc7b75736a686a7c965487fd8d1557e9a39d27c828890c253195c73720"
+    },
+    {
+      "path": "src/app/shared/components/status-badge/status-badge.component.ts",
+      "sha256": "76bd5a6c561199024e2bd494c54804796ecc58ef81d4399cfac0e5d6bacbc900"
+    },
+    {
+      "path": "src/app/shared/components/service-card/service-card.component.ts",
+      "sha256": "b40e0d3628905ecacac0a6507492c6d433076a04addc193f6751595b678cb276"
+    },
+    {
+      "path": "src/app/shared/components/service-card/service-card.component.spec.ts",
+      "sha256": "77e91b5ff31b6af28276b8b27a15c663bcf1e134d57e3297f04f296f24d3b485"
+    },
+    {
+      "path": "src/app/shared/components/service-card/service-card.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/service-card/service-card.component.html",
+      "sha256": "0012ca112b2ceabcda4760fccc002e93e3bfd8e52137f4eb0c8fa1916a30885d"
+    },
+    {
+      "path": "src/app/shared/components/page-container/page-container.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/page-container/page-container.component.html",
+      "sha256": "8dad673419662817065a9fffcff67a3f90b128e14c1616fc8c66648c69fd3fe8"
+    },
+    {
+      "path": "src/app/shared/components/page-container/page-container.component.spec.ts",
+      "sha256": "184e7ea1988236704905e9cf5cdaf609e9b1933a7345b5562ef4e3d81054dd4a"
+    },
+    {
+      "path": "src/app/shared/components/page-container/page-container.component.ts",
+      "sha256": "85dbe9bf1859e8ea6ce5e8d5e51f88fef625f9eae9915e9786e4954d1b6d7f6c"
+    },
+    {
+      "path": "src/app/shared/components/primary-button/primary-button.component.ts",
+      "sha256": "23c9dc68d007a67f3a408a1bd0498f16ce986cc77a268574eba0774763599a3b"
+    },
+    {
+      "path": "src/app/shared/components/primary-button/primary-button.component.spec.ts",
+      "sha256": "28551c9c88933e1897d409e4020ee28e0eb191febe4c072ac4064b8c12952d30"
+    },
+    {
+      "path": "src/app/shared/components/stat-card/stat-card.component.ts",
+      "sha256": "c5ed0e2fad09ab660fcc346b0e61909e836076c16f5f08953f90882a9ad1b47d"
+    },
+    {
+      "path": "src/app/shared/components/primary-button/primary-button.component.scss",
+      "sha256": "c483ff224f1484acb700866912871b7e5c89b6f8fd751c798859cf5ef8b16b4a"
+    },
+    {
+      "path": "src/app/shared/components/stat-card/stat-card.component.spec.ts",
+      "sha256": "ab24be36ccada101fda1a1a34cc788a44330ed8ad0ad4a7c7ebcae8ebd89d854"
+    },
+    {
+      "path": "src/app/shared/components/primary-button/primary-button.component.html",
+      "sha256": "0d4d51eeed8b033f9add9b0d5d01b812830fc9632ca07875d4615b1ebe1df6eb"
+    },
+    {
+      "path": "src/app/shared/components/stat-card/stat-card.component.scss",
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "path": "src/app/shared/components/stat-card/stat-card.component.html",
+      "sha256": "7ac9f46a87eec378cf31e6e1f0155b0247506bbec71a4109d6d3debff77a3833"
+    },
+    {
+      "path": "src/app/shared/components/employee-card/employee-card.component.ts",
+      "sha256": "f8cb6ad1408c9b9347689f1c53122451f5b32a6d34ed752e2d415214a76f97f9"
+    },
+    {
+      "path": "src/app/shared/components/employee-card/employee-card.component.spec.ts",
+      "sha256": "d1bf83cd3a7afcd1ef73cf51d69570cbc13aabc147b0c907b019f93f5728b1ed"
+    },
+    {
+      "path": "src/app/shared/components/employee-card/employee-card.component.scss",
+      "sha256": "9dbe146c545280f41c2e5743cf2f9b13f19e47dd07f46c2b3db6f1a4b9409dab"
+    },
+    {
+      "path": "src/app/shared/components/employee-card/employee-card.component.html",
+      "sha256": "39c323c42b9d3b80b556635126973369d5bcef3c20f7180793dd8915c56a5024"
+    },
+    {
+      "path": "package.json",
+      "sha256": "db3b0ef17c5b2330d231057e291e1ee7fed0b23c63da9fbb5111b89d7ff81c23"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "bf77f4f3785c2c859b718145bb2c4000eea6aabb8120c9c7bc605dea982f9bf1"
+    },
+    {
+      "path": "angular.json",
+      "sha256": "073ff088a80d1025d613280380d7b30c7672fba3726070a701e742b7dac20a7c"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "a4810e927e51717b4811de61a9c61c7a903abbcb2862baa6aadc781cbf6f9ed0"
+    }
+  ]
+}

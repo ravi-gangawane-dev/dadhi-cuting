@@ -1,21 +1,28 @@
 <app-toast />
-<div class="app-shell">
-  <main id="main-content">
+<div class="app-shell" [class.dc-sidebar-collapsed]="uiState.sidebarCollapsed()">
+  @if (showShell()) {
+  <app-shell-nav />
+  }
+  <main
+    id="main-content"
+    [class.dc-main-shell]="showShell()"
+    [class.dc-main-plain]="!showShell()"
+  >
     @if (!online()) {
-      <p role="status" class="dc-status dc-summary">
-        You are offline. Reconnect before saving changes.
-      </p>
+    <p role="status" class="dc-status dc-summary">
+      You are offline. Reconnect before saving changes.
+    </p>
     }
     @if (store.loading()) {
-      <p role="status" class="dc-status">Loading salon…</p>
+    <p role="status" class="dc-status">Loading salon…</p>
     }
     @if (store.error() && !currentUrl().includes('/auth/login')) {
-      <p role="alert" class="dc-status dc-error">{{ store.error() }}</p>
+    <p role="alert" class="dc-status dc-error">{{ store.error() }}</p>
     }
     <router-outlet />
   </main>
   @if (showBottomNav()) {
-    <app-bottom-navigation />
+  <app-bottom-navigation />
   }
   <app-more-menu-sheet [isOpen]="uiState.isMoreMenuOpen()" (closed)="closeMoreMenu()" />
 </div>

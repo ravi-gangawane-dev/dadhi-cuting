@@ -35,6 +35,7 @@ import { ToastService } from './toast.service';
 import { businessDate } from './business-date';
 import { TranslationService } from './translation.service';
 import { FeatureAccessService } from './feature-access.service';
+import { toCsv } from './csv';
 
 const emptySummary: ReportSummary = {
   revenue: 0,
@@ -680,7 +681,14 @@ export class SalonStoreService {
         full_name: p.name,
         phone: p.phone,
         notes: p.notes ?? '',
+        active: true,
       }),
+    );
+  }
+  /** Assigns a service image storage path (used after StorageService upload). */
+  async setServiceImage(id: string, imageUrl: string | null) {
+    return this.mutation(() =>
+      this.data.update('services', id, this.salon().id, { image_url: imageUrl }),
     );
   }
   async updateCustomer(id: string, p: { name: string; phone: string; notes?: string }) {
@@ -692,7 +700,12 @@ export class SalonStoreService {
       }),
     );
   }
-  async addService(p: { name: string; category: string; price: number; durationMinutes: number }) {
+  async archiveCustomer(id: string, active: boolean) {
+    return this.mutation(() =>
+      this.data.update('customers', id, this.salon().id, { active }),
+    );
+  }
+  async addService(p: { name: string; category: string; price: number; durationMinutes: number; description?: string }) {
     return this.mutation(() =>
       this.data.insert('services', {
         salon_id: this.salon().id,
@@ -700,6 +713,7 @@ export class SalonStoreService {
         category_id: this.categories().find((c) => c.name === p.category)?.id,
         price: p.price,
         duration_minutes: p.durationMinutes,
+        description: p.description ?? '',
       }),
     );
   }
@@ -713,7 +727,14 @@ export class SalonStoreService {
         ...(p.price !== undefined ? { price: p.price } : {}),
         ...(p.durationMinutes !== undefined ? { duration_minutes: p.durationMinutes } : {}),
         ...(p.active !== undefined ? { active: p.active } : {}),
+        ...(p.description !== undefined ? { description: p.description } : {}),
+        ...(p.imageUrl !== undefined ? { image_url: p.imageUrl } : {}),
       }),
+    );
+  }
+  async updateServiceImage(id: string, imageUrl: string) {
+    return this.mutation(() =>
+      this.data.update('services', id, this.salon().id, { image_url: imageUrl }),
     );
   }
   async addExpense(p: {
@@ -816,6 +837,13 @@ export class SalonStoreService {
       this.data.update('expense_categories', id, this.salon().id, { name: name.trim() }),
     );
   }
+  async deleteExpenseCategory(id: string) {
+    const category = this.expenseCategories().find((c) => c.id === id);
+    if (!category) throw new Error('Category is unavailable.');
+    if (this.expenses().some((e) => e.category === category.name))
+      throw new Error('This category is used by expenses. Rename it or delete those expenses first.');
+    return this.mutation(() => this.data.remove('expense_categories', id, this.salon().id));
+  }
   async closeBusinessDay(countedCash: number, openingCash = 0) {
     await this.mutation(() =>
       this.data.rpc('close_business_day', {
@@ -866,20 +894,67 @@ export class SalonStoreService {
     });
   }
   async updateSalonProfile(p: Partial<Salon>) {
+    const current = this.salon();
     await this.mutation(async () => {
-      await this.data.update('salons', this.salon().id, this.salon().id, {
-        name: p.name,
-        phone: p.phone,
-        address: p.city,
+      await this.data.update('salons', current.id, current.id, {
+        name: p.name ?? current.name,
+        phone: p.phone ?? current.phone,
+        address: p.city ?? current.city,
+        tagline: p.tagline ?? current.tagline,
         opening_hours: {
-          opening: p.openingTime ?? this.salon().openingTime,
-          closing: p.closingTime ?? this.salon().closingTime,
+          opening: p.openingTime ?? current.openingTime,
+          closing: p.closingTime ?? current.closingTime,
+          email: p.email ?? current.email ?? '',
+          holidays: p.weeklyHolidays ?? current.weeklyHolidays ?? [],
+          businessInfoEditable:
+            p.businessInfoEditable ?? current.businessInfoEditable ?? true,
         },
-        language: p.language,
-        timezone: p.timezone,
+        language: p.language ?? current.language,
+        timezone: p.timezone ?? current.timezone,
+        ...(p.dateFormat !== undefined ? { date_format: p.dateFormat } : {}),
+        ...(p.receiptPreferences !== undefined ? { receipt_preferences: p.receiptPreferences } : {}),
       });
       this.salon.update((s) => ({ ...s, ...p }));
       if (p.language) this.translation.setLanguage(p.language);
+    });
+  }
+  async getReceipt(entryId: string) {
+    const entry = this.serviceEntries().find((e) => e.id === entryId);
+    const entryPayments = this.payments().filter((p) => p.invoiceId === entryId);
+    return { entry, payments: entryPayments };
+  }
+  async exportToCSV(from: string, to: string) {
+    const report = await this.data.report(this.salon().id, from, to);
+    const rows: unknown[][] = [
+      ['Section', 'Label', 'Count', 'Revenue'],
+      ['Summary', 'Revenue', '', String(report.revenue)],
+      ['Summary', 'Services', String(report.services), ''],
+      ['Summary', 'Visits', String(report.visits), ''],
+      ['Summary', 'Expenses', '', String(report.expenses)],
+      ['Summary', 'Outstanding', '', String(report.outstanding)],
+      ['Payment', 'Cash', '', String(report.methods?.cash ?? 0)],
+      ['Payment', 'UPI', '', String(report.methods?.upi ?? 0)],
+      ['Payment', 'Card', '', String(report.methods?.card ?? 0)],
+      ...report.topServices.map((s) => ['Service', s.name, String(s.count), String(s.revenue)]),
+      ...report.employees.map((e) => ['Employee', e.employee_id, String(e.visits), String(e.revenue)]),
+      ...report.chart.map((c) => ['Day', c.label, '', String(c.value)]),
+    ];
+    return toCsv(rows);
+  }
+  async updateDateFormat(dateFormat: string) {
+    await this.mutation(async () => {
+      await this.data.update('salons', this.salon().id, this.salon().id, {
+        date_format: dateFormat,
+      });
+      this.salon.update((s) => ({ ...s, dateFormat }));
+    });
+  }
+  async updateReceiptPreferences(preferences: Record<string, boolean | string>) {
+    await this.mutation(async () => {
+      await this.data.update('salons', this.salon().id, this.salon().id, {
+        receipt_preferences: preferences,
+      });
+      this.salon.update((s) => ({ ...s, receiptPreferences: preferences }));
     });
   }
   canAccess(route: string) {
@@ -924,8 +999,8 @@ export class SalonStoreService {
   async report(from: string, to: string) {
     return this.data.report(this.salon().id, from, to);
   }
-  async searchCustomers(search: string, page: number) {
-    const result = await this.data.customersPage(this.salon().id, search, page);
+  async searchCustomers(search: string, page: number, activeOnly = true) {
+    const result = await this.data.customersPage(this.salon().id, search, page, 25, activeOnly);
     return {
       rows: result.rows.map((c) => mapCustomer(c, this.serviceEntries())),
       total: result.total,

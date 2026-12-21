@@ -1,0 +1,9 @@
+{
+  "id": "BROWSER-TARGETED",
+  "command": "node scripts/audit/browser-fixture.generated.mjs",
+  "started": "2026-12-18T18:05:41.793Z",
+  "ended": "2026-12-18T18:06:12.717Z",
+  "durationMs": 30924,
+  "exitCode": 0,
+  "log": "evidence/BROWSER-TARGETED.log"
+}

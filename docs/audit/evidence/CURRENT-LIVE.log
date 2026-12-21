@@ -1,0 +1,29 @@
+Command: node scripts/audit/live-readonly.mjs
+Started: 2026-12-19T18:04:35.836Z
+Passed LIVE-HEALTH Hosted authentication endpoint
+Passed LIVE-INVALID Incorrect password is rejected
+Passed LIVE-ANON Anonymous customer reads denied
+Failed LIVE-CONTRACT-CUSTOMERS Hosted schema supports current customers fields
+Failed LIVE-CONTRACT-SERVICES Hosted schema supports current services fields
+Failed LIVE-CONTRACT-SALONS Hosted schema supports current salons fields
+Passed LIVE-RECONCILE Read-only report reconciles dedicated test salon records
+Passed LIVE-GUARD Protected route redirects signed-out browser
+Passed LIVE-LOGIN Owner signs in through real UI/API
+Passed LIVE-SESSION Session survives page reload
+Passed LIVE-PAGE-DASHBOARD Read-only page dashboard
+Blocked audit write to /storage/v1/object/sign/salon-private/2e710258-c156-4968-b588-235489773ad6/logo/952a089b-2e5c-4f71-9934-0ed02358a372.png
+Passed LIVE-PAGE-SETTINGS-SALON Read-only page settings/salon
+Passed LIVE-PAGE-EMPLOYEES Read-only page employees
+Passed LIVE-PAGE-CUSTOMERS Read-only page customers
+Passed LIVE-PAGE-CATALOG-SERVICES Read-only page catalog/services
+Passed LIVE-PAGE-SERVICES-NEW Read-only page services/new
+Passed LIVE-PAGE-PAYMENTS Read-only page payments
+Passed LIVE-PAGE-EXPENSES Read-only page expenses
+Passed LIVE-PAGE-CLOSING Read-only page closing
+Passed LIVE-PAGE-REPORTS Read-only page reports
+Passed LIVE-PAGE-SETTINGS Read-only page settings
+Passed LIVE-LOGOUT Logout clears session and protected route access
+Passed LIVE-CONSOLE No runtime exceptions
+Failed LIVE-NETWORK No failed backend requests during signed-in page reads
+
+Exit code: 0

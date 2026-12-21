@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-TYPES",
+  "command": "npx --no-install tsc --noEmit -p tsconfig.app.json",
+  "started": "2026-12-19T18:04:00.596Z",
+  "ended": "2026-12-19T18:04:06.563Z",
+  "durationMs": 5967,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-TYPES.log"
+}

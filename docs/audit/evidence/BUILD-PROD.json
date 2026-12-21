@@ -1,0 +1,9 @@
+{
+  "id": "BUILD-PROD",
+  "command": "npm run build",
+  "started": "2026-12-18T17:58:59.774Z",
+  "ended": "2026-12-18T17:59:19.716Z",
+  "durationMs": 19943,
+  "exitCode": 0,
+  "log": "evidence/BUILD-PROD.log"
+}

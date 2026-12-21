@@ -715,6 +715,105 @@ await check('revoked employee loses the added access again', () =>
 );
 await as(owner);
 
+/* Phase 1 MVP missing features: schema, validation, audit, storage RLS. */
+await as(owner);
+const featService = await scalar(
+  "insert into public.services(salon_id,name,price,duration_minutes) values($1,'Feat service',100,20) returning id",
+  [capabilitySalon],
+);
+await check('service description defaults to empty and image_url is nullable', async () => {
+  const row = (await db.query('select description,image_url from public.services where id=$1', [featService])).rows[0];
+  assert.equal(row.description, '');
+  assert.equal(row.image_url, null);
+});
+await check('service description and image_url persist', async () => {
+  await scalar("update public.services set description=$2,image_url=$3 where id=$1 returning id", [
+    featService,
+    'Beard trim with hot towel',
+    capabilitySalon + '/services/test.png',
+  ]);
+  const row = (await db.query('select description,image_url from public.services where id=$1', [featService])).rows[0];
+  assert.equal(row.description, 'Beard trim with hot towel');
+  assert.equal(row.image_url, capabilitySalon + '/services/test.png');
+});
+await check('service description longer than 500 characters is rejected', () =>
+  denied('update public.services set description=$2 where id=$1', [featService, 'x'.repeat(501)]),
+);
+const featCustomer = await scalar(
+  "insert into public.customers(salon_id,full_name) values($1,'Archive me') returning id",
+  [capabilitySalon],
+);
+await check('customer can be archived and restored with audit entries', async () => {
+  await scalar('update public.customers set active=false where id=$1 returning id', [featCustomer]);
+  assert.equal(await scalar('select active from public.customers where id=$1', [featCustomer]), false);
+  await scalar('update public.customers set active=true where id=$1 returning id', [featCustomer]);
+  assert.equal(await scalar('select active from public.customers where id=$1', [featCustomer]), true);
+  const archived = Number(await scalar(
+    "select count(*) from public.audit_logs where salon_id='" + capabilitySalon + "' and action='ARCHIVE_CUSTOMER' and entity_id='" + featCustomer + "'",
+  ));
+  const restored = Number(await scalar(
+    "select count(*) from public.audit_logs where salon_id='" + capabilitySalon + "' and action='RESTORE_CUSTOMER' and entity_id='" + featCustomer + "'",
+  ));
+  assert.equal(archived, 1);
+  assert.equal(restored, 1);
+});
+await check('another salon cannot archive this salon customer', async () => {
+  await as(other);
+  const rows = await db.query('update public.customers set active=false where id=$1 returning id', [featCustomer]);
+  await as(owner);
+  assert.equal(rows.rows.length, 0);
+  assert.equal(await scalar('select active from public.customers where id=$1', [featCustomer]), true);
+});
+await check('archiving a customer on a closed business day is blocked', async () => {
+  const today = await scalar("select (now() at time zone 'Asia/Kolkata')::date::text");
+  await scalar('select public.close_business_day($1,$2,0,0)', [capabilitySalon, today]);
+  await denied('update public.customers set active=false where id=$1', [featCustomer]);
+  assert.equal(await scalar('select active from public.customers where id=$1', [featCustomer]), true);
+});
+await as(owner);
+await check('salon date format defaults to DD/MM/YYYY and allows only supported values', async () => {
+  assert.equal(await scalar('select date_format from public.salons where id=$1', [capabilitySalon]), 'DD/MM/YYYY');
+  await denied("update public.salons set date_format='YYYY/DD/MM' where id=$1", [capabilitySalon]);
+  await scalar("update public.salons set date_format='MM/DD/YYYY' where id=$1 returning id", [capabilitySalon]);
+  assert.equal(await scalar('select date_format from public.salons where id=$1', [capabilitySalon]), 'MM/DD/YYYY');
+});
+await check('receipt preferences default to {} and reject non-object values', async () => {
+  assert.equal(
+    await scalar("select receipt_preferences::text from public.salons where id=$1", [capabilitySalon]),
+    '{}',
+  );
+  await denied("update public.salons set receipt_preferences='[]'::jsonb where id=$1", [capabilitySalon]);
+  await scalar("update public.salons set receipt_preferences='{\"includeLogo\":true}'::jsonb where id=$1 returning id", [capabilitySalon]);
+  assert.equal(
+    await scalar("select receipt_preferences->>'includeLogo' from public.salons where id=$1", [capabilitySalon]),
+    'true',
+  );
+});
+await check('service image storage allows salon owner upload under services folder', async () => {
+  const path = capabilitySalon + '/services/image.png';
+  await scalar("insert into storage.objects(bucket_id,name) values('salon-private',$1) returning name", [path]);
+});
+await check('service image storage denies upload by an employee and another salon owner', async () => {
+  const path = capabilitySalon + '/services/denied.png';
+  await as(staff);
+  await denied("insert into storage.objects(bucket_id,name) values('salon-private',$1)", [path]);
+  await as(other);
+  await denied("insert into storage.objects(bucket_id,name) values('salon-private',$1)", [path]);
+  await as(owner);
+});
+await check('service images are readable by salon staff but hidden from other salons', async () => {
+  await as(reception);
+  const own = await db.query("select name from storage.objects where bucket_id='salon-private' and name=$1", [capabilitySalon + '/services/image.png']);
+  await as(other);
+  const foreign = await db.query("select name from storage.objects where bucket_id='salon-private' and name=$1", [capabilitySalon + '/services/image.png']);
+  await as(owner);
+  assert.equal(own.rows.length, 1);
+  assert.equal(foreign.rows.length, 0);
+});
+await check('service image storage allows owner delete of services file', async () => {
+  await scalar("delete from storage.objects where bucket_id='salon-private' and name=$1 returning name", [capabilitySalon + '/services/image.png']);
+});
+
 await db.close();
 console.log(
   `${passed} database integration checks passed (isolated PGlite PostgreSQL, mocked Auth/Storage schemas).`,

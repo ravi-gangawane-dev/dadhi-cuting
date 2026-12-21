@@ -1,230 +1,204 @@
-<app-header title="Employee List" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <input
-    class="dc-search"
-    aria-label="Search employees"
-    placeholder="Search employees"
-    [ngModel]="query()"
-    (ngModelChange)="query.set($event)"
-  /><label class="dc-muted"
-    ><input type="checkbox" [ngModel]="showArchived()" (ngModelChange)="showArchived.set($event)" />
-    Include archived employees</label
-  >
-  @for (emp of filteredEmployees(); track emp.id) {
-    <div class="dc-card">
-      <button class="dc-row w-full text-left" (click)="goToProfile(emp.id)">
-        <span class="dc-avatar">{{ emp.initials }}</span>
-        <div class="dc-grow">
-          <strong>{{ emp.name }}</strong>
-          <p class="dc-muted">{{ emp.roleDisplay }} · {{ emp.active ? 'Active' : 'Archived' }}</p>
-        </div>
-        <span class="text-right"
-          ><strong>{{ emp.servicesToday }}</strong
-          ><span class="dc-muted block">jobs today</span></span
-        >
-      </button>
-      @if (store.canManage()) {
-        <div class="dc-row justify-end">
-          <button class="dc-text-button" (click)="editEmployee(emp.id)">Edit</button
-          >@if (store.currentUser().role === 'owner') {
-            @if (accountStatus(emp.userId) === 'none') {
-              <button class="dc-text-button" (click)="openLoginModal(emp.id)">Create login</button>
-            } @else {
-              <button class="dc-text-button" [disabled]="loginBusy()" (click)="resetPassword(emp.userId!)">
-                Reset password
-              </button>
-              @if (accountStatus(emp.userId) === 'active') {
-                <button class="dc-text-button" [disabled]="store.saving() || loginBusy()" (click)="suspendAccount(emp.userId!, true)">
-                  Suspend login
-                </button>
-              } @else {
-                <button class="dc-text-button" [disabled]="store.saving() || loginBusy()" (click)="suspendAccount(emp.userId!, false)">
-                  Restore login
-                </button>
-              }
-            }
-          }
-          <button
-            class="dc-text-button"
-            [disabled]="store.saving()"
-            (click)="archive(emp.id, !emp.active)"
-          >
-            {{ emp.active ? 'Archive' : 'Reactivate' }}
-          </button>
-        </div>
-        @if (store.currentUser().role === 'owner') {
-          <p class="dc-muted px-2 pb-1 text-[10px]">
-            Login status: @switch (accountStatus(emp.userId)) {
-              @case ('active') { active }
-              @case ('suspended') { suspended }
-              @case ('none') { no account yet }
-            }
-          </p>
-        }
-      }
+<app-header title="Employee Directory" eyebrow="Employee Management" [showBack]="true" backUrl="/dashboard" />
+
+<div class="dc-content emp-page">
+  <div class="emp-toolbar">
+    <div class="emp-toolbar-left">
+      <div class="emp-search-wrap">
+        <span class="emp-search-icon" aria-hidden="true">
+          <app-icon name="search" [size]="18" />
+        </span>
+        <input class="dc-search emp-search" aria-label="Search employees" placeholder="Search employees"
+          [ngModel]="query()" (ngModelChange)="query.set($event)" />
+      </div>
+      <label class="emp-archive-toggle">
+        <input type="checkbox" [ngModel]="showArchived()" (ngModelChange)="showArchived.set($event)" />
+        <span>Include archived employees</span>
+      </label>
     </div>
-  } @empty {
-    <p class="dc-card dc-muted">No employees found.</p>
-  }
-  @if (store.canManage()) {
-    <button class="dc-button" (click)="openAddModal()">+ Add Team Member</button>
-  }
-  <p class="dc-muted">
-    {{ totalTeamServices() }} services · ₹{{ totalTeamSales().toLocaleString('en-IN') }} earned
-    today
-  </p>
+    @if (store.canManage()) {
+    <button type="button" class="dc-button emp-add-btn" (click)="openAddModal()">
+      <app-icon name="plus" [size]="16" />
+      <span>Add Employee</span>
+    </button>
+    }
+  </div>
+
+  <div class="emp-list" role="region" tabindex="0" aria-label="Employee directory">
+    @for (emp of filteredEmployees(); track emp.id; let i = $index) {
+    <article class="emp-card" [class.emp-card-archived]="!emp.active">
+      <button type="button" class="emp-card-main" (click)="goToProfile(emp.id)"
+        [attr.aria-label]="'Open profile for ' + displayName(emp.name, i)">
+        <div class="emp-identity">
+          <div class="emp-avatar">
+            @if (hasAvatar(emp.avatarUrl)) {
+            <img [src]="emp.avatarUrl!" [alt]="displayName(emp.name, i)" class="emp-avatar-img" />
+            } @else {
+            <span class="emp-avatar-initials">{{ emp.initials || displayName(emp.name, i).slice(0, 2).toUpperCase()
+              }}</span>
+            }
+          </div>
+          <div class="emp-identity-text">
+            <p class="emp-name">{{ displayName(emp.name, i) }}</p>
+            <p class="emp-role">{{ displayRole(emp.roleDisplay) }}</p>
+          </div>
+        </div>
+
+        <div class="emp-meta">
+          <div class="emp-meta-item">
+            <span class="emp-meta-label">Status</span>
+            <span class="emp-status-pill" [class.is-active]="emp.active" [class.is-inactive]="!emp.active">
+              <span class="emp-status-dot" aria-hidden="true"></span>
+              {{ emp.active ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+          <div class="emp-meta-item">
+            <span class="emp-meta-label">Login status</span>
+            <span class="emp-meta-value" [class.is-suspended]="displayLoginStatus(emp.userId) === 'Suspended'">
+              {{ displayLoginStatus(emp.userId) }}
+            </span>
+          </div>
+          <div class="emp-meta-item">
+            <span class="emp-meta-label">Last login</span>
+            <span class="emp-meta-value">{{ placeholderLastLogin }}</span>
+          </div>
+        </div>
+      </button>
+
+      @if (store.canManage()) {
+      <div class="emp-actions" aria-label="Employee actions">
+        <button type="button" class="emp-action" (click)="editEmployee(emp.id)">
+          <app-icon name="edit" [size]="15" />
+          <span>Edit</span>
+        </button>
+
+        @if (store.currentUser().role === 'owner') {
+        @if (accountStatus(emp.userId) === 'none') {
+        <button type="button" class="emp-action" (click)="openLoginModal(emp.id)">
+          <app-icon name="user" [size]="15" />
+          <span>Create Login</span>
+        </button>
+        } @else {
+        <button type="button" class="emp-action" [disabled]="loginBusy()" (click)="resetPassword(emp.userId!)">
+          <app-icon name="lock" [size]="15" />
+          <span>Reset Password</span>
+        </button>
+        @if (accountStatus(emp.userId) === 'active') {
+        <button type="button" class="emp-action emp-action-warn" [disabled]="store.saving() || loginBusy()"
+          (click)="suspendAccount(emp.userId!, true)">
+          <app-icon name="shield" [size]="15" />
+          <span>Suspend Login</span>
+        </button>
+        } @else {
+        <button type="button" class="emp-action" [disabled]="store.saving() || loginBusy()"
+          (click)="suspendAccount(emp.userId!, false)">
+          <app-icon name="shield" [size]="15" />
+          <span>Restore Login</span>
+        </button>
+        }
+        }
+        }
+
+        <button type="button" class="emp-action emp-action-muted" [disabled]="store.saving()"
+          (click)="archive(emp.id, !emp.active)">
+          <app-icon name="trash" [size]="15" />
+          <span>{{ emp.active ? 'Archive' : 'Reactivate' }}</span>
+        </button>
+      </div>
+      }
+    </article>
+    } @empty {
+    <div class="dc-card emp-empty">
+      <p class="emp-empty-title">No employees found.</p>
+      <p class="dc-muted">Try adjusting your search or add a new team member.</p>
+    </div>
+    }
+  </div>
+
+  <div class="emp-footer">
+    <p class="emp-summary">
+      <span class="emp-summary-count">{{ filteredEmployees().length }}</span>
+      {{ filteredEmployees().length === 1 ? 'employee' : 'employees' }}
+      <span class="emp-summary-dot" aria-hidden="true">•</span>
+      <span class="emp-summary-muted">{{ totalTeamServices() }} services · ₹{{ totalTeamSales().toLocaleString('en-IN')
+        }} earned today</span>
+    </p>
+  </div>
 </div>
 <!-- Add Employee Modal Dialog -->
-<app-custom-dialog
-  [isOpen]="showAddModal()"
-  [title]="editId() ? 'Edit Team Member' : 'Add Team Member'"
-  subtitle="Onboard a new barber or stylist"
-  (closed)="showAddModal.set(false)"
->
-  <form (ngSubmit)="saveEmployee()" class="flex flex-col gap-3.5">
-    <div class="flex flex-col gap-1">
-      <label
-        for="empName"
-        class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-        >Full Name</label
-      >
-      <input
-        id="empName"
-        type="text"
-        [ngModel]="newName()"
-        (ngModelChange)="newName.set($event)"
-        name="empName"
-        placeholder="e.g. Mahesh Shinde"
-        class="w-full h-[48px] px-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
-        required
-      />
-    </div>
+<app-custom-dialog [isOpen]="showAddModal()" [title]="editId() ? 'Edit Team Member' : 'Add Team Member'"
+  subtitle="Onboard a new barber or stylist" (closed)="showAddModal.set(false)">
+  <form (ngSubmit)="saveEmployee()" class="dc-stack">
+    <label class="dc-field" for="empName">
+      Full Name
+      <input id="empName" type="text" [ngModel]="newName()" (ngModelChange)="newName.set($event)" name="empName"
+        placeholder="e.g. Mahesh Shinde" required />
+    </label>
 
-    <div class="grid grid-cols-2 gap-3">
-      <div class="flex flex-col gap-1">
-        <label
-          for="empRole"
-          class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-          >Role</label
-        >
-        <select
-          id="empRole"
-          [ngModel]="newRole()"
-          (ngModelChange)="newRole.set($event)"
-          name="empRole"
-          class="w-full h-[48px] px-3 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
-        >
+    <div class="emp-form-grid">
+      <label class="dc-field" for="empRole">
+        Role
+        <select id="empRole" [ngModel]="newRole()" (ngModelChange)="newRole.set($event)" name="empRole">
           <option value="senior_barber">Senior barber</option>
           <option value="barber">Barber</option>
           <option value="stylist">Stylist</option>
           <option value="manager">Manager</option>
         </select>
-      </div>
+      </label>
 
-      <div class="flex flex-col gap-1">
-        <label
-          for="empComm"
-          class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-          >Commission (%)</label
-        >
-        <input
-          id="empComm"
-          type="number"
-          [ngModel]="newCommission()"
-          (ngModelChange)="newCommission.set($event)"
-          name="empComm"
-          class="w-full h-[48px] px-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
-          required
-        />
-      </div>
+      <label class="dc-field" for="empComm">
+        Commission (%)
+        <input id="empComm" type="number" [ngModel]="newCommission()" (ngModelChange)="newCommission.set($event)"
+          name="empComm" required />
+      </label>
     </div>
 
-    <div class="flex flex-col gap-1">
-      <label
-        for="empPhone"
-        class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-        >Mobile Number</label
-      >
-      <input
-        id="empPhone"
-        type="tel"
-        [ngModel]="newPhone()"
-        (ngModelChange)="newPhone.set($event)"
-        name="empPhone"
-        placeholder="98220 12345"
-        class="w-full h-[48px] px-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
-        required
-      />
-    </div>
+    <label class="dc-field" for="empPhone">
+      Mobile Number
+      <input id="empPhone" type="tel" [ngModel]="newPhone()" (ngModelChange)="newPhone.set($event)" name="empPhone"
+        placeholder="98220 12345" required />
+    </label>
 
-    <button
-      type="submit"
-      [disabled]="!newName().trim() || store.saving()"
-      class="w-full h-[50px] bg-[var(--color-primary)] text-white text-sm font-bold rounded-xl active:scale-95 transition-transform mt-2 disabled:opacity-50"
-    >
+    <button type="submit" [disabled]="!newName().trim() || store.saving()" class="dc-button w-full mt-2">
       {{ editId() ? 'Save changes' : 'Add to Salon Team' }}
     </button>
   </form>
 </app-custom-dialog>
 
 <!-- Create login modal -->
-<app-custom-dialog
-  [isOpen]="showLoginModal()"
-  title="Create employee login"
+<app-custom-dialog [isOpen]="showLoginModal()" title="Create employee login"
   subtitle="The employee signs in with email and changes the temporary password at first login."
-  (closed)="showLoginModal.set(false)"
->
-  <form (ngSubmit)="createLogin()" class="flex flex-col gap-3.5">
-    <div class="flex flex-col gap-1">
-      <label class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase">Email for sign-in</label>
-      <input
-        type="email"
-        required
-        [ngModel]="loginEmail()"
-        (ngModelChange)="loginEmail.set($event)"
-        name="loginEmail"
-        placeholder="employee@example.com"
-        class="w-full h-[48px] px-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold"
-      />
-    </div>
-    <div class="flex flex-col gap-1">
-      <label class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase">App permission level</label>
-      <select
-        [ngModel]="loginMemberRole()"
-        (ngModelChange)="loginMemberRole.set($event)"
-        name="loginMemberRole"
-        class="w-full h-[48px] px-3 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold"
-      >
+  (closed)="showLoginModal.set(false)">
+  <form (ngSubmit)="createLogin()" class="dc-stack">
+    <label class="dc-field">
+      Email for sign-in
+      <input type="email" required [ngModel]="loginEmail()" (ngModelChange)="loginEmail.set($event)" name="loginEmail"
+        placeholder="employee@example.com" />
+    </label>
+    <label class="dc-field">
+      App permission level
+      <select [ngModel]="loginMemberRole()" (ngModelChange)="loginMemberRole.set($event)" name="loginMemberRole">
         <option value="employee">Employee — own work only</option>
         <option value="receptionist">Receptionist — customers, bookings, payments</option>
         <option value="manager">Manager — owner-granted operations</option>
         <option value="accountant">Accountant — authorized financial records</option>
       </select>
-    </div>
+    </label>
     @if (loginError()) {
-      <p role="alert" class="text-xs font-bold text-red-600">{{ loginError() }}</p>
+    <p role="alert" class="dc-error">{{ loginError() }}</p>
     }
-    <p class="text-[10px] text-[var(--color-text-secondary)]">
+    <p class="emp-modal-note">
       Provisioned server-side; the temporary password is shown once. Employees can never create
       accounts themselves. Passwords are never stored in salon tables.
     </p>
-    <button
-      type="submit"
-      [disabled]="loginBusy() || !loginEmail().includes('@')"
-      class="w-full h-[50px] bg-[var(--color-primary)] text-white text-sm font-bold rounded-xl disabled:opacity-50"
-    >
+    <button type="submit" [disabled]="loginBusy() || !loginEmail().includes('@')" class="dc-button w-full">
       {{ loginBusy() ? 'Creating…' : 'Create login' }}
     </button>
   </form>
 </app-custom-dialog>
 
 <!-- One-time temporary password display -->
-<app-custom-dialog
-  [isOpen]="issuedPassword() !== ''"
-  title="Temporary password"
-  [subtitle]="'For ' + issuedName() + ' — visible only now, never again.'"
-  (closed)="closeIssued()"
->
+<app-custom-dialog [isOpen]="issuedPassword() !== ''" title="Temporary password"
+  [subtitle]="'For ' + issuedName() + ' — visible only now, never again.'" (closed)="closeIssued()">
   <div class="flex flex-col gap-3">
     <p class="bg-black/5 rounded-xl px-4 py-3 text-center text-lg font-black tracking-widest select-all">
       {{ issuedPassword() }}

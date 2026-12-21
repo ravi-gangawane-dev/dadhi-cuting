@@ -1,0 +1,22 @@
+{
+  "report": {
+    "chart": [],
+    "visits": 0,
+    "methods": {},
+    "revenue": 0,
+    "expenses": 0,
+    "services": 0,
+    "employees": [],
+    "outstanding": 0,
+    "topServices": []
+  },
+  "datasetCounts": {
+    "employees": 0,
+    "customers": 0,
+    "services": 1,
+    "service_entries": 0,
+    "payments": 0,
+    "expenses": 0
+  },
+  "note": "Empty test salon; does not validate populated financial histories"
+}

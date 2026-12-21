@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-BROWSER",
+  "command": "node scripts/audit/browser-fixture.generated.mjs",
+  "started": "2026-12-19T18:04:35.926Z",
+  "ended": "2026-12-19T18:05:23.471Z",
+  "durationMs": 47545,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-BROWSER.log"
+}

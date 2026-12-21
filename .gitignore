@@ -52,3 +52,8 @@ Thumbs.db
 /test-results/
 /playwright-report/
 supabase-token.txt
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/

@@ -1,0 +1,344 @@
+{
+  "timestamp": "2026-12-20T08:41:53.545Z",
+  "N": 253,
+  "counts": {
+    "WORKING": 8,
+    "PARTIALLY WORKING": 41,
+    "FAILED": 12,
+    "NOT IMPLEMENTED": 8,
+    "BLOCKED": 181,
+    "NOT TESTED": 3
+  },
+  "metrics": {
+    "featureCompletion": "3.16%",
+    "implementationPresence": "96.84%",
+    "verificationCoverage": "24.11%",
+    "testPassRate": "89.04%",
+    "executionCoverage": "63.57%",
+    "implementationCount": 245,
+    "completedAssessmentCount": 61
+  },
+  "tests": {
+    "total": 560,
+    "executed": 356,
+    "Passed": 317,
+    "Failed": 39,
+    "Blocked": 201,
+    "Not executed": 3,
+    "Skipped": 0
+  },
+  "severities": {
+    "CRITICAL": 0,
+    "HIGH": 4,
+    "MEDIUM": 23,
+    "LOW": 2
+  },
+  "modules": [
+    [
+      "Authentication and Authorization",
+      29,
+      7,
+      3,
+      0,
+      0,
+      19,
+      0,
+      "24.14%"
+    ],
+    [
+      "Salon Profile Management",
+      15,
+      1,
+      0,
+      0,
+      1,
+      12,
+      1,
+      "6.67%"
+    ],
+    [
+      "Dashboard",
+      23,
+      0,
+      14,
+      1,
+      0,
+      8,
+      0,
+      "0.00%"
+    ],
+    [
+      "Employee Management",
+      12,
+      0,
+      0,
+      0,
+      1,
+      11,
+      0,
+      "0.00%"
+    ],
+    [
+      "Customer Management",
+      12,
+      0,
+      1,
+      4,
+      2,
+      5,
+      0,
+      "0.00%"
+    ],
+    [
+      "Service Category Management",
+      7,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      "0.00%"
+    ],
+    [
+      "Service Management",
+      13,
+      0,
+      0,
+      4,
+      0,
+      9,
+      0,
+      "0.00%"
+    ],
+    [
+      "POS / Quick Service Entry",
+      14,
+      0,
+      1,
+      0,
+      1,
+      12,
+      0,
+      "0.00%"
+    ],
+    [
+      "Billing and Invoice Management",
+      13,
+      0,
+      6,
+      1,
+      0,
+      6,
+      0,
+      "0.00%"
+    ],
+    [
+      "Payment Management",
+      14,
+      0,
+      1,
+      0,
+      0,
+      13,
+      0,
+      "0.00%"
+    ],
+    [
+      "Pending Payment Management",
+      10,
+      0,
+      2,
+      0,
+      0,
+      8,
+      0,
+      "0.00%"
+    ],
+    [
+      "Appointment Management",
+      12,
+      0,
+      1,
+      0,
+      1,
+      10,
+      0,
+      "0.00%"
+    ],
+    [
+      "Reports and Analytics",
+      15,
+      0,
+      4,
+      0,
+      0,
+      11,
+      0,
+      "0.00%"
+    ],
+    [
+      "Expense Management",
+      13,
+      0,
+      1,
+      0,
+      1,
+      11,
+      0,
+      "0.00%"
+    ],
+    [
+      "Application Settings",
+      12,
+      0,
+      3,
+      2,
+      1,
+      5,
+      1,
+      "0.00%"
+    ],
+    [
+      "Audit and Activity Logs",
+      6,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      "0.00%"
+    ],
+    [
+      "Daily Closing (additional)",
+      15,
+      0,
+      3,
+      0,
+      0,
+      12,
+      0,
+      "0.00%"
+    ],
+    [
+      "Platform Administration (additional)",
+      10,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      "0.00%"
+    ],
+    [
+      "Notifications (additional)",
+      4,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      "0.00%"
+    ],
+    [
+      "Workspace Navigation (additional)",
+      4,
+      0,
+      1,
+      0,
+      0,
+      2,
+      1,
+      "0.00%"
+    ]
+  ],
+  "dashboard19": [
+    {
+      "id": "DASH19-01",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-02",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-03",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-04",
+      "status": "Passed"
+    },
+    {
+      "id": "DASH19-05",
+      "status": "Passed"
+    },
+    {
+      "id": "DASH19-06",
+      "status": "Passed"
+    },
+    {
+      "id": "DASH19-07",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-08",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-09",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-10",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-11",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-12",
+      "status": "Passed"
+    },
+    {
+      "id": "DASH19-13",
+      "status": "Passed"
+    },
+    {
+      "id": "DASH19-14",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-15",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-16",
+      "status": "Passed"
+    },
+    {
+      "id": "DASH19-17",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-18",
+      "status": "Failed"
+    },
+    {
+      "id": "DASH19-19",
+      "status": "Failed"
+    }
+  ],
+  "previous": {
+    "N": 195,
+    "W": 8,
+    "P": 25,
+    "F": 11,
+    "M": 9,
+    "B": 142
+  }
+}

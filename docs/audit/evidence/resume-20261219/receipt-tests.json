@@ -1,0 +1,38 @@
+[
+  {
+    "id": "RECEIPT-PAID",
+    "requirements": [
+      "BILL-003",
+      "BILL-011",
+      "PAY-007"
+    ],
+    "name": "Receipt paid total excludes unpaid balance",
+    "status": "Failed",
+    "actual": "Only INR 50 was received against INR 200 invoice\n\n'200' !== '50'\n",
+    "started": "2026-12-19T18:07:44.810Z",
+    "durationMs": 10
+  },
+  {
+    "id": "RECEIPT-BALANCE",
+    "requirements": [
+      "BILL-007",
+      "DUE-004"
+    ],
+    "name": "Receipt shows remaining balance",
+    "status": "Failed",
+    "actual": "Outstanding INR 150 must remain visible\n\n'0' !== '150'\n",
+    "started": "2026-12-19T18:07:44.825Z",
+    "durationMs": 6
+  },
+  {
+    "id": "RECEIPT-SHARE",
+    "requirements": [
+      "BILL-012"
+    ],
+    "name": "Shared receipt is usable by a signed-out customer",
+    "status": "Failed",
+    "actual": "Shared URL redirects recipient to login",
+    "started": "2026-12-19T18:07:44.836Z",
+    "durationMs": 820
+  }
+]

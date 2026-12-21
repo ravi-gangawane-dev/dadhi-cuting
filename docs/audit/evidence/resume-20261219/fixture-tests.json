@@ -1,0 +1,162 @@
+[
+  {
+    "id": "FIX-001",
+    "name": "protected route redirects to login without a session",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:37.980Z",
+    "durationMs": 392
+  },
+  {
+    "id": "FIX-002",
+    "name": "email/password login loads salon membership",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:39.451Z",
+    "durationMs": 326
+  },
+  {
+    "id": "FIX-003",
+    "name": "session survives reload",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:39.790Z",
+    "durationMs": 765
+  },
+  {
+    "id": "FIX-004",
+    "name": "create employee through existing dialog",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:40.578Z",
+    "durationMs": 902
+  },
+  {
+    "id": "FIX-005",
+    "name": "create customer through existing dialog",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:41.489Z",
+    "durationMs": 947
+  },
+  {
+    "id": "FIX-006",
+    "name": "create service through existing dialog",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:42.444Z",
+    "durationMs": 852
+  },
+  {
+    "id": "FIX-007",
+    "name": "record service creates unpaid invoice and opens payment screen",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:43.302Z",
+    "durationMs": 491
+  },
+  {
+    "id": "FIX-008",
+    "name": "partial cash receipt preserves remaining balance",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:43.800Z",
+    "durationMs": 237
+  },
+  {
+    "id": "FIX-009",
+    "name": "remaining payment completes invoice",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:44.047Z",
+    "durationMs": 377
+  },
+  {
+    "id": "FIX-010",
+    "name": "owner reverses a mis-keyed receipt with a reason",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:44.432Z",
+    "durationMs": 436
+  },
+  {
+    "id": "FIX-011",
+    "name": "expense save updates dashboard totals",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:44.874Z",
+    "durationMs": 687
+  },
+  {
+    "id": "FIX-012",
+    "name": "daily closing persists entered cash and displays reports",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:45.571Z",
+    "durationMs": 647
+  },
+  {
+    "id": "FIX-013",
+    "name": "mobile layout stays within viewport",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:46.231Z",
+    "durationMs": 4
+  },
+  {
+    "id": "FIX-014",
+    "name": "dashboard renders the last-7-days revenue trend",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:04:46.246Z",
+    "durationMs": 565
+  },
+  {
+    "id": "FIX-015",
+    "name": "notifications mark read through the existing API",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:05.365Z",
+    "durationMs": 380
+  },
+  {
+    "id": "FIX-016",
+    "name": "appointment edit and delete use existing handlers",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:05.752Z",
+    "durationMs": 1241
+  },
+  {
+    "id": "FIX-017",
+    "name": "configurable date format and receipt preferences persist",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:16.649Z",
+    "durationMs": 569
+  },
+  {
+    "id": "FIX-018",
+    "name": "receipt page renders invoice details with print and share actions",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:17.227Z",
+    "durationMs": 295
+  },
+  {
+    "id": "FIX-019",
+    "name": "reports CSV export downloads a dated file",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:17.532Z",
+    "durationMs": 302
+  },
+  {
+    "id": "FIX-020",
+    "name": "customer archive hides the customer and restore brings it back",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:17.846Z",
+    "durationMs": 4966
+  }
+]

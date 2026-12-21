@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-20T08:41:53.545Z",
+  "revision": "c3667384e4e251a8924704a824110851d05e4ec6",
+  "findings": [
+    {
+      "id": "BUG-SETTINGS-001",
+      "actual": "Language shortcut routes to /settings/salon instead of the language controls. Other settings controls render.",
+      "sources": [
+        "src/app/features/settings/settings.component.ts:60"
+      ]
+    },
+    {
+      "id": "BUG-POS-002",
+      "actual": "POS selector offers walk-in and existing customers only. Separate customer creation does not fulfill in-POS creation.",
+      "sources": [
+        "src/app/features/services/add-service/add-service.component.html:1"
+      ]
+    },
+    {
+      "id": "BUG-EMP-001",
+      "actual": "Employee list has no paging controls; broad store loading is not user-facing pagination.",
+      "sources": [
+        "src/app/features/employees/employees-list/employees-list.component.html:1"
+      ]
+    },
+    {
+      "id": "BUG-EXP-001",
+      "actual": "Expense date/category filters exist but no text search is available.",
+      "sources": [
+        "src/app/features/expenses/expenses-list/expenses-list.component.html:1"
+      ]
+    },
+    {
+      "id": "BUG-CUSTOMER-001",
+      "actual": "Recent visits show only entry.services[0]?.name; multi-service visit details are incomplete. Profile has visit count, spend and recent visits; no payment-history or outstanding-balance section.",
+      "sources": [
+        "src/app/features/customers/customer-profile/customer-profile.component.html:37"
+      ]
+    },
+    {
+      "id": "BUG-REPORT-001",
+      "actual": "Summary RPC/CSV carry expense and payment aggregates, but reports screen does not present expense or payment-method detail; customer report is a visit count. A downloaded CSV is not a complete customer report.",
+      "sources": [
+        "src/app/features/reports/reports.component.html:1",
+        "src/app/features/reports/reports.component.ts:1"
+      ]
+    },
+    {
+      "id": "BUG-CLOSE-001",
+      "actual": "Closing date is read-only today. Open-day reversal and audit exist; refund-ledger and authorized historical adjustment workflows are not established. Existing project policy restricts past-day changes, so resolve that conflict explicitly without silently removing baseline requirements.",
+      "sources": [
+        "src/app/features/daily-closing/daily-closing.component.html:3",
+        "src/app/core/services/salon-store.service.ts:844"
+      ]
+    },
+    {
+      "id": "BUG-CURRENCY-001",
+      "actual": "INR formatting exists, but no currency setting/control can be established. Fixed INR display does not implement currency configuration.",
+      "sources": [
+        "src/app/features/settings/settings.component.html:1",
+        "src/app/features/dashboard/dashboard.component.html:50"
+      ]
+    },
+    {
+      "id": "BUG-QUALITY-001",
+      "actual": "package.json has no lint script and no repository CI workflow was found. Build and unit success do not substitute for lint or a release pipeline.",
+      "sources": [
+        "src/styles.css:1"
+      ]
+    },
+    {
+      "id": "BUG-SALON-001",
+      "actual": "Public preview only reports unavailable.",
+      "sources": [
+        "src/app/features/settings/salon-profile/salon-profile.component.ts:213"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source reviews are not real E2E tests.",
+    "Two invalid targeted fixture attempts omitted from product counts: missing employee designation, then payment paid_at. Both preserved as harness failures.",
+    "DB-EXTENDED first run missing environment.json; fixed test setup and successful retry preserved.",
+    "Hosted reconciliation raw note inherited “Empty test salon” incorrectly; actual dataset has 2 invoices and 2 receipts. Only revenue and expense equality were asserted; do not infer full methods/pending reconciliation.",
+    "Accessibility observation /auth/login was visited while authenticated and redirected to dashboard; its samples belong to dashboard."
+  ]
+}

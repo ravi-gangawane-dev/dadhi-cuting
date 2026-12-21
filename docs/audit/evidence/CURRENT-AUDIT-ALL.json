@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-AUDIT-ALL",
+  "command": "npm audit --json",
+  "started": "2026-12-19T18:04:35.861Z",
+  "ended": "2026-12-19T18:04:41.128Z",
+  "durationMs": 5267,
+  "exitCode": 1,
+  "log": "evidence/CURRENT-AUDIT-ALL.log"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "DB-EXTENDED",
+  "command": "node scripts/audit/database-extended.mjs",
+  "started": "2026-12-18T18:04:39.405Z",
+  "ended": "2026-12-18T18:04:44.617Z",
+  "durationMs": 5212,
+  "exitCode": 1,
+  "log": "evidence/DB-EXTENDED.log"
+}

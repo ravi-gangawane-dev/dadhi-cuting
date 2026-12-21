@@ -1,0 +1,9 @@
+{
+  "id": "DEPENDENCIES",
+  "command": "npm ls --depth=0",
+  "started": "2026-12-18T17:59:30.605Z",
+  "ended": "2026-12-18T17:59:35.619Z",
+  "durationMs": 5014,
+  "exitCode": 0,
+  "log": "evidence/DEPENDENCIES.log"
+}

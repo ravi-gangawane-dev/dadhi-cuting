@@ -48,6 +48,11 @@ export const emptySalon: Salon = {
   currency: 'INR',
   timezone: 'Asia/Kolkata',
   language: 'en',
+  dateFormat: 'DD/MM/YYYY',
+  receiptPreferences: {},
+  email: '',
+  weeklyHolidays: [],
+  businessInfoEditable: true,
 };
 export const emptyClosing: DailyClosingRecord = {
   id: '',
@@ -67,7 +72,13 @@ export const emptyClosing: DailyClosingRecord = {
   status: 'open',
 };
 export function mapSalon(r: SalonRow): Salon {
-  const hours = r.opening_hours as { opening?: string; closing?: string };
+  const hours = r.opening_hours as {
+    opening?: string;
+    closing?: string;
+    email?: string;
+    holidays?: unknown;
+    businessInfoEditable?: boolean;
+  };
   return {
     id: r.id,
     name: r.name,
@@ -81,6 +92,13 @@ export function mapSalon(r: SalonRow): Salon {
     currency: 'INR',
     timezone: r.timezone,
     language: r.language,
+    dateFormat: r.date_format ?? 'DD/MM/YYYY',
+    receiptPreferences: (r.receipt_preferences as Record<string, boolean | string> | null) ?? {},
+    email: typeof hours.email === 'string' ? hours.email : '',
+    weeklyHolidays: Array.isArray(hours.holidays)
+      ? hours.holidays.filter((d): d is string => typeof d === 'string')
+      : [],
+    businessInfoEditable: hours.businessInfoEditable !== false,
   };
 }
 export function mapEmployee(r: EmployeeRow, entries: ServiceEntry[], today: string): Employee {
@@ -120,18 +138,22 @@ export function mapCustomer(r: CustomerRow, entries: ServiceEntry[] = []): Custo
         .at(-1) ?? 'No visits',
     badge: own.length ? 'Returning customer' : 'New customer',
     notes: r.notes,
+    active: r.active,
   };
 }
 export function mapService(r: ServiceRow, categories: CategoryRow[]): SalonService {
   return {
     id: r.id,
     name: r.name,
+    nameMarathi: r.name,
     category: (categories.find((c) => c.id === r.category_id)?.name ??
       'Hair') as SalonService['category'],
     price: r.price,
     durationMinutes: r.duration_minutes,
     active: r.active,
     codeLetter: r.name[0] ?? 'S',
+    description: r.description ?? '',
+    imageUrl: r.image_url ?? null,
   };
 }
 export function mapEntry(

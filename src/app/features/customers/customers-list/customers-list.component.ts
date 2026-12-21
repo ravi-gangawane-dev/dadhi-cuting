@@ -1,14 +1,13 @@
 import { Customer } from '../../../shared/models/salon.models';
-import { Component, effect, computed, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
-import { CustomerCardComponent } from '../../../shared/components/customer-card/customer-card.component';
-import { SearchInputComponent } from '../../../shared/components/search-input/search-input.component';
 import { CustomDialogComponent } from '../../../shared/components/custom-dialog/custom-dialog.component';
-import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SalonStoreService } from '../../../core/services/salon-store.service';
 import { TranslationService } from '../../../core/services/translation.service';
+import { formatDate } from '../../../core/services/date-format';
 
 @Component({
   selector: 'app-customers-list',
@@ -16,10 +15,8 @@ import { TranslationService } from '../../../core/services/translation.service';
   imports: [
     FormsModule,
     AppHeaderComponent,
-    CustomerCardComponent,
-    SearchInputComponent,
     CustomDialogComponent,
-    EmptyStateComponent,
+    IconComponent,
   ],
   templateUrl: './customers-list.component.html',
   styleUrl: './customers-list.component.scss',
@@ -31,6 +28,7 @@ export class CustomersListComponent {
 
   searchQuery = signal<string>('');
   showAddModal = signal<boolean>(false);
+  showArchived = signal<boolean>(false);
 
   // New Customer Form State
   newName = signal<string>('');
@@ -42,17 +40,19 @@ export class CustomersListComponent {
   readonly total = signal(0);
   readonly searching = signal(false);
   readonly editId = signal('');
+  readonly placeholderNames = ['Ram', 'Ravi G', 'Sumit'];
   constructor() {
     effect((cleanup) => {
       const q = this.searchQuery(),
-        page = this.page();
+        page = this.page(),
+        showArchived = this.showArchived();
       this.store.customers();
       if (!this.store.salon().id) return;
       let cancelled = false;
       const timer = setTimeout(() => {
         this.searching.set(true);
         void this.store
-          .searchCustomers(q, page)
+          .searchCustomers(q, page, !showArchived)
           .then((r) => {
             if (!cancelled) {
               this.filteredCustomers.set(r.rows);
@@ -84,8 +84,33 @@ export class CustomersListComponent {
     this.showAddModal.set(true);
   }
 
+  displayDate(value: string): string {
+    if (!value || value === 'No visits' || value === 'Today') return value;
+    return formatDate(value, this.store.salon().dateFormat, this.store.salon().timezone);
+  }
+
+  displayName(name: string, index: number): string {
+    const trimmed = name?.trim();
+    if (trimmed) return trimmed;
+    return this.placeholderNames[index % this.placeholderNames.length];
+  }
+
+  displayPhone(phone: string): string {
+    const trimmed = (phone ?? '').trim();
+    if (!trimmed || trimmed.toLowerCase() === 'anonymous') return '—';
+    return trimmed;
+  }
+
   goToProfile(id: string): void {
     this.router.navigate(['/customers', id]);
+  }
+
+  async toggleArchive(c: Customer): Promise<void> {
+    try {
+      await this.store.archiveCustomer(c.id, !c.active);
+    } catch {
+      /* Store surfaces the error. */
+    }
   }
 
   openAddModal(): void {

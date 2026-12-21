@@ -1,9 +1,11 @@
-<app-header title="Notifications" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <div class="dc-chips">
+<app-header title="Notifications" eyebrow="Notifications" [showBack]="true" backUrl="/dashboard" />
+
+<div class="nt-page">
+  <div class="nt-chips" role="group" aria-label="Filter notifications">
     @for (type of ['all', 'unread', 'payment', 'pending', 'closing']; track type) {
       <button
-        class="dc-chip capitalize"
+        type="button"
+        class="nt-chip capitalize"
         [class.active]="filter() === type"
         (click)="filter.set(type)"
       >
@@ -11,36 +13,49 @@
       </button>
     }
   </div>
-  <div class="dc-row justify-between">
-    <p class="dc-muted">{{ unreadCount() }} unread</p>
+
+  <div class="nt-toolbar">
+    <p class="nt-count">{{ unreadCount() }} unread</p>
     <button
-      class="dc-text-button"
+      type="button"
+      class="nt-link"
       (click)="markAllRead()"
       [disabled]="!unreadCount() || store.saving()"
     >
       Mark all read
     </button>
   </div>
-  @for (notif of visibleNotifications(); track notif.id) {
-    <button
-      class="dc-card dc-row text-left"
-      (click)="markRead(notif)"
-      [attr.aria-label]="notif.title + (notif.isRead ? ', read' : ', mark as read')"
-    >
-      <span class="dc-avatar"><app-icon [name]="getIconName(notif.type)" /></span>
-      <div class="dc-grow">
-        <strong>{{ notif.title }}</strong>
-        <p class="dc-muted">{{ notif.body }}</p>
-        <p class="dc-muted">{{ notif.time }}</p>
+
+  <div class="nt-list" aria-label="Notification list">
+    @for (notif of visibleNotifications(); track notif.id) {
+      <button
+        type="button"
+        class="nt-row"
+        [class.unread]="!notif.isRead"
+        (click)="markRead(notif)"
+        [attr.aria-label]="notif.title + (notif.isRead ? ', read' : ', mark as read')"
+      >
+        <span
+          class="nt-tile"
+          [style.background]="getIconBg(notif.type)"
+          [style.color]="getIconColor(notif.type)"
+        >
+          <app-icon [name]="getIconName(notif.type)" [size]="16" />
+        </span>
+        <span class="nt-main">
+          <strong>{{ notif.title }}</strong>
+          <span class="nt-body">{{ notif.body }}</span>
+          <span class="nt-time">{{ notif.time }}</span>
+        </span>
+        @if (!notif.isRead) {
+          <span class="nt-dot" role="img" aria-label="Unread"></span>
+        }
+      </button>
+    } @empty {
+      <div class="nt-empty">
+        <span class="nt-tile nt-tile-lg"><app-icon name="bell" [size]="22" /></span>
+        <p class="nt-note">No new notifications.</p>
       </div>
-      @if (!notif.isRead) {
-        <span class="text-[var(--color-primary)]" aria-label="Unread">●</span>
-      }
-    </button>
-  } @empty {
-    <div class="dc-card dc-stack items-center py-12">
-      <app-icon name="bell" [size]="40" />
-      <p class="dc-muted">No new notifications.</p>
-    </div>
-  }
+    }
+  </div>
 </div>

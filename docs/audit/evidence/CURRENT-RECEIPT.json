@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-RECEIPT",
+  "command": "node scripts/audit/receipt.generated.mjs",
+  "started": "2026-12-19T18:07:38.272Z",
+  "ended": "2026-12-19T18:07:46.014Z",
+  "durationMs": 7742,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-RECEIPT.log"
+}

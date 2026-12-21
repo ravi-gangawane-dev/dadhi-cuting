@@ -1,0 +1,22 @@
+Command: node scripts/e2e-audit/receipt.generated.mjs
+Started: 2026-12-20T08:34:00.085Z
+PASS protected route redirects to login without a session
+PASS email/password login loads salon membership
+PASS session survives reload
+PASS create employee through existing dialog
+PASS create customer through existing dialog
+PASS create service through existing dialog
+PASS record service creates unpaid invoice and opens payment screen
+PASS partial cash receipt preserves remaining balance
+Failed RECEIPT-PAID Only INR 50 was received against INR 200 invoice
+
+'200' !== '50'
+
+Failed RECEIPT-BALANCE Outstanding INR 150 must remain visible
+
+'0' !== '150'
+
+Failed RECEIPT-SHARE Shared URL redirects recipient to login
+Synthetic fixture state: invoice 200; actual receipt 50; outstanding 150. No hosted write.
+
+Exit code: 0

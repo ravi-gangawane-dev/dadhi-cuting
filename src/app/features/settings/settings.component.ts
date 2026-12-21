@@ -1,14 +1,16 @@
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { CustomDialogComponent } from '../../shared/components/custom-dialog/custom-dialog.component';
 import { FormsModule } from '@angular/forms';
-import { Component, computed, signal, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, computed, signal, inject, effect } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { AppHeaderComponent } from '../../shared/components/app-header/app-header.component';
 import { SalonStoreService } from '../../core/services/salon-store.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { toE164 } from '../../core/services/mobile';
 import { ToastService } from '../../core/services/toast.service';
 import { otpErrorMessage } from '../../core/services/auth-errors';
+import { map } from 'rxjs';
 
 interface SettingsItem {
   label: string;
@@ -29,6 +31,7 @@ export class SettingsComponent {
   readonly store = inject(SalonStoreService);
   readonly i18n = inject(TranslationService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly toast = inject(ToastService);
 
   readonly businessItems: SettingsItem[] = [
@@ -98,7 +101,20 @@ export class SettingsComponent {
   readonly notificationsEnabled = signal(false);
   readonly buildNumber = signal('1.0.0');
   readonly mobile = signal(this.store.profilePhone());
+  readonly dateFormat = signal<'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD'>('DD/MM/YYYY');
+  readonly timezone = signal(this.store.salon().timezone || 'Asia/Kolkata');
+  readonly receiptPreferences = signal<Record<string, boolean>>({
+    includeLogo: false,
+    includeCustomerPhone: false,
+    includePaymentMethod: false,
+    autoPrint: false,
+  });
   readonly showOtpDialog = signal(false);
+  readonly accountOpen = signal(false);
+  private readonly accountSection = toSignal(
+    this.route.queryParamMap.pipe(map((params) => params.get('section') === 'account')),
+    { initialValue: this.route.snapshot.queryParamMap.get('section') === 'account' },
+  );
   readonly pendingMobile = signal('');
   readonly otp = signal('');
   readonly mobileVerified = computed(() => {
@@ -106,11 +122,56 @@ export class SettingsComponent {
     const phone = this.store.auth.session()?.user.phone ?? '';
     return !!confirmed && phone === toE164(this.mobile());
   });
+
+  constructor() {
+    effect(() => {
+      if (this.accountSection()) this.accountOpen.set(true);
+    });
+    effect(() => {
+      const salon = this.store.salon();
+      if (salon.id) {
+        this.dateFormat.set((salon.dateFormat as 'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD') ?? 'DD/MM/YYYY');
+        this.timezone.set(salon.timezone || 'Asia/Kolkata');
+        const prefs = (salon.receiptPreferences as Record<string, boolean> | null) ?? {};
+        this.receiptPreferences.set(prefs);
+      }
+    });
+  }
   async saveProfile() {
     try {
       await this.store.updateProfile(this.fullName(), this.mobile());
       this.mobile.set(this.store.profilePhone());
       this.store.error.set('');
+    } catch (e) {
+      this.store.error.set(this.store.message(e));
+    }
+  }
+  onDateFormatChange(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    this.dateFormat.set(select.value as 'DD/MM/YYYY' | 'MM/DD/YYYY' | 'YYYY-MM-DD');
+  }
+  async updateDateFormat() {
+    try {
+      await this.store.updateDateFormat(this.dateFormat());
+      this.toast.success('Date format updated');
+    } catch (e) {
+      this.store.error.set(this.store.message(e));
+    }
+  }
+  async updateTimezone() {
+    if (!this.timezone().trim()) return;
+    try {
+      await this.store.updateSalonProfile({ timezone: this.timezone().trim() });
+      this.toast.success('Timezone updated');
+    } catch (e) {
+      this.store.error.set(this.store.message(e));
+    }
+  }
+  async toggleReceiptPreference(key: string) {
+    try {
+      const prefs = { ...this.receiptPreferences(), [key]: !this.receiptPreferences()[key] };
+      await this.store.updateReceiptPreferences(prefs);
+      this.receiptPreferences.set(prefs);
     } catch (e) {
       this.store.error.set(this.store.message(e));
     }

@@ -1,0 +1,73 @@
+.receipt {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.receipt-logo {
+  max-height: 48px;
+  max-width: 96px;
+  object-fit: contain;
+  margin-right: 12px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt {
+    max-width: none;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.receipt table {
+  border-collapse: collapse;
+}
+
+.receipt th,
+.receipt td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.receipt tfoot td {
+  border-top: 2px solid var(--color-border);
+  font-weight: bold;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.status-badge.paid {
+  background: var(--color-success);
+  color: white;
+}
+
+.status-badge.partially_paid {
+  background: var(--color-warning);
+  color: white;
+}
+
+.status-badge.pending {
+  background: var(--color-text-muted);
+  color: white;
+}
+
+.dc-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}

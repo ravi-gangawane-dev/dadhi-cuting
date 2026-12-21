@@ -2,16 +2,34 @@ import { Injectable, inject } from '@angular/core';
 import { SalonDataService } from './salon-data.service';
 import { SupabaseService } from './supabase.service';
 
+type FileKind = 'logo' | 'employees' | 'expenses' | 'services';
+
 @Injectable({ providedIn: 'root' })
 export class StorageService {
   private readonly client = inject(SupabaseService).client;
   private readonly data = inject(SalonDataService);
-  async replace(
-    salon: string,
-    kind: 'logo' | 'employees' | 'expenses',
-    recordId: string,
-    file: File,
-  ): Promise<string> {
+
+  private field(kind: FileKind): string {
+    return kind === 'logo'
+      ? 'logo_url'
+      : kind === 'employees'
+        ? 'avatar_url'
+        : kind === 'services'
+          ? 'image_url'
+          : 'attachment_path';
+  }
+
+  private table(kind: FileKind): 'salons' | 'employees' | 'expenses' | 'services' {
+    return kind === 'logo'
+      ? 'salons'
+      : kind === 'employees'
+        ? 'employees'
+        : kind === 'services'
+          ? 'services'
+          : 'expenses';
+  }
+
+  async replace(salon: string, kind: FileKind, recordId: string, file: File): Promise<string> {
     const allowed =
       kind === 'expenses'
         ? ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']
@@ -29,9 +47,8 @@ export class StorageService {
               String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP'
             : String.fromCharCode(...bytes.slice(0, 5)) === '%PDF-';
     if (!valid) throw new Error('The file content does not match its type.');
-    const table = kind === 'logo' ? 'salons' : kind === 'employees' ? 'employees' : 'expenses';
-    const field =
-      kind === 'logo' ? 'logo_url' : kind === 'employees' ? 'avatar_url' : 'attachment_path';
+    const table = this.table(kind);
+    const field = this.field(kind);
     let oldQuery = this.client.from(table).select('*').eq('id', recordId);
     if (table !== 'salons') oldQuery = oldQuery.eq('salon_id' as never, salon);
     const { data: old, error: readError } = await oldQuery.single();
@@ -61,6 +78,23 @@ export class StorageService {
     }
     return this.signedUrl(path);
   }
+
+  /** Removes the stored file (if owned by this salon) and clears the record column. */
+  async remove(salon: string, kind: FileKind, recordId: string): Promise<void> {
+    const table = this.table(kind);
+    const field = this.field(kind);
+    let q = this.client.from(table).select('*').eq('id', recordId);
+    if (table !== 'salons') q = q.eq('salon_id' as never, salon);
+    const { data: old, error: readError } = await q.single();
+    if (readError) throw readError;
+    const previous = (old as unknown as Record<string, unknown>)[field];
+    await this.data.update(table, recordId, salon, { [field]: null });
+    if (typeof previous === 'string' && previous.startsWith(`${salon}/${kind}/`)) {
+      const { error } = await this.client.storage.from('salon-private').remove([previous]);
+      if (error) throw new Error('Image removed from the service; storage cleanup failed.');
+    }
+  }
+
   async signedUrl(path: string): Promise<string> {
     const { data, error } = await this.client.storage
       .from('salon-private')
@@ -68,18 +102,14 @@ export class StorageService {
     if (error) throw error;
     return data.signedUrl;
   }
-  async current(
-    salon: string,
-    kind: 'logo' | 'employees' | 'expenses',
-    id: string,
-  ): Promise<string | null> {
-    const table = kind === 'logo' ? 'salons' : kind === 'employees' ? 'employees' : 'expenses';
+
+  async current(salon: string, kind: FileKind, id: string): Promise<string | null> {
+    const table = this.table(kind);
     let q = this.client.from(table).select('*').eq('id', id);
     if (table !== 'salons') q = q.eq('salon_id' as never, salon);
     const { data, error } = await q.single();
     if (error) throw error;
-    const field =
-      kind === 'logo' ? 'logo_url' : kind === 'employees' ? 'avatar_url' : 'attachment_path';
+    const field = this.field(kind);
     const path = (data as unknown as Record<string, unknown>)[field];
     return typeof path === 'string' && path.startsWith(salon + '/') ? this.signedUrl(path) : null;
   }

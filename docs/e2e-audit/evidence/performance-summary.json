@@ -1,0 +1,14 @@
+{
+  "routes": 13,
+  "lcpOver2500": [
+    "expenses"
+  ],
+  "clsOver01": [
+    "customers"
+  ],
+  "minLcp": 1816,
+  "maxLcp": 3288,
+  "maxCls": 0.3162585275138814,
+  "INP": "Not measured",
+  "networkTiming": "Response durationMs fields are null; no per-request percentile claimed."
+}

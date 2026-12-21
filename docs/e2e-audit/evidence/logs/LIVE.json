@@ -1,0 +1,9 @@
+{
+  "id": "LIVE",
+  "command": "node scripts/e2e-audit/live.generated.mjs",
+  "started": "2026-12-20T08:30:49.752Z",
+  "ended": "2026-12-20T08:31:53.284Z",
+  "durationMs": 63532,
+  "exitCode": 0,
+  "log": "evidence/LIVE.log"
+}

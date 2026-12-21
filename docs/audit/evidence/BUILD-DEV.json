@@ -1,0 +1,9 @@
+{
+  "id": "BUILD-DEV",
+  "command": "npm run build -- --configuration development --output-path tmp/audit-development-build",
+  "started": "2026-12-18T18:01:08.928Z",
+  "ended": "2026-12-18T18:01:36.360Z",
+  "durationMs": 27432,
+  "exitCode": 0,
+  "log": "evidence/BUILD-DEV.log"
+}

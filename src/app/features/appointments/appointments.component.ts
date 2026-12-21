@@ -6,6 +6,7 @@ import { SalonStoreService } from '../../core/services/salon-store.service';
 import { ToastService } from '../../core/services/toast.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { AppHeaderComponent } from '../../shared/components/app-header/app-header.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 import { Appointment } from '../../shared/models/salon.models';
 
 type EditingAppointment = {
@@ -20,7 +21,7 @@ type EditingAppointment = {
 @Component({
   selector: 'app-appointments',
   standalone: true,
-  imports: [FormsModule, CustomDialogComponent, AppHeaderComponent],
+  imports: [FormsModule, CustomDialogComponent, AppHeaderComponent, IconComponent],
   templateUrl: './appointments.component.html',
   styleUrl: './appointments.component.scss',
 })
@@ -44,6 +45,11 @@ export class AppointmentsComponent {
     ),
   );
   readonly unreadCount = computed(() => this.store.notifications().filter((n) => !n.isRead).length);
+  readonly bookedCount = computed(() => this.appointments().filter((a) => a.status === 'Booked').length);
+  readonly doneCount = computed(() => this.appointments().filter((a) => a.status === 'Done').length);
+  readonly cancelledCount = computed(
+    () => this.appointments().filter((a) => a.status === 'Cancelled').length,
+  );
 
   goTo(path: string): void {
     this.router.navigateByUrl(path);

@@ -1,0 +1,685 @@
+{
+  "method": "Computed foreground and nearest nontransparent ancestor background; no opacity/gradient/image compositing, disabled exception or full WCAG audit. Repeated sampled text retained.",
+  "samplesBelowThreshold": [
+    {
+      "route": "/auth/login",
+      "text": "Business overview · Sunday, 20 December · Test Salon",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(247, 243, 236)",
+      "size": "12px",
+      "weight": "600",
+      "ratio": 3.54,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Here's the complete picture of your salon today.",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(247, 243, 236)",
+      "size": "13px",
+      "weight": "400",
+      "ratio": 3.54,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Recorded today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Visits today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Services completed",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "After expenses",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Total employees",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Active staff",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Total services",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Active services",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Total customers",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "In your salon",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Today's expenses",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Recorded today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Pending payments",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Not yet collected",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "2 transactions · ₹250 collected",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "1 transaction",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "0 transactions",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "0 transactions",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "This week · 2 days",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "1 booked · 1 pending",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "QA Haircut · QA Stylist",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Share of bookings today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Sales today · 1 staff",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "stylist · 3 jobs",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Latest payments · Today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "Next 2 days · 2 bookings",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "QA Haircut",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "09:00 · QA Stylist",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "QA Haircut",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/auth/login",
+      "text": "15:00 · QA Stylist",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Business overview · Sunday, 20 December · Test Salon",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(247, 243, 236)",
+      "size": "12px",
+      "weight": "600",
+      "ratio": 3.54,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Here's the complete picture of your salon today.",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(247, 243, 236)",
+      "size": "13px",
+      "weight": "400",
+      "ratio": 3.54,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Recorded today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Visits today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Services completed",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "After expenses",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Total employees",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Active staff",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Total services",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Active services",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Total customers",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "In your salon",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Today's expenses",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Recorded today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Pending payments",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "600",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Not yet collected",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "2 transactions · ₹250 collected",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "1 transaction",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "0 transactions",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "0 transactions",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "This week · 2 days",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "1 booked · 1 pending",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "QA Haircut · QA Stylist",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Share of bookings today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Sales today · 1 staff",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "stylist · 3 jobs",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Latest payments · Today",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "Next 2 days · 2 bookings",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "QA Haircut",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "09:00 · QA Stylist",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "QA Haircut",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/dashboard",
+      "text": "15:00 · QA Stylist",
+      "color": "rgb(138, 127, 114)",
+      "background": "rgb(255, 253, 249)",
+      "size": "11.5px",
+      "weight": "400",
+      "ratio": 3.86,
+      "required": 4.5
+    },
+    {
+      "route": "/customers",
+      "text": "मराठी",
+      "color": "rgb(197, 160, 89)",
+      "background": "rgb(246, 244, 240)",
+      "size": "12px",
+      "weight": "600",
+      "ratio": 2.24,
+      "required": 4.5
+    },
+    {
+      "route": "/appointments",
+      "text": "मराठी",
+      "color": "rgb(197, 160, 89)",
+      "background": "rgb(246, 244, 240)",
+      "size": "12px",
+      "weight": "600",
+      "ratio": 2.24,
+      "required": 4.5
+    },
+    {
+      "route": "/payments",
+      "text": "मराठी",
+      "color": "rgb(197, 160, 89)",
+      "background": "rgb(246, 244, 240)",
+      "size": "12px",
+      "weight": "600",
+      "ratio": 2.24,
+      "required": 4.5
+    },
+    {
+      "route": "/settings",
+      "text": "मराठी",
+      "color": "rgb(197, 160, 89)",
+      "background": "rgb(246, 244, 240)",
+      "size": "12px",
+      "weight": "600",
+      "ratio": 2.24,
+      "required": 4.5
+    }
+  ]
+}

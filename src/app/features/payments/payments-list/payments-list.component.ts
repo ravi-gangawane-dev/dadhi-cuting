@@ -1,9 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
 import { CustomDialogComponent } from '../../../shared/components/custom-dialog/custom-dialog.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SalonStoreService } from '../../../core/services/salon-store.service';
 import { TranslationService } from '../../../core/services/translation.service';
 import { PaymentTransaction } from '../../../shared/models/salon.models';
@@ -11,7 +12,7 @@ import { PaymentTransaction } from '../../../shared/models/salon.models';
 @Component({
   selector: 'app-payments-list',
   standalone: true,
-  imports: [FormsModule, AppHeaderComponent, CustomDialogComponent, UpperCasePipe],
+  imports: [FormsModule, RouterLink, AppHeaderComponent, CustomDialogComponent, UpperCasePipe, IconComponent],
   templateUrl: './payments-list.component.html',
   styleUrl: './payments-list.component.scss',
 })
@@ -56,6 +57,10 @@ export class PaymentsListComponent {
         });
       else this.store.error.set('There are no outstanding invoices.');
     }
+  }
+
+  viewReceipt(invoiceId: string): void {
+    this.router.navigate(['/receipts', invoiceId]);
   }
 
   openCorrection(pay: PaymentTransaction): void {

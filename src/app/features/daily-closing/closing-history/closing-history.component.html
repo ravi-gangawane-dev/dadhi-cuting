@@ -1,0 +1,71 @@
+<app-header title="Closing history" eyebrow="Daily Closing" [showBack]="true" backUrl="/closing" />
+
+<div class="ch-page">
+  <section class="ch-kpis" aria-label="Closing summary">
+    <article class="ch-card ch-kpi">
+      <span class="ch-tile"><app-icon name="calendar" [size]="18" /></span>
+      <div>
+        <p class="ch-kicker">Closed days</p>
+        <strong class="ch-value">{{ days().length }}</strong>
+      </div>
+    </article>
+    <article class="ch-card ch-kpi">
+      <span class="ch-tile"><app-icon name="check" [size]="18" /></span>
+      <div>
+        <p class="ch-kicker">Balanced days</p>
+        <strong class="ch-value">{{ balancedDays() }}</strong>
+      </div>
+    </article>
+    <article class="ch-card ch-kpi">
+      <span class="ch-tile"><app-icon name="trending-up" [size]="18" /></span>
+      <div>
+        <p class="ch-kicker">Total net earnings</p>
+        <strong class="ch-value">{{ formatCurrency(totalNet()) }}</strong>
+      </div>
+    </article>
+    <article class="ch-card ch-kpi">
+      <span class="ch-tile"><app-icon name="rupee" [size]="18" /></span>
+      <div>
+        <p class="ch-kicker">Total cash difference</p>
+        <strong class="ch-value" [class.bad]="totalVariance() !== 0" [class.good]="totalVariance() === 0">
+          {{ formatCurrency(totalVariance()) }}
+        </strong>
+      </div>
+    </article>
+  </section>
+
+  <section aria-label="Closed days">
+    <h2 class="ch-heading">Closed days</h2>
+    <div class="ch-list">
+      @for (day of days(); track day.id) {
+        <article class="ch-card ch-day">
+          <div class="ch-day-head">
+            <div>
+              <strong class="ch-date">{{ day.date }}</strong>
+              <span class="ch-meta">Closed {{ day.closedAt }} · {{ day.closedBy || 'Staff' }}</span>
+            </div>
+            <span class="ch-pill" [class.green]="day.variance === 0" [class.red]="day.variance !== 0">
+              <app-icon [name]="day.variance === 0 ? 'check' : 'info'" [size]="13" />
+              {{ day.variance === 0 ? 'Balanced' : 'Difference ' + formatCurrency(day.variance) }}
+            </span>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-stat"><span>Gross sales</span><strong>{{ formatCurrency(day.grossSales) }}</strong></div>
+            <div class="ch-stat"><span>Expenses</span><strong>{{ formatCurrency(day.expenses) }}</strong></div>
+            <div class="ch-stat"><span>Net result</span><strong>{{ formatCurrency(day.netResult) }}</strong></div>
+            <div class="ch-stat"><span>Services</span><strong>{{ day.servicesCount }}</strong></div>
+            <div class="ch-stat"><span>Opening cash</span><strong>{{ formatCurrency(day.openingCash) }}</strong></div>
+            <div class="ch-stat"><span>Cash received</span><strong>{{ formatCurrency(day.cashReceived) }}</strong></div>
+            <div class="ch-stat"><span>Expected cash</span><strong>{{ formatCurrency(day.expectedCash) }}</strong></div>
+            <div class="ch-stat"><span>Counted cash</span><strong>{{ formatCurrency(day.countedCash) }}</strong></div>
+          </div>
+        </article>
+      } @empty {
+        <div class="ch-card ch-empty">
+          <p class="ch-empty-title">No closed days yet</p>
+          <p class="ch-meta">Close the business day from the Daily closing screen to see it here.</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>

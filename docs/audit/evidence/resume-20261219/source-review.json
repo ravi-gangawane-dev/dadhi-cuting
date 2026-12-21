@@ -1,0 +1,176 @@
+{
+  "timestamp": "2026-12-19T18:14:26.024Z",
+  "method": "Manual source review cross-checked against captured screen text and targeted browser failures. Absence findings are limited to the named UI/workflow, not inferred from a failed test alone.",
+  "files": [
+    {
+      "path": "src/app/core/data-access/salon-data.service.ts",
+      "sha256": "ce32de7a5c258f517e67d5b859f516aa06a97315a1ab75012e1707e0375d1922"
+    },
+    {
+      "path": "src/app/core/services/salon-store.service.ts",
+      "sha256": "17e5993191789e6975df23f501080d1740ffc640522529ea94334033067a0f89"
+    },
+    {
+      "path": "supabase/migrations/202612190001_customer_archiving.sql",
+      "sha256": "6962073b433d854c7a0a4e96af1dddb594c10db8accfa69513c11d1aeb2b3722"
+    },
+    {
+      "path": "src/app/features/payments/receipt/receipt.component.ts",
+      "sha256": "b53b711d50fc7f1d49faac45af603f79ab001a1be26148b6bec8e64fed2434bf"
+    },
+    {
+      "path": "src/app/core/data-access/salon-mappers.ts",
+      "sha256": "7cb294eeb9d19adf0e18bc9d1b0acdb48801b11ed9090c21ae0a47cde79ccb2c"
+    },
+    {
+      "path": "src/app/app.routes.ts",
+      "sha256": "d1825b86cb0f42d6c3102a098a878af895fd7ab00086ca9da6a5aec3ab1ae05e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "db3b0ef17c5b2330d231057e291e1ee7fed0b23c63da9fbb5111b89d7ff81c23"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "bf77f4f3785c2c859b718145bb2c4000eea6aabb8120c9c7bc605dea982f9bf1"
+    },
+    {
+      "path": "src/app/features/settings/settings.component.ts",
+      "sha256": "e220d0e455015a22b104e87634af641f7700289ecfb82bc0d092942a1e449acb"
+    },
+    {
+      "path": "src/app/features/dashboard/dashboard.component.html",
+      "sha256": "2043abe1b5bf0cdd1258a5ace209d65c86f6c8c9c5ff9435f732dc321cbb2f63"
+    },
+    {
+      "path": "src/app/features/services/add-service/add-service.component.html",
+      "sha256": "ebd83c1e8a22ab211ea898596d3256d0a14d7c8c390d5ac5ce7b0ec847335105"
+    },
+    {
+      "path": "src/app/features/employees/employees-list/employees-list.component.html",
+      "sha256": "a87681c42050c2448da39ee67c303f4039d23f35f29a0c8d4e550dc596ac8aa2"
+    },
+    {
+      "path": "src/app/features/expenses/expenses-list/expenses-list.component.html",
+      "sha256": "055eeddbfb8fcd25207f60a95876c08534fae3e4b8d82712f243d271d004ff86"
+    },
+    {
+      "path": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "sha256": "47a472bcf42e0ba50adeeed9e470229f8b8f626ab2bbb517bd2aed2223b177f3"
+    },
+    {
+      "path": "src/app/features/customers/customer-profile/customer-profile.component.html",
+      "sha256": "0aa62898a40cf044a55724ccb8a2aec37ff9184868d1e58f3bc6b0f06996ed86"
+    },
+    {
+      "path": "src/app/features/reports/reports.component.html",
+      "sha256": "f6264c8ec0c52a8915e8d126d141238c1f70006a0c7c713941f57c26d66940db"
+    },
+    {
+      "path": "src/app/features/reports/reports.component.ts",
+      "sha256": "c8fb7c1c4d9e66e6cf6717cda7243ff6af7c64531f49cabe7a70007375033933"
+    },
+    {
+      "path": "src/app/features/daily-closing/daily-closing.component.html",
+      "sha256": "610393a75d0ce94269b35ecc56b92640aee91d005f0e03fb886f1173764249ba"
+    },
+    {
+      "path": "src/app/features/settings/settings.component.html",
+      "sha256": "76e757e8582f14b0ff30cc9275f0790210fed4a058fadaaf82c2bb9a3c7cc86b"
+    },
+    {
+      "path": "src/app/features/customers/customers-list/customers-list.component.html",
+      "sha256": "84c74ee9ede695cb0e7a150892b31009f9f6a13f7c0310cdbf9559b9f0ed5ee4"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "a4810e927e51717b4811de61a9c61c7a903abbcb2862baa6aadc781cbf6f9ed0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "BUG-BILL-001",
+      "requirements": [
+        "BILL-009",
+        "BILL-010"
+      ],
+      "actual": "Search matches customer, employee and reference, not invoice ID. Method filters contain all/cash/upi/pending, not card.",
+      "sources": [
+        "src/app/features/payments/payments-list/payments-list.component.ts:23"
+      ]
+    },
+    {
+      "id": "BUG-DASH-001",
+      "requirements": [
+        "DASH-003",
+        "DASH-006",
+        "DASH-011",
+        "DASH-004"
+      ],
+      "actual": "No monthly revenue, employee-count metric or dashboard date selector is rendered. Existing today/weekly summaries are separate features.",
+      "sources": [
+        "src/app/features/dashboard/dashboard.component.html:44"
+      ]
+    },
+    {
+      "id": "BUG-CUSTOMER-001",
+      "requirements": [
+        "CUST-011",
+        "CUST-012",
+        "CUST-010"
+      ],
+      "actual": "Profile has visit count, spend and recent visits; no payment-history or outstanding-balance section.",
+      "sources": [
+        "src/app/features/customers/customer-profile/customer-profile.component.html:37"
+      ]
+    },
+    {
+      "id": "BUG-REPORT-001",
+      "requirements": [
+        "REP-005",
+        "REP-006",
+        "REP-010",
+        "REP-011",
+        "EXP-012"
+      ],
+      "actual": "Summary RPC/CSV carry expense and payment aggregates, but reports screen does not present expense or payment-method detail; customer report is a visit count. A downloaded CSV is not a complete customer report.",
+      "sources": [
+        "src/app/features/reports/reports.component.html:1",
+        "src/app/features/reports/reports.component.ts:1"
+      ]
+    },
+    {
+      "id": "BUG-CLOSE-001",
+      "requirements": [
+        "CLOSE-001",
+        "CLOSE-007",
+        "CLOSE-015"
+      ],
+      "actual": "Closing date is read-only today. Open-day reversal and audit exist; refund-ledger and authorized historical adjustment workflows are not established. Existing project policy restricts past-day changes, so resolve that conflict explicitly without silently removing baseline requirements.",
+      "sources": [
+        "src/app/features/daily-closing/daily-closing.component.html:3",
+        "src/app/core/services/salon-store.service.ts:844"
+      ]
+    },
+    {
+      "id": "BUG-CURRENCY-001",
+      "requirements": [
+        "SET-004"
+      ],
+      "actual": "INR formatting exists, but no currency setting/control can be established. Fixed INR display does not implement currency configuration.",
+      "sources": [
+        "src/app/features/settings/settings.component.html:1",
+        "src/app/features/dashboard/dashboard.component.html:50"
+      ]
+    },
+    {
+      "id": "BUG-QUALITY-001",
+      "requirements": [],
+      "actual": "package.json has no lint script and no repository CI workflow was found. Build and unit success do not substitute for lint or a release pipeline.",
+      "sources": [
+        "package.json:5",
+        "tsconfig.json:1"
+      ]
+    }
+  ]
+}

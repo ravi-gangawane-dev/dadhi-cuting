@@ -1,60 +1,90 @@
-<div
-  class="min-h-screen bg-[var(--color-background)] flex flex-col justify-between relative overflow-hidden select-none"
->
-  <!-- Header -->
-  <div class="flex-1 flex flex-col items-center justify-center pt-10 pb-4 px-6 text-center">
-    <img
-      src="assets/images/dadhicutting-logo.svg"
-      alt="DadhiCutting"
-      class="dc-brand-logo mx-auto mb-4"
-    />
-    <h1 class="text-[22px] font-extrabold text-[var(--color-text-primary)]">Set up your salon</h1>
-    <p class="text-[13px] text-[var(--color-text-secondary)] mt-1.5 max-w-[280px]">
-      Hi {{ store.currentUser().name }}. Create your salon to start recording services and payments.
-    </p>
-  </div>
+<div class="dc-login on-page">
+  <aside class="dc-login-hero on-hero">
+    <div class="on-hero-content">
+      <p class="dc-login-hero-brand on-brand">
+        <app-icon name="scissors" [size]="20" />
+        <span>DADHICUTING</span>
+      </p>
+      <span class="dc-login-hero-rule" aria-hidden="true"></span>
+      <h2>Your salon.<br /><span class="gold">Ready to run.</span></h2>
+      <p class="dc-login-hero-tagline">Set up once. Manage every day.</p>
+      <ul class="on-benefits">
+        <li><app-icon name="scissors" [size]="16" /> Services &amp; appointments</li>
+        <li><app-icon name="receipt" [size]="16" /> Billing &amp; payments</li>
+        <li><app-icon name="users" [size]="16" /> Team access</li>
+      </ul>
+      <p class="dc-login-hero-caption">ONE WORKSPACE FOR YOUR SALON</p>
+    </div>
+    <div class="on-orbit" aria-hidden="true"></div>
+  </aside>
 
-  <!-- Form Card -->
-  <div class="w-full bg-white rounded-t-[28px] p-6 sm:p-7 shadow-2xl flex flex-col gap-4">
-    <div>
-      <label
-        class="block text-[12px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1.5"
-        for="salonName"
-      >
-        Salon name
-      </label>
-      <input
-        id="salonName"
-        type="text"
-        name="salonName"
-        autocomplete="organization"
-        [ngModel]="salonName()"
-        (ngModelChange)="salonName.set($event)"
-        (keydown.enter)="createSalon()"
-        placeholder="e.g. DadhiCuting Studio"
-        class="w-full h-[49px] px-4 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
-      />
+  <section class="dc-login-panel on-panel">
+    <div class="dc-login-card on-card">
+      <div class="on-card-head">
+        <img
+          src="assets/images/dadhicutting-logo.svg"
+          alt="DadhiCutting"
+          class="on-logo"
+        />
+        <span class="on-secure" aria-hidden="true">
+          <app-icon name="shield" [size]="16" />
+        </span>
+      </div>
+
+      <div class="on-intro">
+        <p class="on-kicker">Getting started</p>
+        <h1>Set up your salon</h1>
+        <p class="dc-muted">
+          Hi <span class="on-user">{{ store.currentUser().name }}</span>. Create your salon to start
+          recording services and payments.
+        </p>
+      </div>
+
+      <div class="dc-stack on-form">
+        <label class="dc-field on-field" for="salonName">
+          <span class="on-label">
+            <app-icon name="home" [size]="14" />
+            Salon name
+          </span>
+          <input
+            id="salonName"
+            type="text"
+            name="salonName"
+            autocomplete="organization"
+            [ngModel]="salonName()"
+            (ngModelChange)="salonName.set($event)"
+            (keydown.enter)="createSalon()"
+            placeholder="e.g. DadhiCuting Studio"
+            class="on-input"
+          />
+        </label>
+        <p class="on-hint">This name appears on bills, receipts, and reports.</p>
+
+        <button
+          type="button"
+          class="dc-button on-submit"
+          (click)="createSalon()"
+          [disabled]="isLoading() || !salonName().trim()"
+        >
+          <span>{{ isLoading() ? 'Creating salon…' : 'Create salon & continue' }}</span>
+          @if (!isLoading()) {
+            <app-icon name="arrow-right" [size]="16" />
+          }
+        </button>
+
+        <div class="on-secondary">
+          <button type="button" class="dc-text-button on-signout" (click)="signOut()">
+            Sign out
+          </button>
+        </div>
+
+        <p class="on-note">
+          <app-icon name="shield" [size]="14" />
+          You will be the owner of this salon. Staff access is provisioned separately.
+        </p>
+      </div>
     </div>
 
-    <button
-      type="button"
-      (click)="createSalon()"
-      [disabled]="isLoading() || !salonName().trim()"
-      class="w-full h-[56px] bg-[var(--color-primary)] rounded-[14px] flex items-center justify-center font-bold text-[16px] text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-    >
-      {{ isLoading() ? 'Creating salon…' : 'Create salon & continue' }}
-    </button>
-
-    <button
-      type="button"
-      (click)="signOut()"
-      class="w-full h-[44px] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer"
-    >
-      Sign out
-    </button>
-
-    <p class="text-[11px] text-[#A7BBB1] text-center">
-      You will be the owner of this salon. Staff access is provisioned separately.
-    </p>
-  </div>
+    <p class="dc-login-copyright on-copyright">© DADHICUTING · Privacy &amp; terms</p>
+  </section>
 </div>

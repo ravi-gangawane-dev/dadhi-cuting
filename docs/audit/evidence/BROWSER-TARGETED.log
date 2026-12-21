@@ -1,0 +1,32 @@
+Command: node scripts/audit/browser-fixture.generated.mjs
+Started: 2026-12-18T18:05:41.793Z
+PASS protected route redirects to login without a session
+PASS email/password login loads salon membership
+PASS session survives reload
+PASS create employee through existing dialog
+PASS create customer through existing dialog
+PASS create service through existing dialog
+PASS record service creates unpaid invoice and opens payment screen
+PASS partial cash receipt preserves remaining balance
+PASS remaining payment completes invoice
+PASS owner reverses a mis-keyed receipt with a reason
+PASS expense save updates dashboard totals
+PASS daily closing persists entered cash and displays reports
+PASS mobile layout stays within viewport
+PASS dashboard renders the last-7-days revenue trend
+PASS notifications mark read through the existing API
+PASS appointment edit and delete use existing handlers
+FAILED UI-LANGUAGE Language preference survives reload and translates dashboard
+FAILED UI-LANGUAGE-LINK Language shortcut opens language controls
+FAILED UI-QUANTITY POS supports service quantities
+FAILED UI-POS-CUSTOMER POS offers creation of a new customer
+FAILED UI-EMP-PAGING Employee list has pagination
+FAILED UI-EXP-SEARCH Expenses support text search
+FAILED UI-ROLE-CAPABILITY Granted employee can open POS
+FAILED UI-INVOICE-SEARCH Search accepts invoice identifier
+PASSED UI-REPORT-EXPORT Report CSV download contains summary and payment sections
+PASS dialog keyboard navigation and Escape dismissal
+PASS logout returns to sign-in
+16 browser checks passed (API fixture; not hosted Supabase verification).
+
+Exit code: 0

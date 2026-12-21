@@ -1,3 +1,257 @@
 :host {
   display: block;
+  --ae-black: #171717;
+  --ae-gold: #c5a059;
+  --ae-white: #ffffff;
+  --ae-muted: #66635e;
+  --ae-border: #e7e3db;
+}
+
+.ae-page {
+  gap: 20px;
+  padding-bottom: 32px;
+}
+
+.ae-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 20px;
+}
+
+.ae-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ae-side {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+
+.ae-card {
+  background: var(--ae-white);
+  border: 1px solid var(--ae-border);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.04);
+  min-width: 0;
+}
+
+.ae-section-head {
+  margin-bottom: 18px;
+}
+
+.ae-step {
+  margin: 0 0 6px;
+  color: #8a6a2f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ae-section-title {
+  margin: 0;
+  color: var(--ae-black);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ae-section-sub {
+  margin: 5px 0 0;
+  color: var(--ae-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ae-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ae-field-wide {
+  grid-column: 1 / -1;
+}
+
+.ae-divider {
+  height: 1px;
+  margin: 20px 0;
+  background: #ece8e1;
+}
+
+.ae-file-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ae-file-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--ae-border);
+  border-radius: 10px;
+  background: #fbfaf8;
+  color: var(--ae-black);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ae-file-control:hover {
+  border-color: var(--ae-gold);
+  background: #fbf8f3;
+}
+
+.ae-file-control > app-icon {
+  color: #8a6a2f;
+  flex-shrink: 0;
+}
+
+.ae-file-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ae-file-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ae-file-copy small {
+  color: var(--ae-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.ae-file-control input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ae-summary-card {
+  padding: 20px;
+}
+
+.ae-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ece8e1;
+}
+
+.ae-summary-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #fbf7f0;
+  border: 1px solid #efe6d2;
+  color: #8a6a2f;
+}
+
+.ae-summary-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ae-summary-label {
+  color: #7a7771;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ae-summary-detail strong {
+  color: var(--ae-black);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.ae-summary-amount {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.ae-save-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  background: var(--ae-gold);
+  border-color: var(--ae-gold);
+  color: var(--ae-black);
+  font-size: 14px;
+  gap: 10px;
+}
+
+.ae-save-btn:hover:not(:disabled) {
+  background: #b8934c;
+}
+
+.ae-note {
+  margin: 12px 0 0;
+  color: var(--ae-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .ae-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ae-side {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .ae-card {
+    padding: 18px;
+  }
+
+  .ae-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-field-wide {
+    grid-column: auto;
+  }
+
+  .ae-file-control {
+    min-height: 60px;
+  }
+
+  .ae-save-btn {
+    width: 100%;
+  }
 }

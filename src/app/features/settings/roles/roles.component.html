@@ -1,0 +1,156 @@
+<app-header title="Role Management" eyebrow="Team access" [showBack]="true" backUrl="/settings" />
+
+<div class="rl-page">
+  <section aria-label="Roles overview">
+    <h2 class="rl-heading">Roles overview</h2>
+    <div class="rl-roles">
+      @for (role of roles; track role.key) {
+        <button
+          type="button"
+          class="rl-card rl-role"
+          [class.selected]="selectedRole() === role.key"
+          [attr.aria-pressed]="selectedRole() === role.key"
+          (click)="selectRole(role.key)"
+        >
+          <span class="rl-tile"><app-icon [name]="role.icon" [size]="18" /></span>
+          <span class="rl-role-copy">
+            <strong>{{ role.label }}</strong>
+            <span class="rl-note">{{ role.summary }}</span>
+            <span class="rl-pill">{{ roleCounts()[role.key] }} {{ roleCounts()[role.key] === 1 ? 'person' : 'people' }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <div class="rl-cols">
+    <section class="rl-card rl-detail" aria-label="Role detail">
+      <div class="rl-card-head">
+        <div>
+          <p class="rl-kicker">Role detail</p>
+          <h2>{{ current().label }}</h2>
+        </div>
+        <span class="rl-tile"><app-icon [name]="current().icon" [size]="18" /></span>
+      </div>
+      <p class="rl-note">{{ current().summary }}</p>
+      <p class="rl-kicker">What this role can do</p>
+      <ul class="rl-allows">
+        @for (item of current().allows; track item) {
+          <li><app-icon name="check" [size]="14" /><span>{{ item }}</span></li>
+        }
+      </ul>
+      <p class="rl-kicker">People with this role</p>
+      <div class="rl-members">
+        @for (member of roleMembers(); track member.id) {
+          <div class="rl-member">
+            <span class="rl-avatar">{{ member.name.slice(0, 1).toUpperCase() }}</span>
+            <span class="rl-member-copy">
+              <strong>{{ member.name }}</strong>
+              <span class="rl-note">{{ member.role }}</span>
+            </span>
+            <span class="rl-pill" [class.green]="member.active">{{ member.active ? 'Active' : 'Suspended' }}</span>
+          </div>
+        } @empty {
+          <p class="rl-note rl-empty">No staff member has this role yet.</p>
+        }
+      </div>
+    </section>
+
+    <section class="rl-card rl-assign" aria-label="Assign role">
+      <div class="rl-card-head">
+        <div>
+          <p class="rl-kicker">Assign role</p>
+          <h2>Team roles</h2>
+        </div>
+      </div>
+      @if (!isOwner()) {
+        <p class="rl-note rl-empty">Only the owner can change roles and grant extra permissions.</p>
+      }
+      <div class="rl-staff">
+        @for (row of assignable(); track row.id) {
+          <div class="rl-staff-row">
+            <div class="rl-staff-head">
+              <span class="rl-avatar">{{ row.name.slice(0, 1).toUpperCase() }}</span>
+              <span class="rl-member-copy">
+                <strong>{{ row.name }}</strong>
+                <span class="rl-note">{{ row.active ? 'Active login' : 'Suspended login' }}</span>
+              </span>
+              @if (isOwner()) {
+                <select
+                  class="rl-select"
+                  [attr.aria-label]="'Role for ' + row.name"
+                  [disabled]="loading()"
+                  (change)="assignRole(row.userId, $event)"
+                >
+                  @if (!row.role) {
+                    <option value="" disabled selected>No role</option>
+                  }
+                  @for (role of assignableRoles; track role) {
+                    <option [value]="role" [selected]="row.role === role">{{ role }}</option>
+                  }
+                </select>
+              } @else {
+                <span class="rl-pill">{{ row.role || 'No role' }}</span>
+              }
+            </div>
+            @if (isOwner()) {
+              <div class="rl-caps" role="group" [attr.aria-label]="'Extra permissions for ' + row.name">
+                @for (cap of capabilityKeys; track cap.key) {
+                  <label class="rl-cap">
+                    <input
+                      type="checkbox"
+                      [checked]="hasCap(row.userId, cap.key)"
+                      (change)="toggleCapability(row.userId, cap.key, $event)"
+                    />
+                    <span>{{ cap.label }}</span>
+                  </label>
+                }
+              </div>
+            }
+          </div>
+        } @empty {
+          <p class="rl-note rl-empty">No staff logins yet. Create logins from Employee Management.</p>
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="rl-card rl-permissions" aria-label="Permissions">
+    <div class="rl-card-head">
+      <div>
+        <p class="rl-kicker">Permissions</p>
+        <h2>What each role can open</h2>
+      </div>
+      <span class="rl-pill">Fixed rules</span>
+    </div>
+    <div class="rl-table-wrap">
+      <table class="rl-table">
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Owner</th>
+            <th scope="col">Manager</th>
+            <th scope="col">Receptionist</th>
+            <th scope="col">Accountant</th>
+            <th scope="col">Employee</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of matrix; track row.area) {
+            <tr>
+              <th scope="row">{{ row.area }}</th>
+              <td>{{ row.owner }}</td>
+              <td>{{ row.manager }}</td>
+              <td>{{ row.receptionist }}</td>
+              <td>{{ row.accountant }}</td>
+              <td>{{ row.employee }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="rl-note">
+      Roles set the base access. Extra permissions above add access for one person only and can be removed at any time.
+    </p>
+  </section>
+</div>

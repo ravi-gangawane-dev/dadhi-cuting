@@ -1,0 +1,10 @@
+import {spawn} from 'node:child_process';
+import fs from 'node:fs';
+const [id,command]=process.argv.slice(2);
+if(!id||!command)throw new Error('Usage: node scripts/audit/run-command.mjs ID command');
+const started=new Date();const dir='docs/e2e-audit/evidence/logs';fs.mkdirSync(dir,{recursive:true});
+const out=fs.createWriteStream(`${dir}/${id}.log`);out.write(`Command: ${command}\nStarted: ${started.toISOString()}\n`);
+const child=spawn('powershell.exe',['-NoProfile','-Command',command],{stdio:['ignore','pipe','pipe'],windowsHide:true});
+for(const stream of [child.stdout,child.stderr])stream.on('data',d=>out.write(d));
+child.on('error',e=>out.write(e.message));
+child.on('close',code=>{const result={id,command,started:started.toISOString(),ended:new Date().toISOString(),durationMs:Date.now()-started.getTime(),exitCode:code,log:`evidence/${id}.log`};out.end(`\nExit code: ${code}\n`);fs.writeFileSync(`${dir}/${id}.json`,JSON.stringify(result,null,2));console.log(JSON.stringify(result));process.exitCode=code??1;});

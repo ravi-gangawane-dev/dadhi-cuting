@@ -1,0 +1,10 @@
+Command: node scripts/e2e-audit/targeted.generated.mjs
+Started: 2026-12-20T08:32:18.512Z
+Failed DASH19-01
+Failed DASH19-02
+Failed DASH19-03
+Failed DASH19-04
+Failed DASH19-05
+Failed DASH19-06
+Failed DASH19-07
+Failed DASH19-08

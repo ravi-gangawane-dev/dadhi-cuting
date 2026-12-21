@@ -1,0 +1,90 @@
+[
+  {
+    "id": "DASH19-01",
+    "requirements": [
+      "DASH-001"
+    ],
+    "name": "Today's revenue",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Today\\'s revenue', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:32:23.618Z",
+    "durationMs": 6151
+  },
+  {
+    "id": "DASH19-02",
+    "requirements": [
+      "DASH-004"
+    ],
+    "name": "Today's customers",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Today\\'s customers', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:32:29.791Z",
+    "durationMs": 6108
+  },
+  {
+    "id": "DASH19-03",
+    "requirements": [
+      "DASH-014"
+    ],
+    "name": "Today's transactions",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Today\\'s transactions', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:32:35.915Z",
+    "durationMs": 6146
+  },
+  {
+    "id": "DASH19-04",
+    "requirements": [
+      "DASH-006"
+    ],
+    "name": "Total employees",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Total employees', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:32:42.088Z",
+    "durationMs": 6097
+  },
+  {
+    "id": "DASH19-05",
+    "requirements": [
+      "DASH-005"
+    ],
+    "name": "Total services",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Total services', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:32:48.208Z",
+    "durationMs": 6110
+  },
+  {
+    "id": "DASH19-06",
+    "requirements": [
+      "DASH-015"
+    ],
+    "name": "Total customers",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Total customers', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:32:54.337Z",
+    "durationMs": 6139
+  },
+  {
+    "id": "DASH19-07",
+    "requirements": [
+      "DASH-007"
+    ],
+    "name": "Today's expenses",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Today\\'s expenses', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:33:00.507Z",
+    "durationMs": 6169
+  },
+  {
+    "id": "DASH19-08",
+    "requirements": [
+      "DASH-008"
+    ],
+    "name": "Pending payments",
+    "status": "Failed",
+    "actual": "locator.innerText: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ has: getByText('Pending payments', { exact: true }) }).locator('strong.dash-value')\u001b[22m\n",
+    "started": "2026-12-20T08:33:06.690Z",
+    "durationMs": 6139
+  }
+]

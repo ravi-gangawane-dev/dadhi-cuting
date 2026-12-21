@@ -1,0 +1,9 @@
+{
+  "id": "TARGETED-VALID",
+  "command": "node scripts/e2e-audit/targeted.generated.mjs",
+  "started": "2026-12-20T08:33:19.703Z",
+  "ended": "2026-12-20T08:33:59.381Z",
+  "durationMs": 39678,
+  "exitCode": 0,
+  "log": "evidence/TARGETED-VALID.log"
+}

@@ -1,0 +1,18 @@
+{
+  "auditId": "DC-AUDIT-20261218175839",
+  "environment": "In-memory PGlite; mock Auth/Storage schemas",
+  "generatedCounts": {
+    "salons": 1,
+    "employees": 1,
+    "customers": 27,
+    "services": 1,
+    "service_entries": 3,
+    "payments": 4,
+    "expenses": 1,
+    "daily_closings": 1
+  },
+  "prefix": "DC-AUDIT-20261218175839",
+  "cleanup": "Database closed and memory destroyed; no hosted records created or changed",
+  "cleanupVerified": true,
+  "concurrencyLimitation": "Single PGlite connection serializes queued requests; real multi-connection races remain unverified"
+}

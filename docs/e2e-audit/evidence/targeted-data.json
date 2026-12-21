@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "environment": "Intercepted browser fixture only, not database integration",
+  "expected": {
+    "invoices": 2,
+    "distinctCustomers": 1,
+    "serviceItems": 3,
+    "revenue": 600.75,
+    "receipts": 250.35,
+    "expenses": 20.2,
+    "outstanding": 350.4,
+    "operatingSurplus": 580.55
+  },
+  "cleanup": "Browser context and fixture process destroyed; no hosted records created"
+}

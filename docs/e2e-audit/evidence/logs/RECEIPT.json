@@ -1,0 +1,9 @@
+{
+  "id": "RECEIPT",
+  "command": "node scripts/e2e-audit/receipt.generated.mjs",
+  "started": "2026-12-20T08:34:00.085Z",
+  "ended": "2026-12-20T08:34:11.856Z",
+  "durationMs": 11771,
+  "exitCode": 0,
+  "log": "evidence/RECEIPT.log"
+}

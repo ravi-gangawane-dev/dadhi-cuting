@@ -1,0 +1,9 @@
+{
+  "id": "VISUAL",
+  "command": "node scripts/e2e-audit/visual.generated.mjs",
+  "started": "2026-12-20T08:32:47.938Z",
+  "ended": "2026-12-20T08:33:15.207Z",
+  "durationMs": 27270,
+  "exitCode": 0,
+  "log": "evidence/VISUAL.log"
+}

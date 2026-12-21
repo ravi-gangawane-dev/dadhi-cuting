@@ -1,0 +1,270 @@
+[
+  {
+    "id": "LIVE-HEALTH",
+    "requirements": [],
+    "name": "Hosted authentication endpoint",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:30:54.143Z",
+    "durationMs": 1822
+  },
+  {
+    "id": "LIVE-INVALID",
+    "requirements": [
+      "AUTH-010"
+    ],
+    "name": "Incorrect password is rejected",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:30:55.973Z",
+    "durationMs": 1061
+  },
+  {
+    "id": "LIVE-ANON",
+    "requirements": [
+      "AUTH-011",
+      "ROLE-009",
+      "ROLE-010"
+    ],
+    "name": "Anonymous customer reads denied",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:30:57.051Z",
+    "durationMs": 690
+  },
+  {
+    "id": "LIVE-CONTRACT-CUSTOMERS",
+    "requirements": [
+      "CUST-005",
+      "CUST-002",
+      "CUST-006",
+      "CUST-007"
+    ],
+    "name": "Hosted schema supports current customers fields",
+    "status": "Failed",
+    "actual": "column customers.active does not exist",
+    "started": "2026-12-20T08:31:00.531Z",
+    "durationMs": 195
+  },
+  {
+    "id": "LIVE-CONTRACT-SERVICES",
+    "requirements": [
+      "SVC-009",
+      "SVC-010"
+    ],
+    "name": "Hosted schema supports current services fields",
+    "status": "Failed",
+    "actual": "column services.description does not exist",
+    "started": "2026-12-20T08:31:00.733Z",
+    "durationMs": 169
+  },
+  {
+    "id": "LIVE-CONTRACT-SALONS",
+    "requirements": [
+      "SET-005",
+      "SET-008"
+    ],
+    "name": "Hosted schema supports current salons fields",
+    "status": "Failed",
+    "actual": "column salons.date_format does not exist",
+    "started": "2026-12-20T08:31:00.919Z",
+    "durationMs": 145
+  },
+  {
+    "id": "LIVE-RECONCILE",
+    "requirements": [
+      "DASH-001",
+      "DASH-005",
+      "DASH-007",
+      "DASH-008",
+      "DASH-013",
+      "REP-015"
+    ],
+    "name": "Read-only report reconciles dedicated test salon records",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:01.081Z",
+    "durationMs": 645
+  },
+  {
+    "id": "LIVE-GUARD",
+    "requirements": [
+      "AUTH-008",
+      "AUTH-009"
+    ],
+    "name": "Protected route redirects signed-out browser",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:02.450Z",
+    "durationMs": 272
+  },
+  {
+    "id": "LIVE-LOGIN",
+    "requirements": [
+      "AUTH-002",
+      "ROLE-001"
+    ],
+    "name": "Owner signs in through real UI/API",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:02.737Z",
+    "durationMs": 3689
+  },
+  {
+    "id": "LIVE-SESSION",
+    "requirements": [
+      "AUTH-006"
+    ],
+    "name": "Session survives page reload",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:06.451Z",
+    "durationMs": 2664
+  },
+  {
+    "id": "LIVE-PAGE-DASHBOARD",
+    "requirements": [],
+    "name": "Read-only page dashboard",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:09.130Z",
+    "durationMs": 3300
+  },
+  {
+    "id": "LIVE-PAGE-SETTINGS-SALON",
+    "requirements": [],
+    "name": "Read-only page settings/salon",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:12.440Z",
+    "durationMs": 4858
+  },
+  {
+    "id": "LIVE-PAGE-EMPLOYEES",
+    "requirements": [],
+    "name": "Read-only page employees",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:17.313Z",
+    "durationMs": 2626
+  },
+  {
+    "id": "LIVE-PAGE-CUSTOMERS",
+    "requirements": [],
+    "name": "Read-only page customers",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:19.962Z",
+    "durationMs": 3343
+  },
+  {
+    "id": "LIVE-PAGE-CATALOG-SERVICES",
+    "requirements": [],
+    "name": "Read-only page catalog/services",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:23.321Z",
+    "durationMs": 2786
+  },
+  {
+    "id": "LIVE-PAGE-SERVICES-NEW",
+    "requirements": [],
+    "name": "Read-only page services/new",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:26.131Z",
+    "durationMs": 2600
+  },
+  {
+    "id": "LIVE-PAGE-PAYMENTS",
+    "requirements": [],
+    "name": "Read-only page payments",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:28.748Z",
+    "durationMs": 2745
+  },
+  {
+    "id": "LIVE-PAGE-EXPENSES",
+    "requirements": [],
+    "name": "Read-only page expenses",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:31.521Z",
+    "durationMs": 4041
+  },
+  {
+    "id": "LIVE-PAGE-CLOSING",
+    "requirements": [],
+    "name": "Read-only page closing",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:35.591Z",
+    "durationMs": 2710
+  },
+  {
+    "id": "LIVE-PAGE-REPORTS",
+    "requirements": [],
+    "name": "Read-only page reports",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:38.329Z",
+    "durationMs": 3004
+  },
+  {
+    "id": "LIVE-PAGE-SETTINGS",
+    "requirements": [],
+    "name": "Read-only page settings",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:41.352Z",
+    "durationMs": 2816
+  },
+  {
+    "id": "LIVE-PAGE-APPOINTMENTS",
+    "requirements": [],
+    "name": "Read-only page appointments",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:44.188Z",
+    "durationMs": 2828
+  },
+  {
+    "id": "LIVE-PAGE-NOTIFICATIONS",
+    "requirements": [],
+    "name": "Read-only page notifications",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:47.058Z",
+    "durationMs": 2484
+  },
+  {
+    "id": "LIVE-LOGOUT",
+    "requirements": [
+      "AUTH-003"
+    ],
+    "name": "Logout clears session and protected route access",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:49.567Z",
+    "durationMs": 2944
+  },
+  {
+    "id": "LIVE-CONSOLE",
+    "requirements": [],
+    "name": "No runtime exceptions",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:31:52.533Z",
+    "durationMs": 3
+  },
+  {
+    "id": "LIVE-NETWORK",
+    "requirements": [],
+    "name": "No failed backend requests during signed-in page reads",
+    "status": "Failed",
+    "actual": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     durationMs: null,\n+     method: 'GET',\n+     path: '/rest/v1/customers',\n+     status: 400\n+   }\n+ ]\n- []\n",
+    "started": "2026-12-20T08:31:52.559Z",
+    "durationMs": 3
+  }
+]

@@ -1,59 +1,139 @@
-<app-header title="Customer List" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <app-search-input
-    placeholder="Name or mobile number"
-    [value]="searchQuery()"
-    (valueChange)="search($event)"
-  />
-  @if (searching()) {
-    <p role="status" class="dc-muted">Searching…</p>
-  }
-  @for (cust of filteredCustomers(); track cust.id) {
-    <div class="dc-stack !gap-1">
-      <app-customer-card
-        [name]="cust.name"
-        [lastVisit]="cust.lastVisit"
-        [visitsCount]="cust.visitsCount"
-        [initials]="cust.initials"
-        (clicked)="goToProfile(cust.id)"
-      /><button class="dc-text-button self-end" (click)="editCustomer(cust)">Edit customer</button>
+<app-header title="Customer Directory" eyebrow="Customer Management" [showBack]="true" backUrl="/dashboard" />
+
+<div class="dc-content cust-page">
+  <div class="cust-toolbar">
+    <div class="cust-toolbar-left">
+      <div class="cust-search-wrap">
+        <span class="cust-search-icon" aria-hidden="true">
+          <app-icon name="search" [size]="18" />
+        </span>
+        <input
+          class="dc-search cust-search"
+          aria-label="Search customers"
+          placeholder="Search by name or mobile number"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="search($event)"
+        />
+      </div>
+      <label class="cust-archive-toggle">
+        <input
+          type="checkbox"
+          [ngModel]="showArchived()"
+          (ngModelChange)="showArchived.set($event)"
+        />
+        <span>Include archived customers</span>
+      </label>
     </div>
-  } @empty {
-    @if (!searching()) {
-      <app-empty-state
-        title="No customers found"
-        message="Add a customer to keep track of visits."
-        actionLabel="+ Add customer"
-        (actionClicked)="openAddModal()"
-      />
-    }
-  }
-  <div class="dc-row justify-between dc-muted">
-    <button [disabled]="page() === 0 || searching()" (click)="page.set(page() - 1)">Previous</button
-    ><span>{{ total() }} customers · Page {{ page() + 1 }}</span
-    ><button
-      [disabled]="(page() + 1) * 25 >= total() || searching()"
-      (click)="page.set(page() + 1)"
-    >
-      Next
+    <button type="button" class="dc-button cust-add-btn" (click)="openAddModal()">
+      <app-icon name="plus" [size]="16" />
+      <span>Add Customer</span>
     </button>
   </div>
-  <button class="dc-button" (click)="openAddModal()">+ Add Customer</button>
+
+  @if (searching()) {
+    <p role="status" class="cust-status">Searching customers…</p>
+  }
+
+  <div class="cust-list" role="region" tabindex="0" aria-label="Customer directory">
+    @for (cust of filteredCustomers(); track cust.id; let i = $index) {
+      <article class="cust-card" [class.cust-card-archived]="!cust.active">
+        <button
+          type="button"
+          class="cust-card-main"
+          (click)="goToProfile(cust.id)"
+          [attr.aria-label]="'Open profile for ' + displayName(cust.name, i)"
+        >
+          <div class="cust-identity">
+            <div class="cust-avatar">
+              <span class="cust-avatar-initials">{{ cust.initials || displayName(cust.name, i).slice(0, 2).toUpperCase() }}</span>
+            </div>
+            <div class="cust-identity-text">
+              <p class="cust-name">{{ displayName(cust.name, i) }}</p>
+              <p class="cust-phone">{{ displayPhone(cust.phone) }}</p>
+            </div>
+          </div>
+
+          <div class="cust-meta">
+            <div class="cust-meta-item">
+              <span class="cust-meta-label">Status</span>
+              <span class="cust-status-pill" [class.is-active]="cust.active" [class.is-inactive]="!cust.active">
+                <span class="cust-status-dot" aria-hidden="true"></span>
+                {{ cust.active ? 'Active' : 'Archived' }}
+              </span>
+            </div>
+            <div class="cust-meta-item">
+              <span class="cust-meta-label">Last visit</span>
+              <span class="cust-meta-value">{{ displayDate(cust.lastVisit) || 'No visits' }}</span>
+            </div>
+            <div class="cust-meta-item">
+              <span class="cust-meta-label">Visits</span>
+              <span class="cust-meta-value">{{ cust.visitsCount }}</span>
+            </div>
+          </div>
+
+          <span class="cust-open-indicator" aria-hidden="true">
+            <app-icon name="chevron-right" [size]="18" />
+          </span>
+        </button>
+
+        <div class="cust-actions" aria-label="Customer actions">
+          <button type="button" class="cust-action" (click)="editCustomer(cust)">
+            <app-icon name="edit" [size]="15" />
+            <span>Edit</span>
+          </button>
+          <button type="button" class="cust-action cust-action-muted" (click)="toggleArchive(cust)">
+            <app-icon name="trash" [size]="15" />
+            <span>{{ cust.active ? 'Archive' : 'Restore' }}</span>
+          </button>
+        </div>
+      </article>
+    } @empty {
+      @if (!searching()) {
+        <div class="dc-card cust-empty">
+          <p class="cust-empty-title">No customers found</p>
+          <p class="dc-muted">Add a customer to keep track of visits and service history.</p>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="cust-footer">
+    <p class="cust-summary">
+      <span class="cust-summary-count">{{ total() }}</span>
+      {{ total() === 1 ? 'customer' : 'customers' }}
+      <span class="cust-summary-dot" aria-hidden="true">•</span>
+      <span class="cust-summary-muted">Page {{ page() + 1 }}</span>
+    </p>
+    <div class="cust-pagination">
+      <button
+        type="button"
+        class="cust-page-btn"
+        [disabled]="page() === 0 || searching()"
+        (click)="page.set(page() - 1)"
+      >
+        Previous
+      </button>
+      <button
+        type="button"
+        class="cust-page-btn"
+        [disabled]="(page() + 1) * 25 >= total() || searching()"
+        (click)="page.set(page() + 1)"
+      >
+        Next
+      </button>
+    </div>
+  </div>
 </div>
 <!-- Add Customer Modal Dialog -->
 <app-custom-dialog
   [isOpen]="showAddModal()"
-  [title]="editId() ? 'Edit Customer' : 'Add New Customer'"
+  [title]="editId() ? 'Edit Customer' : 'Add Customer'"
   subtitle="Create a new client record"
   (closed)="showAddModal.set(false)"
 >
-  <form (ngSubmit)="saveCustomer()" class="flex flex-col gap-3.5">
-    <div class="flex flex-col gap-1">
-      <label
-        for="custName"
-        class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-        >Customer Name</label
-      >
+  <form (ngSubmit)="saveCustomer()" class="dc-stack">
+    <label class="dc-field" for="custName">
+      Customer Name
       <input
         id="custName"
         type="text"
@@ -61,36 +141,26 @@
         (ngModelChange)="newName.set($event)"
         name="custName"
         placeholder="e.g. Anand Kulkarni"
-        class="w-full h-[48px] px-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
         required
       />
-    </div>
+    </label>
 
-    <div class="flex flex-col gap-1">
-      <label class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-        >Mobile Number (Optional)</label
-      >
-      <div class="relative flex items-center">
-        <span class="absolute left-3.5 text-sm font-semibold text-[var(--color-text-secondary)]"
-          >+91</span
-        >
+    <label class="dc-field">
+      Mobile Number (Optional)
+      <span class="cust-phone-field">
+        <span class="cust-phone-prefix">+91</span>
         <input
           type="tel"
           [ngModel]="newPhone()"
           (ngModelChange)="newPhone.set($event)"
           name="custPhone"
           placeholder="98765 43210"
-          class="w-full h-[48px] pl-12 pr-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
         />
-      </div>
-    </div>
+      </span>
+    </label>
 
-    <div class="flex flex-col gap-1">
-      <label
-        for="custNotes"
-        class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-        >Preferences / Notes</label
-      >
+    <label class="dc-field" for="custNotes">
+      Preferences / Notes
       <input
         id="custNotes"
         type="text"
@@ -98,14 +168,13 @@
         (ngModelChange)="newNotes.set($event)"
         name="custNotes"
         placeholder="e.g. Prefers zero trim beard"
-        class="w-full h-[48px] px-3.5 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
       />
-    </div>
+    </label>
 
     <button
       type="submit"
       [disabled]="!newName().trim() || store.saving()"
-      class="w-full h-[50px] bg-[var(--color-primary)] text-white text-sm font-bold rounded-xl active:scale-95 transition-transform mt-2 disabled:opacity-50"
+      class="dc-button w-full mt-2"
     >
       Save Customer Record
     </button>

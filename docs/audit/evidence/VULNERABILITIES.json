@@ -1,0 +1,9 @@
+{
+  "id": "VULNERABILITIES",
+  "command": "npm audit --json",
+  "started": "2026-12-18T17:59:35.920Z",
+  "ended": "2026-12-18T17:59:40.643Z",
+  "durationMs": 4723,
+  "exitCode": 1,
+  "log": "evidence/VULNERABILITIES.log"
+}

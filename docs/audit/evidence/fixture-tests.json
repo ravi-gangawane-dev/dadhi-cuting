@@ -1,0 +1,130 @@
+[
+  {
+    "id": "FIX-001",
+    "name": "protected route redirects to login without a session",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:44.102Z",
+    "durationMs": 327
+  },
+  {
+    "id": "FIX-002",
+    "name": "email/password login loads salon membership",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:44.436Z",
+    "durationMs": 433
+  },
+  {
+    "id": "FIX-003",
+    "name": "session survives reload",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:44.880Z",
+    "durationMs": 330
+  },
+  {
+    "id": "FIX-004",
+    "name": "create employee through existing dialog",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:45.222Z",
+    "durationMs": 937
+  },
+  {
+    "id": "FIX-005",
+    "name": "create customer through existing dialog",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:46.172Z",
+    "durationMs": 1130
+  },
+  {
+    "id": "FIX-006",
+    "name": "create service through existing dialog",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:47.324Z",
+    "durationMs": 1106
+  },
+  {
+    "id": "FIX-007",
+    "name": "record service creates unpaid invoice and opens payment screen",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:48.449Z",
+    "durationMs": 873
+  },
+  {
+    "id": "FIX-008",
+    "name": "partial cash receipt preserves remaining balance",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:49.347Z",
+    "durationMs": 384
+  },
+  {
+    "id": "FIX-009",
+    "name": "remaining payment completes invoice",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:49.754Z",
+    "durationMs": 861
+  },
+  {
+    "id": "FIX-010",
+    "name": "owner reverses a mis-keyed receipt with a reason",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:50.640Z",
+    "durationMs": 417
+  },
+  {
+    "id": "FIX-011",
+    "name": "expense save updates dashboard totals",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:51.089Z",
+    "durationMs": 1235
+  },
+  {
+    "id": "FIX-012",
+    "name": "daily closing persists entered cash and displays reports",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:52.340Z",
+    "durationMs": 1369
+  },
+  {
+    "id": "FIX-013",
+    "name": "mobile layout stays within viewport",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:53.734Z",
+    "durationMs": 12
+  },
+  {
+    "id": "FIX-014",
+    "name": "dashboard renders the last-7-days revenue trend",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:53.771Z",
+    "durationMs": 997
+  },
+  {
+    "id": "FIX-015",
+    "name": "notifications mark read through the existing API",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:54.784Z",
+    "durationMs": 821
+  },
+  {
+    "id": "FIX-016",
+    "name": "appointment edit and delete use existing handlers",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-18T18:05:55.623Z",
+    "durationMs": 1747
+  }
+]

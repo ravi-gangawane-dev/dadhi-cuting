@@ -1,57 +1,127 @@
-<app-header title="Payments" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <input
-    class="dc-search"
-    aria-label="Search transactions"
-    placeholder="Search transactions"
-    [ngModel]="query()"
-    (ngModelChange)="query.set($event)"
-  />
-  <div class="dc-chips">
+<app-header title="Payment Overview" eyebrow="Billing & Payments" [showBack]="true" backUrl="/dashboard" />
+
+<div class="dc-content pay-page">
+  <div class="pay-toolbar">
+    <div class="pay-search-wrap">
+      <span class="pay-search-icon" aria-hidden="true">
+        <app-icon name="search" [size]="18" />
+      </span>
+      <input
+        class="dc-search pay-search"
+        aria-label="Search transactions"
+        placeholder="Search transactions"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      />
+    </div>
+
+    <button type="button" class="dc-button pay-collect-btn" (click)="goToCollect()">
+      <app-icon name="plus" [size]="16" />
+      <span>Collect Payment</span>
+    </button>
+  </div>
+
+  <section class="pay-revenue-card" aria-label="Today's collection">
+    <div class="pay-summary-main">
+      <div class="pay-revenue-icon" aria-hidden="true">
+        <app-icon name="rupee" [size]="24" />
+      </div>
+      <div>
+        <p class="pay-kicker">Collected today</p>
+        <p class="pay-amount">₹{{ store.todayCollected().toLocaleString('en-IN') }}</p>
+        <p class="pay-note">Payments recorded for the current business day.</p>
+      </div>
+    </div>
+
+    <div class="pay-breakdown">
+      <div class="pay-breakdown-item">
+        <span>Cash</span>
+        <strong>₹{{ store.paymentMethodTotals().cash.toLocaleString('en-IN') }}</strong>
+      </div>
+      <div class="pay-breakdown-item">
+        <span>UPI</span>
+        <strong>₹{{ store.paymentMethodTotals().upi.toLocaleString('en-IN') }}</strong>
+      </div>
+      <div class="pay-breakdown-item">
+        <span>Card</span>
+        <strong>₹{{ store.paymentMethodTotals().card.toLocaleString('en-IN') }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="pay-filters" aria-label="Payment method filters">
     @for (method of methods; track method) {
       <button
-        class="dc-chip"
+        type="button"
+        class="pay-chip"
         [class.active]="filterMethod() === method"
+        [attr.aria-pressed]="filterMethod() === method"
         (click)="filterMethod.set(method)"
       >
         {{ method | uppercase }}
       </button>
     }
   </div>
-  <section class="dc-revenue">
-    <p>Collected today</p>
-    <p class="dc-amount">₹{{ store.todayCollected().toLocaleString('en-IN') }}</p>
-  </section>
-  <div class="dc-row justify-between">
-    <h2 class="dc-heading">Recent payments</h2>
-    <button class="dc-text-button" (click)="filterMethod.set('all')">View all</button>
-  </div>
-  @for (pay of filteredPayments(); track pay.id) {
-    <div class="dc-card">
-      <button class="dc-row w-full text-left" (click)="goToCollect(pay.invoiceId)">
-        <span class="dc-avatar">{{ pay.customerName.slice(0, 1) || '₹' }}</span>
-        <div class="dc-grow">
-          <strong>{{ pay.customerName || 'Walk-in customer' }}</strong>
-          <p class="dc-muted">{{ pay.method | uppercase }} · {{ pay.time }}</p>
-        </div>
-        <div class="text-right">
-          <strong>₹{{ pay.amount }}</strong>
-          <p class="dc-muted">{{ pay.status }}</p>
-        </div>
-      </button>
-      @if (store.canManage()) {
-        <div class="text-right">
-          <button class="dc-text-button" (click)="openCorrection(pay)">
-            {{ pay.method === 'pending' ? 'Void invoice' : 'Reverse receipt' }}
-          </button>
-        </div>
-      }
+
+  <div class="pay-list-head">
+    <div>
+      <h2 class="pay-heading">Recent payments</h2>
+      <p class="pay-sub">Search, review, and manage recorded transactions.</p>
     </div>
-  } @empty {
-    <p class="dc-card dc-muted">No payments found.</p>
-  }
-  <button class="dc-button" (click)="goToCollect()">+ Collect Payment</button>
+    <div class="pay-head-actions">
+      <a class="dc-text-button" routerLink="/payments/pending">Pending payments</a>
+      <button type="button" class="dc-text-button" (click)="filterMethod.set('all')">View all</button>
+    </div>
+  </div>
+
+  <div class="pay-list">
+    @for (pay of filteredPayments(); track pay.id) {
+      <article class="pay-card">
+        <button type="button" class="pay-card-main" (click)="goToCollect(pay.invoiceId)">
+          <span class="pay-avatar">{{ pay.customerName.slice(0, 1) || '₹' }}</span>
+          <span class="pay-details">
+            <strong>{{ pay.customerName || 'Walk-in customer' }}</strong>
+            <span class="pay-meta">
+              <span class="pay-method">{{ pay.method | uppercase }}</span>
+              <span class="pay-dot" aria-hidden="true">·</span>
+              <span>{{ pay.time }}</span>
+            </span>
+          </span>
+          <span class="pay-amount-col">
+            <strong>₹{{ pay.amount.toLocaleString('en-IN') }}</strong>
+            <span
+              class="pay-status"
+              [class.is-paid]="pay.status === 'paid'"
+              [class.is-pending]="pay.status === 'pending'"
+              [class.is-other]="pay.status !== 'paid' && pay.status !== 'pending'"
+            >
+              {{ pay.status }}
+            </span>
+          </span>
+        </button>
+
+        @if (store.canManage()) {
+          <div class="pay-actions">
+            <button type="button" class="pay-action" (click)="viewReceipt(pay.invoiceId)">
+              <app-icon name="receipt" [size]="15" />
+              <span>View receipt</span>
+            </button>
+            <button type="button" class="pay-action pay-action-danger" (click)="openCorrection(pay)">
+              <app-icon name="trash" [size]="15" />
+              <span>{{ pay.method === 'pending' ? 'Void invoice' : 'Reverse receipt' }}</span>
+            </button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <div class="pay-empty">
+        <p class="pay-empty-title">No payments found</p>
+        <p class="dc-muted">Try another search or choose a different payment method.</p>
+      </div>
+    }
+  </div>
 </div>
+
 <!-- Audited correction: void an unpaid invoice or reverse a receipt -->
 <app-custom-dialog
   [isOpen]="correction() !== null"
@@ -59,22 +129,17 @@
   subtitle="This correction is written to the audit log"
   (closed)="closeCorrection()"
 >
-  <div class="flex flex-col gap-4">
-    <p class="text-xs text-[var(--color-text-secondary)]">
+  <div class="dc-stack">
+    <p class="pay-dialog-copy">
       @if (correction()?.kind === 'invoice') {
-        Void the unpaid invoice for {{ correction()?.label }}. Recorded receipts block this until
-        they are reversed.
+        Void the unpaid invoice for {{ correction()?.label }}. Recorded receipts block this until they are reversed.
       } @else {
-        Remove the receipt for {{ correction()?.label }}. Only possible while that business day is
-        open.
+        Remove the receipt for {{ correction()?.label }}. Only possible while that business day is open.
       }
     </p>
-    <div class="flex flex-col gap-1">
-      <label
-        class="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase"
-        for="correctionReason"
-        >Reason</label
-      >
+
+    <label class="dc-field" for="correctionReason">
+      Reason
       <input
         id="correctionReason"
         type="text"
@@ -82,14 +147,14 @@
         [ngModel]="reason()"
         (ngModelChange)="reason.set($event)"
         placeholder="e.g. Duplicate entry"
-        class="w-full h-[49px] px-4 bg-white border border-[var(--color-border)] rounded-xl text-sm font-semibold text-[var(--color-text-primary)]"
       />
-    </div>
+    </label>
+
     <button
       type="button"
+      class="dc-button pay-danger-btn w-full"
       (click)="confirmCorrection()"
       [disabled]="store.saving() || reason().trim().length < 3"
-      class="w-full h-[48px] bg-[#CC514C] text-white text-sm font-bold rounded-xl active:scale-95 transition-transform disabled:opacity-50"
     >
       {{ store.saving() ? 'Saving…' : 'Confirm correction' }}
     </button>

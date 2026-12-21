@@ -1,0 +1,4 @@
+Command: npx --no-install tsc --noEmit -p tsconfig.app.json
+Started: 2026-12-18T17:59:40.855Z
+
+Exit code: 0

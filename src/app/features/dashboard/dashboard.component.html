@@ -1,28 +1,37 @@
-<header class="dc-header">
-  <img
-    src="assets/images/dadhicutting-logo.svg"
-    alt="DadhiCutting"
-    width="180"
-    height="52"
-    class="object-contain"
-  /><a routerLink="/notifications" class="dc-icon-button ml-auto" aria-label="Notifications"
-    ><app-icon name="bell"
-  /></a>
-</header>
-@if (deniedFeatureLabel()) {
-  <div class="dc-content">
+<div class="dash-head">
+  <div class="dash-head-text">
+    <p class="dc-eyebrow">
+      Business overview · {{ todayLabel() }}
+    </p>
+    <h1>{{ greeting() }}, {{ store.salon().name }}</h1>
+    <p class="dash-sub">Here's the complete picture of your salon today.</p>
+  </div>
+  <div class="dash-periods" role="group" aria-label="Date range">
+    @for (p of periods; track p.key) {
+      <button
+        type="button"
+        class="dash-period dc-unrestricted"
+        [class.active]="period() === p.key"
+        (click)="period.set(p.key)"
+      >
+        {{ p.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="dc-content dash-body">
+  @if (deniedFeatureLabel()) {
     <p role="alert" class="dc-status dc-summary">
       {{ deniedFeatureLabel() }} is not available for this salon. Ask the platform administrator if you need it.
     </p>
-  </div>
-}
-@if (mustChangePassword()) {
-  <div class="dc-content">
-    <form class="dc-card dc-summary dc-stack" (ngSubmit)="completePasswordChange()">
+  }
+  @if (mustChangePassword()) {
+    <form class="dc-card dc-stack" (ngSubmit)="completePasswordChange()">
       <strong>Change your temporary password</strong>
       <p class="dc-muted">
-        Your account was set up with a one-time password. Choose your own now —
-        it is never stored or shown to anyone again.
+        Your account was set up with a one-time password. Choose your own now — it is never stored or shown to
+        anyone again.
       </p>
       <label class="dc-field"
         >New password<input
@@ -34,97 +43,302 @@
           minlength="8"
           required
       /></label>
-      <button type="submit" class="dc-button" [disabled]="changingPassword()">
-        Update password
-      </button>
+      <button type="submit" class="dc-button" [disabled]="changingPassword()">Update password</button>
     </form>
-  </div>
-}
-<div class="dc-content">
-  <div>
-    <p class="dc-muted">Welcome back</p>
-    <h1 class="dc-page-title">Salon overview</h1>
-    <p class="dc-muted">{{ store.salon().name }} · {{ store.today() }}</p>
-  </div>
-  <section class="dc-revenue">
-    <p>Today's revenue</p>
-    <p class="dc-amount">₹{{ store.todayRevenue().toLocaleString('en-IN') }}</p>
+  }
+
+  <nav class="dash-actions" aria-label="Quick actions">
+    @for (a of quickActions; track a.label) {
+      <a class="dash-action" [class.primary]="a.primary" [routerLink]="a.route">
+        <span class="dash-action-icon"><app-icon [name]="a.icon" [size]="17" /></span>
+        <span>{{ a.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <section class="dash-kpis" aria-label="Today's key numbers">
+    @for (k of kpis(); track k.label) {
+      <article class="dash-card dash-kpi">
+        <span class="dash-tile"><app-icon [name]="k.icon" [size]="18" /></span>
+        <div class="dash-kpi-text">
+          <p class="dash-label">{{ k.label }}</p>
+          <strong class="dash-value">{{ k.value }}</strong>
+          <p class="dash-note">{{ k.note }}</p>
+        </div>
+      </article>
+    }
   </section>
-  @if (store.weeklyChart().length > 1) {
-    <app-chart-container title="Last 7 days" [data]="store.weeklyChart()" />
-  }
-  <div class="dc-grid">
-    <div class="dc-card">
-      <app-icon name="scissors" />
-      <p class="dc-muted">Total services</p>
-      <strong class="text-2xl">{{ store.todayServicesCount() }}</strong>
+
+  <section class="dash-minis" aria-label="Salon totals">
+    @for (m of miniStats(); track m.label) {
+      <article class="dash-card dash-mini">
+        <span class="dash-tile small"><app-icon [name]="m.icon" [size]="15" /></span>
+        <div>
+          <p class="dash-label">{{ m.label }}</p>
+          <strong class="dash-value sm">{{ m.value }}</strong>
+          <p class="dash-note">{{ m.note }}</p>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="dash-card dash-collections" aria-label="Today's collections">
+    <div class="dash-card-head">
+      <div>
+        <h2>Today's collections</h2>
+        <p class="dash-note">
+          {{ todayEntries().length }} transactions · {{ money(store.todayCollected()) }} collected
+        </p>
+      </div>
+      <span class="dash-pill" [class.green]="store.todayPending() === 0">
+        <app-icon [name]="store.todayPending() === 0 ? 'check' : 'clock'" [size]="13" />
+        {{ reconciledLabel() }}
+      </span>
     </div>
-    <div class="dc-card">
-      <app-icon name="users" />
-      <p class="dc-muted">Customers</p>
-      <strong class="text-2xl">{{ store.todayVisits() }}</strong>
-    </div>
-    <div class="dc-card">
-      <app-icon name="wallet" />
-      <p class="dc-muted">Pending dues</p>
-      <strong class="text-2xl">₹{{ store.todayPending().toLocaleString('en-IN') }}</strong>
-    </div>
-    <div class="dc-card">
-      <app-icon name="receipt" />
-      <p class="dc-muted">Expenses</p>
-      <strong class="text-2xl">₹{{ store.todayExpenses().toLocaleString('en-IN') }}</strong>
-    </div>
-  </div>
-  <h2 class="dc-heading">Quick actions</h2>
-  <div class="grid grid-cols-4 gap-2">
-    @for (
-      action of [
-        { path: '/services/new', label: 'Add service', icon: 'plus' },
-        { path: '/customers', label: 'Customers', icon: 'users' },
-        { path: '/payments', label: 'Payment', icon: 'wallet' },
-        { path: '/appointments', label: 'Booking', icon: 'calendar' },
-      ];
-      track action.path
-    ) {
-      @if (store.canAccess(action.path)) {
-        <a
-          [routerLink]="action.path"
-          class="dc-card flex flex-col items-center gap-2 text-xs text-center !px-1"
-          ><app-icon [name]="action.icon" />{{ action.label }}</a
-        >
+    <div class="dash-bar" aria-hidden="true">
+      @for (c of collections(); track c.key) {
+        @if (c.pct > 0) {
+          <span [style.width.%]="c.pct" [style.background]="c.color"></span>
+        }
       }
-    }
-  </div>
-  <div class="dc-row justify-between">
-    <h2 class="dc-heading">Recent services</h2>
-    @if (store.canOperate()) {
-      <a routerLink="/payments" class="dc-text-button">View all</a>
-    }
-  </div>
-  @for (entry of recentEntries(); track entry.id) {
-    <div class="dc-card dc-row">
-      <span class="dc-avatar">{{ entry.customerName.slice(0, 1) }}</span>
-      <div class="dc-grow">
-        <strong>{{ entry.customerName }}</strong>
-        <p class="dc-muted">{{ entry.services[0]?.name }} · {{ entry.employeeName }}</p>
-      </div>
-      <div class="text-right">
-        <strong>₹{{ entry.total }}</strong>
-        <p class="dc-muted">{{ entry.time }}</p>
-      </div>
     </div>
-  } @empty {
-    <p class="dc-card dc-muted">No services recorded yet.</p>
-  }
-  <h2 class="dc-heading">Staff performance</h2>
-  @for (emp of topStaff(); track emp.id) {
-    <a [routerLink]="['/employees', emp.id]" class="dc-card dc-row"
-      ><span class="dc-avatar">{{ emp.initials }}</span>
-      <div class="dc-grow">
-        <strong>{{ emp.name }}</strong>
-        <p class="dc-muted">{{ emp.servicesToday }} services today</p>
+    <div class="dash-collection-list">
+      @for (c of collections(); track c.key) {
+        <div class="dash-collection">
+          <span class="dash-tile small"><app-icon [name]="c.icon" [size]="15" /></span>
+          <div>
+            <strong>{{ money(c.amount) }}</strong>
+            <p class="dash-label">{{ c.label }} · {{ c.pct }}%</p>
+            <p class="dash-note">{{ c.count }} {{ c.count === 1 ? 'transaction' : 'transactions' }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="dash-cols">
+    <section class="dash-card dash-revenue" aria-label="Revenue overview">
+      <div class="dash-card-head">
+        <div>
+          <h2>Revenue overview</h2>
+          <p class="dash-note">This week · {{ weekly().bars.length }} days</p>
+        </div>
+        @if (weekly().bars.length > 1) {
+          <span class="dash-pill">Last 7 days</span>
+        }
       </div>
-      <strong>₹{{ emp.salesToday }}</strong></a
-    >
-  }
+      <div class="dash-rev-total">
+        <strong class="dash-value lg">{{ money(weekly().total) }}</strong>
+        <span class="dash-note">total revenue</span>
+      </div>
+      @if (weekly().bars.length > 1) {
+        <div class="dash-bars" role="img" aria-label="Revenue for the last 7 days">
+          <svg viewBox="0 0 364 108" preserveAspectRatio="none" class="dash-bars-svg">
+            @for (b of weekly().bars; track $index) {
+              <rect
+                [attr.x]="b.x"
+                [attr.y]="b.y"
+                [attr.width]="b.w"
+                [attr.height]="b.h"
+                rx="4"
+                [attr.fill]="b.best ? '#8a5a3c' : '#ece2d4'"
+              >
+                <title>{{ b.label }}: ₹{{ b.value }}</title>
+              </rect>
+            }
+            <polyline [attr.points]="weekly().line" fill="none" stroke="#c39a6b" stroke-width="1.5" />
+          </svg>
+          <div class="dash-bar-labels" aria-hidden="true">
+            @for (b of weekly().bars; track $index) {
+              <span [class.best]="b.best">{{ b.label }}</span>
+            }
+          </div>
+        </div>
+        <div class="dash-rev-foot">
+          <span class="dash-note">
+            Best day <strong>{{ weekly().bestLabel }}</strong> · {{ money(weekly().best?.value ?? 0) }}
+          </span>
+          <span class="dash-note">Average/day <strong>{{ money(weekly().average) }}</strong></span>
+          <a class="dash-link" routerLink="/reports">View full report →</a>
+        </div>
+      } @else {
+        <p class="dash-empty">No revenue in this period.</p>
+        <a class="dash-link" routerLink="/reports">View full report →</a>
+      }
+    </section>
+
+    <section class="dash-card dash-appts" aria-label="Today's appointments">
+      <div class="dash-card-head">
+        <div>
+          <h2>Today's appointments</h2>
+          <p class="dash-note">
+            {{ todayAppointments().length }} booked · {{ todayPendingAppts() }} pending
+          </p>
+        </div>
+        <a class="dash-link" routerLink="/appointments">View all →</a>
+      </div>
+      <div class="dash-list">
+        @for (apt of todayAppointments().slice(0, 4); track apt.id) {
+          <div class="dash-row">
+            <div class="dash-time"><strong>{{ apt.time }}</strong><span>today</span></div>
+            <span class="dash-avatar">{{ initials(apt.customerName) }}</span>
+            <div class="dash-row-main">
+              <strong>{{ apt.customerName }}</strong>
+              <p class="dash-note">{{ apt.serviceName }} · {{ apt.employeeName }}</p>
+            </div>
+            <span class="dash-status" [class.done]="apt.status === 'Done'" [class.cancel]="apt.status === 'Cancelled'">{{
+              apt.status === 'Booked' ? 'Pending' : apt.status
+            }}</span>
+          </div>
+        } @empty {
+          <p class="dash-empty">No appointments today.</p>
+        }
+      </div>
+      <a class="dash-slot" routerLink="/appointments">
+        <span class="dash-tile small"><app-icon name="calendar" [size]="15" /></span>
+        <span class="dash-row-main"><strong>Appointment book</strong><span class="dash-note">View and book slots</span></span>
+        <span class="dash-link">Open</span>
+      </a>
+    </section>
+  </div>
+
+  <div class="dash-cols">
+    <section class="dash-card dash-services" aria-label="Service popularity">
+      <div class="dash-card-head">
+        <div>
+          <h2>Service popularity</h2>
+          <p class="dash-note">Share of bookings today</p>
+        </div>
+      </div>
+      @if (serviceMix().items.length) {
+        <div class="dash-mix">
+          <div class="dash-donut" [style.background]="serviceMix().gradient" role="img" aria-label="Bookings by service">
+            <div>
+              <strong>{{ serviceMix().total }}</strong>
+              <span>bookings</span>
+            </div>
+          </div>
+          <ul class="dash-legend">
+            @for (s of serviceMix().items; track s.name) {
+              <li>
+                <i [style.background]="s.color"></i>
+                <span class="dash-legend-name">{{ s.name }}</span>
+                <span class="dash-note">{{ s.count }} bookings</span>
+                <strong>{{ s.pct }}%</strong>
+              </li>
+            }
+          </ul>
+        </div>
+      } @else {
+        <p class="dash-empty">No bookings recorded today.</p>
+      }
+    </section>
+
+    <section class="dash-card dash-employees" aria-label="Employee performance">
+      <div class="dash-card-head">
+        <div>
+          <h2>Employee performance</h2>
+          <p class="dash-note">Sales today · {{ activeStaffCount() }} staff</p>
+        </div>
+        <a class="dash-link" routerLink="/employees">View all staff →</a>
+      </div>
+      <div class="dash-list">
+        @for (e of employeeRows(); track e.id) {
+          <div class="dash-row dash-emp">
+            <span class="dash-avatar">{{ e.initials || initials(e.name) }}</span>
+            <div class="dash-row-main">
+              <strong>{{ e.name }}</strong>
+              <p class="dash-note">{{ e.roleDisplay }} · {{ e.servicesToday }} {{ e.servicesToday === 1 ? 'job' : 'jobs' }}</p>
+              <div class="dash-progress"><span [style.width.%]="e.pct"></span></div>
+            </div>
+            <div class="dash-emp-val">
+              <strong>{{ money(e.salesToday) }}</strong>
+            </div>
+          </div>
+        } @empty {
+          <p class="dash-empty">No staff members yet.</p>
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="dash-cols dash-cols-wide">
+    <section class="dash-card dash-tx" aria-label="Recent transactions">
+      <div class="dash-card-head">
+        <div>
+          <h2>Recent transactions</h2>
+          <p class="dash-note">Latest payments · {{ rangeLabel() }}</p>
+        </div>
+        <a class="dash-link" routerLink="/payments">View all →</a>
+      </div>
+      @if (recentEntries().length) {
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of recentEntries(); track e.id) {
+                <tr>
+                  <td>{{ e.time }}</td>
+                  <td>
+                    <strong>{{ e.customerName }}</strong>
+                    <span class="dash-note block">{{ e.employeeName }}</span>
+                  </td>
+                  <td>{{ serviceText(e) }}</td>
+                  <td>{{ methodLabel(e.paymentMethod) }}</td>
+                  <td>
+                    <span
+                      class="dash-status"
+                      [class.done]="e.paymentStatus === 'paid'"
+                      [class.cancel]="e.paymentStatus === 'pending'"
+                      >{{ statusLabel(e.paymentStatus) }}</span
+                    >
+                  </td>
+                  <td class="num"><strong>{{ money(e.total) }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="dash-empty">No transactions in this period.</p>
+      }
+    </section>
+
+    <section class="dash-card dash-upcoming" aria-label="Upcoming appointments">
+      <div class="dash-card-head">
+        <div>
+          <h2>Upcoming appointments</h2>
+          <p class="dash-note">Next 2 days · {{ upcomingAppointments().length }} bookings</p>
+        </div>
+        <span class="dash-tile small"><app-icon name="calendar" [size]="15" /></span>
+      </div>
+      <div class="dash-list">
+        @for (apt of upcomingAppointments(); track apt.id) {
+          <div class="dash-row">
+            <span class="dash-date"><strong>{{ dayPart(apt.date) }}</strong><span>{{ monthPart(apt.date) }}</span></span>
+            <div class="dash-row-main">
+              <strong>{{ apt.customerName }}</strong>
+              <p class="dash-note">{{ apt.serviceName }}</p>
+              <p class="dash-note">{{ apt.time }} · {{ apt.employeeName }}</p>
+            </div>
+            <span class="dash-avatar">{{ initials(apt.customerName) }}</span>
+          </div>
+        } @empty {
+          <p class="dash-empty">No upcoming appointments.</p>
+        }
+      </div>
+      <a class="dash-schedule" routerLink="/appointments">
+        <app-icon name="calendar" [size]="15" /> Schedule appointment
+      </a>
+    </section>
+  </div>
 </div>

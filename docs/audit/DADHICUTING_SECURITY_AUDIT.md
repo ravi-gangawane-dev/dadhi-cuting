@@ -1,0 +1,17 @@
+# DadhiCuting — current working-tree audit
+
+Audit finalized 2026-12-19T18:14:26.024Z (UTC; local zone Asia/Calcutta). Repository main, HEAD c3667384e4e251a8924704a824110851d05e4ec6, **dirty working tree** identified by [238-file SHA-256 manifest](evidence/resume-20261219/snapshot.json) and [final hash verification](evidence/resume-20261219/revision-validation.json). Evidence from the original clean revision and previous reports is historical; current conclusions use CURRENT-* logs and resume-20261219 evidence. Prior reports are preserved in [prior-reports](evidence/resume-20261219/prior-reports/). Do not combine their counts with this audit.
+
+Audit only: no product logic/schema changes, hosted business writes, deployments, dependency installation, commits or pushes were performed during this audit. Existing user changes were preserved.
+
+Live-harness limitation: the conservative POST allowlist also blocked a read-only storage signed-URL request. The resulting “Failed to fetch” message on the salon profile screenshot is a harness artifact, not a confirmed product defect. Logo rendering/storage remains unverified. Path-only page assertions do not prove error-free page functionality; failed HTTP responses are reported separately, and aborted requests are visible in CURRENT-LIVE.log rather than the HTTP response inventory.
+
+Hosted login, invalid password rejection, session reload, protected signed-out navigation, anonymous customer read denial and logout passed. That evidence is scoped to the existing owner and anonymous principal. It is not a full hosted role or tenant audit.
+
+Local SQL verifies owner/manager/receptionist/employee/accountant restrictions, cross-salon SELECT/mutations/foreign keys, direct financial-write rejection, audit generation, capability grant/revoke and private storage policy boundaries. Auth/Storage identities are mocks. Separate hosted role accounts and storage round trips remain blocked. The frontend ignores a valid employee capability (BUG-ROLE-001), an availability/authorization consistency defect, not demonstrated excessive access.
+
+Upload paths include MIME/signature/size validation and tenant-scoped storage checks in source and isolated tests; real hosted malicious-file/XSS and all validation permutations were not exercised. Angular binding and code presence do not certify XSS safety. No intrusive or cryptographic testing was performed. The audit did not inspect or attack password/hash/encryption primitives.
+
+Dependency audit: seven affected packages (four npm-critical, three moderate), all in the development dependency graph; production-only audit reports zero. Vite advisory propagates across build/test packages; semver and css-what advisory paths are also in the saved npm output. BUG-TOOLING-001 is one remediation finding, not seven demonstrated exploits. No exploitation attempted. [Full npm report](evidence/CURRENT-AUDIT-ALL.log); [production-only result](evidence/CURRENT-AUDIT-PROD.log).
+
+Credentials were supplied only to the live harness process and excluded from new evidence. Screenshots/trace use synthetic fixture identities; live network logs contain method/path/status only. Existing frontend Supabase public URL/publishable configuration is not a service-role secret. Comprehensive git-history secret scanning, full screen-reader/accessibility work, password-reset delivery, token expiry, backup restore and every hosted role remain unverified. No critical data leak/corruption was demonstrated; lack of evidence is not proof of absence.

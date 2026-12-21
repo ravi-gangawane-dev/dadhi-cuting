@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-DB-EXTENDED",
+  "command": "node scripts/audit/database-extended.mjs",
+  "started": "2026-12-19T18:03:19.208Z",
+  "ended": "2026-12-19T18:03:24.937Z",
+  "durationMs": 5729,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-DB-EXTENDED.log"
+}

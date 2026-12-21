@@ -1,0 +1,306 @@
+[
+  {
+    "id": "DASH19-01",
+    "requirements": [
+      "DASH-001"
+    ],
+    "name": "Today's revenue",
+    "status": "Failed",
+    "actual": "Today's revenue must match the fixture input without rounding or count substitution\n\n601 !== 600.75\n",
+    "started": "2026-12-20T08:33:25.087Z",
+    "durationMs": 381
+  },
+  {
+    "id": "DASH19-02",
+    "requirements": [
+      "DASH-004"
+    ],
+    "name": "Today's customers",
+    "status": "Failed",
+    "actual": "Today's customers must match the fixture input without rounding or count substitution\n\n2 !== 1\n",
+    "started": "2026-12-20T08:33:25.479Z",
+    "durationMs": 214
+  },
+  {
+    "id": "DASH19-03",
+    "requirements": [
+      "DASH-014"
+    ],
+    "name": "Today's transactions",
+    "status": "Failed",
+    "actual": "Today's transactions must match the fixture input without rounding or count substitution\n\n3 !== 2\n",
+    "started": "2026-12-20T08:33:25.707Z",
+    "durationMs": 228
+  },
+  {
+    "id": "DASH19-04",
+    "requirements": [
+      "DASH-006"
+    ],
+    "name": "Total employees",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:25.954Z",
+    "durationMs": 21
+  },
+  {
+    "id": "DASH19-05",
+    "requirements": [
+      "DASH-005"
+    ],
+    "name": "Total services",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:25.994Z",
+    "durationMs": 27
+  },
+  {
+    "id": "DASH19-06",
+    "requirements": [
+      "DASH-015"
+    ],
+    "name": "Total customers",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:26.149Z",
+    "durationMs": 19
+  },
+  {
+    "id": "DASH19-07",
+    "requirements": [
+      "DASH-007"
+    ],
+    "name": "Today's expenses",
+    "status": "Failed",
+    "actual": "Today's expenses must match the fixture input without rounding or count substitution\n\n20 !== 20.2\n",
+    "started": "2026-12-20T08:33:26.182Z",
+    "durationMs": 195
+  },
+  {
+    "id": "DASH19-08",
+    "requirements": [
+      "DASH-008"
+    ],
+    "name": "Pending payments",
+    "status": "Failed",
+    "actual": "Pending payments must match the fixture input without rounding or count substitution\n\n350 !== 350.4\n",
+    "started": "2026-12-20T08:33:26.391Z",
+    "durationMs": 198
+  },
+  {
+    "id": "DASH19-09",
+    "requirements": [
+      "DASH-016"
+    ],
+    "name": "Net income",
+    "status": "Failed",
+    "actual": "Net income must match the fixture input without rounding or count substitution\n\n581 !== 580.55\n",
+    "started": "2026-12-20T08:33:26.613Z",
+    "durationMs": 223
+  },
+  {
+    "id": "DASH19-10",
+    "requirements": [
+      "DASH-017"
+    ],
+    "name": "Cash collection matches receipts",
+    "status": "Failed",
+    "actual": "Expected values to be strictly equal:\n\n50 !== 50.25\n",
+    "started": "2026-12-20T08:33:26.855Z",
+    "durationMs": 180
+  },
+  {
+    "id": "DASH19-11",
+    "requirements": [
+      "DASH-018"
+    ],
+    "name": "UPI collection matches receipts",
+    "status": "Failed",
+    "actual": "Expected values to be strictly equal:\n\n100 !== 100.1\n",
+    "started": "2026-12-20T08:33:27.051Z",
+    "durationMs": 234
+  },
+  {
+    "id": "DASH19-12",
+    "requirements": [
+      "DASH-019"
+    ],
+    "name": "Card collection matches receipts",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:27.305Z",
+    "durationMs": 25
+  },
+  {
+    "id": "DASH19-13",
+    "requirements": [
+      "DASH-009"
+    ],
+    "name": "Recent transactions show both authorized invoices",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:27.358Z",
+    "durationMs": 24
+  },
+  {
+    "id": "DASH19-14",
+    "requirements": [
+      "DASH-020"
+    ],
+    "name": "Upcoming appointments exclude elapsed slots",
+    "status": "Failed",
+    "actual": "Elapsed appointment is still upcoming",
+    "started": "2026-12-20T08:33:27.408Z",
+    "durationMs": 234
+  },
+  {
+    "id": "DASH19-15",
+    "requirements": [
+      "DASH-010",
+      "DASH-002"
+    ],
+    "name": "Revenue chart retains exact total",
+    "status": "Failed",
+    "actual": "Expected values to be strictly equal:\n\n601 !== 600.75\n",
+    "started": "2026-12-20T08:33:27.658Z",
+    "durationMs": 264
+  },
+  {
+    "id": "DASH19-16",
+    "requirements": [
+      "DASH-021"
+    ],
+    "name": "Service popularity agrees with item counts",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:27.941Z",
+    "durationMs": 30
+  },
+  {
+    "id": "DASH19-17",
+    "requirements": [
+      "DASH-022"
+    ],
+    "name": "Employee performance retains attributed amount",
+    "status": "Failed",
+    "actual": "Expected values to be strictly equal:\n\n601 !== 600.75\n",
+    "started": "2026-12-20T08:33:28.001Z",
+    "durationMs": 243
+  },
+  {
+    "id": "DASH19-18",
+    "requirements": [
+      "DASH-023"
+    ],
+    "name": "Quick actions preserve role visibility",
+    "status": "Failed",
+    "actual": "Employee must not be offered owner/manager expense action\n\n1 !== 0\n",
+    "started": "2026-12-20T08:33:28.258Z",
+    "durationMs": 1408
+  },
+  {
+    "id": "DASH19-19",
+    "requirements": [
+      "DASH-011",
+      "DASH-003"
+    ],
+    "name": "Selected range controls dashboard aggregates",
+    "status": "Failed",
+    "actual": "Yesterday filter changes recent rows but leaves today aggregates/weekly chart unchanged\n\n601 !== 0\n",
+    "started": "2026-12-20T08:33:30.826Z",
+    "durationMs": 465
+  },
+  {
+    "id": "APT-DURATION",
+    "requirements": [
+      "APT-004"
+    ],
+    "name": "Reschedule preserves original end time until changed",
+    "status": "Failed",
+    "actual": "90-minute appointment is initialized with a 30-minute end time\n\n'09:30' !== '10:30'\n",
+    "started": "2026-12-20T08:33:32.420Z",
+    "durationMs": 814
+  },
+  {
+    "id": "APT-CONVERT",
+    "requirements": [
+      "APT-010"
+    ],
+    "name": "Appointment can convert to a linked invoice",
+    "status": "Failed",
+    "actual": "No conversion action exists on appointment cards",
+    "started": "2026-12-20T08:33:33.299Z",
+    "durationMs": 123
+  },
+  {
+    "id": "NAV-HISTORY",
+    "requirements": [
+      "NAV-002"
+    ],
+    "name": "Browser back and forward preserve routes",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-20T08:33:33.449Z",
+    "durationMs": 1576
+  },
+  {
+    "id": "NAV-PENDING",
+    "requirements": [
+      "NAV-003",
+      "DUE-009"
+    ],
+    "name": "Pending Payments shortcut actually filters the list",
+    "status": "Failed",
+    "actual": "URL marks Pending Payments active but list filter remains all",
+    "started": "2026-12-20T08:33:35.060Z",
+    "durationMs": 1394
+  },
+  {
+    "id": "OLD-QUANTITY",
+    "requirements": [
+      "POS-007",
+      "BILL-005"
+    ],
+    "name": "POS provides quantity controls",
+    "status": "Failed",
+    "actual": "No service quantity input",
+    "started": "2026-12-20T08:33:36.487Z",
+    "durationMs": 1632
+  },
+  {
+    "id": "OLD-LANGUAGE",
+    "requirements": [
+      "SET-003",
+      "SET-009"
+    ],
+    "name": "Language survives reload",
+    "status": "Failed",
+    "actual": "Expected values to be strictly equal:\n\n0 !== 1\n",
+    "started": "2026-12-20T08:33:38.139Z",
+    "durationMs": 2344
+  },
+  {
+    "id": "OLD-INVOICE-SEARCH",
+    "requirements": [
+      "BILL-009"
+    ],
+    "name": "Invoice identifier search finds its receipts",
+    "status": "Failed",
+    "actual": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input').first()\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"search\" autocomplete=\"off\" _ngcontent-ng-c1390274668=\"\" aria-label=\"Search anything\" placeholder=\"Search anything...\"/>\u001b[22m\n\u001b[2m    - fill(\"5e61f4be-399a-4d8e-81ed-3e9fe9136d22\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    12 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "started": "2026-12-20T08:33:40.508Z",
+    "durationMs": 7202
+  },
+  {
+    "id": "OLD-ROLE",
+    "requirements": [
+      "ROLE-006",
+      "ROLE-007",
+      "ROLE-008"
+    ],
+    "name": "Employee capability permits POS navigation",
+    "status": "Failed",
+    "actual": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '/dashboard'\n- '/services/new'\n",
+    "started": "2026-12-20T08:33:47.732Z",
+    "durationMs": 1255
+  }
+]

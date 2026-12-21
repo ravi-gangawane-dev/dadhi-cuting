@@ -6,11 +6,12 @@ import { SalonStoreService } from '../../core/services/salon-store.service';
 import { ToastService } from '../../core/services/toast.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { AppHeaderComponent } from '../../shared/components/app-header/app-header.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-daily-closing',
   standalone: true,
-  imports: [RouterLink, FormsModule, AppHeaderComponent],
+  imports: [RouterLink, FormsModule, AppHeaderComponent, IconComponent],
   templateUrl: './daily-closing.component.html',
   styleUrl: './daily-closing.component.scss',
 })
@@ -30,6 +31,15 @@ export class DailyClosingComponent {
   readonly totalExpenses = computed(() => this.store.todayExpenses());
   readonly expectedCash = computed(() => this.cashReconciliation().expectedCash);
   readonly difference = computed(() => this.countedCash() - this.expectedCash());
+  readonly cardCollected = computed(() => this.store.paymentMethodTotals().card);
+  readonly paymentTotal = computed(() =>
+    this.cashCollected() + this.upiCollected() + this.cardCollected(),
+  );
+  readonly differenceLabel = computed(() => {
+    const d = this.difference();
+    if (d === 0) return 'Balanced';
+    return (d < 0 ? 'Short by ' : 'Excess by ') + this.formatCurrency(Math.abs(d));
+  });
 
   readonly todayKPIs = computed(() => {
     const revenue = this.store.todayRevenue();
@@ -55,6 +65,11 @@ export class DailyClosingComponent {
 
   formatCurrency(amount: number): string {
     return '₹' + amount.toLocaleString('en-IN');
+  }
+
+  share(amount: number): number {
+    const total = this.paymentTotal();
+    return total > 0 ? (amount / total) * 100 : 0;
   }
 
   async closeDay(): Promise<void> {

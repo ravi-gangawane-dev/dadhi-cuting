@@ -1,127 +1,316 @@
-<app-header title="Services & Pricing" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <input
-    class="dc-search"
-    aria-label="Search services"
-    placeholder="Search services or categories"
-    [ngModel]="searchQuery()"
-    (ngModelChange)="searchQuery.set($event)"
-  />
-  <div class="dc-chips">
-    <button class="dc-chip" [class.active]="!selectedCategory()" (click)="selectedCategory.set('')">
-      All
-    </button>
-    @for (cat of store.categories(); track cat.id) {
-      @if (cat.active) {
-        <button
-          class="dc-chip"
-          [class.active]="selectedCategory() === cat.name"
-          (click)="selectedCategory.set(cat.name)"
-        >
-          {{ cat.name }}
-        </button>
-      }
+<app-header title="Service Catalogue" eyebrow="Service Management" [showBack]="true" backUrl="/dashboard" />
+
+<div class="dc-content sv-page">
+  <div class="sv-toolbar">
+    <div class="sv-toolbar-left">
+      <div class="sv-search-wrap">
+        <span class="sv-search-icon" aria-hidden="true">
+          <app-icon name="search" [size]="18" />
+        </span>
+        <input
+          class="dc-search sv-search"
+          aria-label="Search services"
+          placeholder="Search services or categories"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+      <label class="sv-archive-toggle">
+        <input
+          type="checkbox"
+          [ngModel]="showArchived()"
+          (ngModelChange)="showArchived.set($event)"
+        />
+        <span>Include archived services</span>
+      </label>
+    </div>
+
+    @if (store.canManage()) {
+      <button type="button" class="dc-button sv-add-btn" (click)="openAddModal()">
+        <app-icon name="plus" [size]="16" />
+        <span>Add Service</span>
+      </button>
     }
   </div>
-  <label class="dc-muted"
-    ><input type="checkbox" [ngModel]="showArchived()" (ngModelChange)="showArchived.set($event)" />
-    Include archived services</label
-  >
-  @for (service of filteredServices(); track service.id) {
-    <div class="dc-card">
-      <div class="dc-row">
-        <span class="dc-avatar">{{ service.codeLetter }}</span>
-        <div class="dc-grow">
-          <strong>{{ service.name }}</strong>
-          <p class="dc-muted">
-            {{ service.durationMinutes }} min · {{ service.category }}
-            {{ service.active ? '' : '· Archived' }}
-          </p>
-        </div>
-        <strong>₹{{ service.price }}</strong>
-      </div>
-      @if (store.canManage()) {
-        <div class="dc-row justify-end">
-          <button class="dc-text-button" (click)="editService(service)">Edit</button
-          ><button class="dc-text-button" [disabled]="store.saving()" (click)="archive(service)">
-            {{ service.active ? 'Archive' : 'Reactivate' }}
-          </button>
-        </div>
-      }
-    </div>
-  } @empty {
-    <p class="dc-card dc-muted">No services found.</p>
-  }
-  @if (store.canManage()) {
-    <button class="dc-button" (click)="openAddModal()">+ Add New Service</button>
-    <details class="dc-card">
-      <summary>Manage categories</summary>
-      <div class="dc-stack mt-4">
-        <label class="dc-field"
-          >New category<input
-            type="text"
-            name="categoryName"
-            [ngModel]="categoryName()"
-            (ngModelChange)="categoryName.set($event)" /></label
-        ><button
-          class="dc-button dc-outline"
-          (click)="addCategory()"
-          [disabled]="store.saving() || !categoryName().trim()"
+
+  <div class="sv-layout" [class.sv-layout--single]="!store.canManage()">
+    <div class="sv-main">
+      <div class="sv-filters" aria-label="Service category filters">
+        <button
+          type="button"
+          class="sv-chip"
+          [class.active]="!selectedCategory()"
+          (click)="selectedCategory.set('')"
         >
-          Add category
+          All
         </button>
         @for (cat of store.categories(); track cat.id) {
-          <div class="dc-row">
-            <span class="dc-grow">{{ cat.name }}</span
-            ><button class="dc-text-button" (click)="startRename(cat.id, cat.name)">Rename</button
-            ><button class="dc-text-button" (click)="toggleCategory(cat.id, cat.active)">
-              {{ cat.active ? 'Archive' : 'Activate' }}
+          @if (cat.active) {
+            <button
+              type="button"
+              class="sv-chip"
+              [class.active]="selectedCategory() === cat.name"
+              (click)="selectedCategory.set(cat.name)"
+            >
+              {{ cat.name }}
             </button>
-          </div>
-        }
-        @if (renamingId()) {
-          <label class="dc-field"
-            >Category name<input
-              type="text"
-              name="renamingName"
-              [ngModel]="renamingName()"
-              (ngModelChange)="renamingName.set($event)" /></label
-          ><button class="dc-button" (click)="saveRename()">Save category</button>
+          }
         }
       </div>
-    </details>
-  }
+
+      <div class="sv-grid" [class.sv-grid--empty]="filteredServices().length === 0" role="region" tabindex="0" aria-label="Service catalogue">
+        @for (service of filteredServices(); track service.id) {
+          <article class="sv-card" [class.sv-card-archived]="!service.active">
+            <div class="sv-card-head">
+              <div class="sv-image">
+                @if (imageUrls()[service.id]) {
+                  <img
+                    [src]="imageUrls()[service.id]"
+                    [alt]="service.name"
+                    class="sv-image-img"
+                  />
+                } @else {
+                  <span class="sv-image-letter">{{ service.codeLetter || 'S' }}</span>
+                }
+              </div>
+
+              <span class="sv-status-pill" [class.is-active]="service.active" [class.is-inactive]="!service.active">
+                <span class="sv-status-dot" aria-hidden="true"></span>
+                {{ service.active ? 'Active' : 'Archived' }}
+              </span>
+            </div>
+
+            <div class="sv-card-body">
+              <h2 class="sv-name">{{ service.name || 'Service' }}</h2>
+              <p class="sv-description">{{ service.description || 'No description recorded.' }}</p>
+
+              <div class="sv-meta">
+                <span class="sv-meta-item">
+                  <app-icon name="clock" [size]="14" />
+                  <span>{{ service.durationMinutes }} min</span>
+                </span>
+                <span class="sv-meta-item">
+                  <app-icon name="scissors" [size]="14" />
+                  <span>{{ service.category || 'General' }}</span>
+                </span>
+              </div>
+
+              @if (!imageUrls()[service.id] && service.imageUrl) {
+                <p class="sv-image-note">Image unavailable</p>
+              }
+            </div>
+
+            <div class="sv-card-foot">
+              <span class="sv-price">₹{{ service.price }}</span>
+              @if (store.canManage()) {
+                <div class="sv-actions" aria-label="Service actions">
+                  <button type="button" class="sv-action" (click)="editService(service)">
+                    <app-icon name="edit" [size]="15" />
+                    <span>Edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="sv-action sv-action-muted"
+                    [disabled]="store.saving()"
+                    (click)="archive(service)"
+                  >
+                    @if (service.active) {
+                      <app-icon name="trash" [size]="15" />
+                      <span>Archive</span>
+                    } @else {
+                      <app-icon name="check" [size]="15" />
+                      <span>Reactivate</span>
+                    }
+                  </button>
+                </div>
+              }
+            </div>
+          </article>
+        } @empty {
+          <div class="sv-empty">
+            <p class="sv-empty-title">No services found</p>
+            <p class="dc-muted">Try another search or add a service to your catalogue.</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (store.canManage()) {
+      <aside class="sv-side" aria-label="Category management">
+        <details class="sv-categories" open>
+          <summary class="sv-categories-summary">
+            <span class="sv-categories-title">
+              <app-icon name="menu" [size]="16" />
+              Manage categories
+            </span>
+            <span class="sv-categories-chevron" aria-hidden="true">
+              <app-icon name="chevron-down" [size]="16" />
+            </span>
+          </summary>
+          <div class="sv-categories-body">
+            <div class="sv-categories-add">
+              <label class="dc-field">
+                New category
+                <input
+                  type="text"
+                  name="categoryName"
+                  [ngModel]="categoryName()"
+                  (ngModelChange)="categoryName.set($event)"
+                  placeholder="Category name"
+                />
+              </label>
+              <button
+                type="button"
+                class="dc-button sv-categories-add-btn"
+                (click)="addCategory()"
+                [disabled]="store.saving() || !categoryName().trim()"
+              >
+                Add category
+              </button>
+            </div>
+
+            <div class="sv-category-list">
+              @for (cat of store.categories(); track cat.id) {
+                <div class="sv-category-row">
+                  <span class="sv-category-name">{{ cat.name }}</span>
+                  <span class="sv-category-status" [class.is-inactive]="!cat.active">
+                    {{ cat.active ? 'Active' : 'Archived' }}
+                  </span>
+                  <div class="sv-category-actions">
+                    <button type="button" class="sv-action" (click)="startRename(cat.id, cat.name)">
+                      <app-icon name="edit" [size]="14" />
+                      <span>Rename</span>
+                    </button>
+                    <button type="button" class="sv-action sv-action-muted" (click)="toggleCategory(cat.id, cat.active)">
+                      @if (cat.active) {
+                        <app-icon name="trash" [size]="14" />
+                        <span>Archive</span>
+                      } @else {
+                        <app-icon name="check" [size]="14" />
+                        <span>Activate</span>
+                      }
+                    </button>
+                  </div>
+                </div>
+              } @empty {
+                <p class="dc-muted">No categories yet.</p>
+              }
+
+              @if (renamingId()) {
+                <div class="sv-rename">
+                  <label class="dc-field">
+                    Category name
+                    <input
+                      type="text"
+                      name="renamingName"
+                      [ngModel]="renamingName()"
+                      (ngModelChange)="renamingName.set($event)"
+                    />
+                  </label>
+                  <button type="button" class="dc-button" (click)="saveRename()">
+                    Save category
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </details>
+      </aside>
+    }
+  </div>
 </div>
+
 <app-custom-dialog
   [isOpen]="showAddModal()"
   [title]="editId() ? 'Edit Service' : 'Add Service'"
+  subtitle="Keep your catalogue accurate and easy to browse."
   (closed)="showAddModal.set(false)"
-  ><form class="dc-stack" (ngSubmit)="saveNewService()">
-    <label class="dc-field"
-      >Service name<input
+>
+  <form class="dc-stack" (ngSubmit)="saveNewService()">
+    <label class="dc-field">
+      Service name
+      <input
         type="text"
         name="newServiceName"
         [ngModel]="newServiceName()"
         (ngModelChange)="newServiceName.set($event)"
-        required /></label
-    ><label class="dc-field"
-      >Price (₹)<input
-        type="number"
-        name="newServicePrice"
-        [ngModel]="newServicePrice()"
-        (ngModelChange)="newServicePrice.set($event)"
-        min="0"
-        required /></label
-    ><label class="dc-field"
-      >Duration (minutes)<input
-        type="number"
-        name="newServiceDuration"
-        [ngModel]="newServiceDuration()"
-        (ngModelChange)="newServiceDuration.set($event)"
-        min="1"
-        required /></label
-    ><label class="dc-field"
-      >Category<select
+        placeholder="e.g. Haircut with beard trim"
+        required
+      />
+    </label>
+
+    <div class="sv-form-grid">
+      <label class="dc-field">
+        Price (₹)
+        <input
+          type="number"
+          name="newServicePrice"
+          [ngModel]="newServicePrice()"
+          (ngModelChange)="newServicePrice.set($event)"
+          min="0"
+          required
+        />
+      </label>
+      <label class="dc-field">
+        Duration (minutes)
+        <input
+          type="number"
+          name="newServiceDuration"
+          [ngModel]="newServiceDuration()"
+          (ngModelChange)="newServiceDuration.set($event)"
+          min="1"
+          required
+        />
+      </label>
+    </div>
+
+    <label class="dc-field">
+      Description
+      <textarea
+        name="newServiceDescription"
+        [ngModel]="newServiceDescription()"
+        (ngModelChange)="newServiceDescription.set($event)"
+        placeholder="e.g. Haircut with beard trim"
+        class="sv-textarea"
+        maxlength="500"
+        rows="2"
+      ></textarea>
+      <span class="sv-field-note">Optional · up to 500 characters</span>
+    </label>
+
+    <div class="sv-image-field">
+      <span class="sv-field-label">Service image</span>
+      @if (pendingImagePreview() || (editId() && !removeExistingImage() && imageUrls()[editId()])) {
+        <img
+          [src]="pendingImagePreview() || imageUrls()[editId()]"
+          alt="Service image preview"
+          class="sv-image-preview"
+        />
+      }
+      <div class="sv-image-actions">
+        <label class="dc-text-button">
+          {{ pendingImagePreview() || (editId() && !removeExistingImage() && imageUrls()[editId()]) ? 'Replace image' : 'Choose image' }}
+          <input
+            type="file"
+            name="serviceImage"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="onImageSelected($event)"
+            class="sr-only"
+          />
+        </label>
+        @if (pendingImagePreview() || (editId() && !removeExistingImage() && imageUrls()[editId()])) {
+          <button type="button" class="dc-text-button" (click)="clearImage()">Remove image</button>
+        }
+      </div>
+      @if (removeExistingImage()) {
+        <span class="sv-field-note">Image will be removed on save.</span>
+      }
+      <span class="sv-field-note">JPEG, PNG or WebP · up to 5 MB</span>
+    </div>
+
+    <label class="dc-field">
+      Category
+      <select
         name="category"
         [ngModel]="newServiceCategory()"
         (ngModelChange)="newServiceCategory.set($event)"
@@ -131,13 +320,15 @@
             <option [value]="cat.name">{{ cat.name }}</option>
           }
         }
-      </select></label
-    ><button
-      class="dc-button"
+      </select>
+    </label>
+
+    <button
+      class="dc-button w-full"
       type="submit"
       [disabled]="store.saving() || !newServiceName().trim()"
     >
       Save service
     </button>
-  </form></app-custom-dialog
->
+  </form>
+</app-custom-dialog>

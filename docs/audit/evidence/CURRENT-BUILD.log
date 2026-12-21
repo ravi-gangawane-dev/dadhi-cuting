@@ -1,0 +1,39 @@
+Command: npm run build
+Started: 2026-12-19T18:03:13.329Z
+
+> dadhi-cuting@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names                           |  Raw size | Estimated transfer size
+chunk-_wE6Ca9c.js   | -                               | 377.13 kB |                93.99 kB
+main-5ATCSH3J.js    | main                            | 183.04 kB |                45.93 kB
+styles-WZTA55QO.css | styles                          |  40.71 kB |                 7.52 kB
+
+                    | Initial total                   | 600.88 kB |               147.45 kB
+
+Lazy chunk files    | Names                           |  Raw size | Estimated transfer size
+chunk-bTwrjbTR.js   | -                               |  53.41 kB |                10.82 kB
+chunk-ibxs1P5W.js   | employees-list-component        |  14.45 kB |                 3.83 kB
+chunk-w9gTk1yb.js   | services-list-component         |  14.18 kB |                 3.96 kB
+chunk-DzktikZE.js   | signup-component                |  12.49 kB |                 3.08 kB
+chunk-BTPrZ8WD.js   | login-component                 |  11.60 kB |                 2.91 kB
+chunk-BxFS-xuD.js   | customers-list-component        |  11.49 kB |                 3.28 kB
+chunk-DE8lnWiU.js   | appointments-component          |  11.12 kB |                 3.00 kB
+chunk-Cxqa1zq6.js   | settings-component              |  10.86 kB |                 3.22 kB
+chunk-HM7ijMRU.js   | add-service-component           |   9.54 kB |                 2.82 kB
+chunk-Cn75XSB1.js   | receipt-component               |   9.04 kB |                 3.03 kB
+chunk-CX7vIerH.js   | collect-payment-component       |   8.47 kB |                 2.63 kB
+chunk-Dc39UYye.js   | platform-salon-detail-component |   7.98 kB |                 2.73 kB
+chunk-ha6wEbqD.js   | reports-component               |   7.45 kB |                 2.71 kB
+chunk-C6JAlXPg.js   | dashboard-component             |   7.16 kB |                 2.62 kB
+chunk-CTfUQjyQ.js   | employee-profile-component      |   6.57 kB |                 2.41 kB
+...and 26 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [17.945 seconds] - 2026-12-19T18:03:36.025Z
+
+Output location: C:\Users\ravig\OneDrive\Desktop\website\DadhiCuting\dist\DadhiCuting
+
+
+Exit code: 0

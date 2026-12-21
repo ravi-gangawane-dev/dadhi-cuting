@@ -1,0 +1,18 @@
+Command: node scripts/e2e-audit/database-extended.generated.mjs
+Started: 2026-12-20T08:29:56.262Z
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'C:\Users\ravig\OneDrive\Desktop\website\DadhiCuting\docs\e2e-audit\evidence\environment.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///C:/Users/ravig/OneDrive/Desktop/website/DadhiCuting/scripts/e2e-audit/database-extended.generated.mjs:8:27 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\ravig\\OneDrive\\Desktop\\website\\DadhiCuting\\docs\\e2e-audit\\evidence\\environment.json'
+}
+
+Node.js v22.22.3
+
+Exit code: 1

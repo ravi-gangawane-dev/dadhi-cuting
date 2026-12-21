@@ -1,0 +1,46 @@
+{
+  "report": {
+    "chart": [
+      {
+        "label": "2026-12-20",
+        "value": 500
+      }
+    ],
+    "visits": 2,
+    "methods": {
+      "cash": 500
+    },
+    "revenue": 500,
+    "expenses": 0,
+    "services": 2,
+    "employees": [
+      {
+        "visits": 1,
+        "revenue": 250,
+        "employee_id": "150ee393-a441-4e96-a2d5-f5595aab3af2"
+      },
+      {
+        "visits": 1,
+        "revenue": 250,
+        "employee_id": "50e691d5-d2f2-4a5b-a848-118c010a1fcd"
+      }
+    ],
+    "outstanding": 0,
+    "topServices": [
+      {
+        "name": "New Style",
+        "count": 2,
+        "revenue": 500
+      }
+    ]
+  },
+  "datasetCounts": {
+    "employees": 3,
+    "customers": 0,
+    "services": 1,
+    "service_entries": 2,
+    "payments": 2,
+    "expenses": 0
+  },
+  "note": "Empty test salon; does not validate populated financial histories"
+}

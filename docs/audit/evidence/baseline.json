@@ -1,0 +1,3807 @@
+{
+  "modules": [
+    {
+      "number": 1,
+      "prefix": "AUTH",
+      "name": "Authentication",
+      "count": 11
+    },
+    {
+      "number": 2,
+      "prefix": "SALON",
+      "name": "Salon Profile",
+      "count": 10
+    },
+    {
+      "number": 3,
+      "prefix": "DASH",
+      "name": "Dashboard",
+      "count": 13
+    },
+    {
+      "number": 4,
+      "prefix": "EMP",
+      "name": "Employee Management",
+      "count": 12
+    },
+    {
+      "number": 5,
+      "prefix": "CUST",
+      "name": "Customer Management",
+      "count": 12
+    },
+    {
+      "number": 6,
+      "prefix": "CAT",
+      "name": "Service Categories",
+      "count": 7
+    },
+    {
+      "number": 7,
+      "prefix": "SVC",
+      "name": "Service Management",
+      "count": 13
+    },
+    {
+      "number": 8,
+      "prefix": "POS",
+      "name": "POS and Service Entry",
+      "count": 14
+    },
+    {
+      "number": 9,
+      "prefix": "BILL",
+      "name": "Billing",
+      "count": 13
+    },
+    {
+      "number": 10,
+      "prefix": "PAY",
+      "name": "Payment Management",
+      "count": 14
+    },
+    {
+      "number": 11,
+      "prefix": "DUE",
+      "name": "Pending Payments",
+      "count": 10
+    },
+    {
+      "number": 12,
+      "prefix": "EXP",
+      "name": "Expense Management",
+      "count": 13
+    },
+    {
+      "number": 13,
+      "prefix": "CLOSE",
+      "name": "Daily Closing",
+      "count": 15
+    },
+    {
+      "number": 14,
+      "prefix": "REP",
+      "name": "Reports and Analytics",
+      "count": 15
+    },
+    {
+      "number": 15,
+      "prefix": "ROLE",
+      "name": "Role Management",
+      "count": 13
+    },
+    {
+      "number": 16,
+      "prefix": "SET",
+      "name": "Settings",
+      "count": 10
+    }
+  ],
+  "requirements": [
+    {
+      "id": "AUTH-001",
+      "module": "Authentication",
+      "feature": "User registration",
+      "priority": "P1",
+      "acceptance": "User registration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-001"
+      ]
+    },
+    {
+      "id": "AUTH-002",
+      "module": "Authentication",
+      "feature": "User login",
+      "priority": "P1",
+      "acceptance": "User login is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-002"
+      ]
+    },
+    {
+      "id": "AUTH-003",
+      "module": "Authentication",
+      "feature": "User logout",
+      "priority": "P1",
+      "acceptance": "User logout is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-003"
+      ]
+    },
+    {
+      "id": "AUTH-004",
+      "module": "Authentication",
+      "feature": "Password reset",
+      "priority": "P1",
+      "acceptance": "Password reset is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-004"
+      ]
+    },
+    {
+      "id": "AUTH-005",
+      "module": "Authentication",
+      "feature": "Password recovery",
+      "priority": "P1",
+      "acceptance": "Password recovery is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-005"
+      ]
+    },
+    {
+      "id": "AUTH-006",
+      "module": "Authentication",
+      "feature": "Session persistence",
+      "priority": "P1",
+      "acceptance": "Session persistence is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-006"
+      ]
+    },
+    {
+      "id": "AUTH-007",
+      "module": "Authentication",
+      "feature": "Session expiration",
+      "priority": "P1",
+      "acceptance": "Session expiration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-007"
+      ]
+    },
+    {
+      "id": "AUTH-008",
+      "module": "Authentication",
+      "feature": "Protected routes",
+      "priority": "P1",
+      "acceptance": "Protected routes is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-008"
+      ]
+    },
+    {
+      "id": "AUTH-009",
+      "module": "Authentication",
+      "feature": "Authentication guards",
+      "priority": "P1",
+      "acceptance": "Authentication guards is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-009"
+      ]
+    },
+    {
+      "id": "AUTH-010",
+      "module": "Authentication",
+      "feature": "Invalid credential handling",
+      "priority": "P1",
+      "acceptance": "Invalid credential handling is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-010"
+      ]
+    },
+    {
+      "id": "AUTH-011",
+      "module": "Authentication",
+      "feature": "Unauthorized access handling",
+      "priority": "P1",
+      "acceptance": "Unauthorized access handling is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/auth/login; /auth/signup",
+      "component": "src/app/features/login/login.component.ts; src/app/features/signup/signup.component.ts",
+      "facade": "AuthService; SalonStoreService",
+      "api": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "database": "Supabase Auth signUp/signInWithPassword/signOut/verifyOtp",
+      "authorization": "Public signup/login; authenticated session",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-AUTH-011"
+      ]
+    },
+    {
+      "id": "SALON-001",
+      "module": "Salon Profile",
+      "feature": "Salon creation",
+      "priority": "P2",
+      "acceptance": "Salon creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-001"
+      ]
+    },
+    {
+      "id": "SALON-002",
+      "module": "Salon Profile",
+      "feature": "Salon profile retrieval",
+      "priority": "P2",
+      "acceptance": "Salon profile retrieval is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-002"
+      ]
+    },
+    {
+      "id": "SALON-003",
+      "module": "Salon Profile",
+      "feature": "Salon profile editing",
+      "priority": "P2",
+      "acceptance": "Salon profile editing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-003"
+      ]
+    },
+    {
+      "id": "SALON-004",
+      "module": "Salon Profile",
+      "feature": "Business name",
+      "priority": "P2",
+      "acceptance": "Business name is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-004"
+      ]
+    },
+    {
+      "id": "SALON-005",
+      "module": "Salon Profile",
+      "feature": "Logo upload",
+      "priority": "P2",
+      "acceptance": "Logo upload is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-005"
+      ]
+    },
+    {
+      "id": "SALON-006",
+      "module": "Salon Profile",
+      "feature": "Contact information",
+      "priority": "P2",
+      "acceptance": "Contact information is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-006"
+      ]
+    },
+    {
+      "id": "SALON-007",
+      "module": "Salon Profile",
+      "feature": "Business address",
+      "priority": "P2",
+      "acceptance": "Business address is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-007"
+      ]
+    },
+    {
+      "id": "SALON-008",
+      "module": "Salon Profile",
+      "feature": "Operating hours",
+      "priority": "P2",
+      "acceptance": "Operating hours is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-008"
+      ]
+    },
+    {
+      "id": "SALON-009",
+      "module": "Salon Profile",
+      "feature": "Business configuration",
+      "priority": "P2",
+      "acceptance": "Business configuration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-009"
+      ]
+    },
+    {
+      "id": "SALON-010",
+      "module": "Salon Profile",
+      "feature": "Data persistence",
+      "priority": "P2",
+      "acceptance": "Data persistence is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/onboarding; /settings/salon",
+      "component": "src/app/features/onboarding/onboarding.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "database": "create_my_salon; salons SELECT/UPDATE; storage upload",
+      "authorization": "Owner edits; authenticated member reads",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SALON-010"
+      ]
+    },
+    {
+      "id": "DASH-001",
+      "module": "Dashboard",
+      "feature": "Today's revenue",
+      "priority": "P2",
+      "acceptance": "Today's revenue is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-001"
+      ]
+    },
+    {
+      "id": "DASH-002",
+      "module": "Dashboard",
+      "feature": "Weekly revenue",
+      "priority": "P2",
+      "acceptance": "Weekly revenue is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-002"
+      ]
+    },
+    {
+      "id": "DASH-003",
+      "module": "Dashboard",
+      "feature": "Monthly revenue",
+      "priority": "P2",
+      "acceptance": "Monthly revenue is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-003"
+      ]
+    },
+    {
+      "id": "DASH-004",
+      "module": "Dashboard",
+      "feature": "Customer count",
+      "priority": "P2",
+      "acceptance": "Customer count is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-004"
+      ]
+    },
+    {
+      "id": "DASH-005",
+      "module": "Dashboard",
+      "feature": "Service count",
+      "priority": "P2",
+      "acceptance": "Service count is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-005"
+      ]
+    },
+    {
+      "id": "DASH-006",
+      "module": "Dashboard",
+      "feature": "Employee count",
+      "priority": "P2",
+      "acceptance": "Employee count is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-006"
+      ]
+    },
+    {
+      "id": "DASH-007",
+      "module": "Dashboard",
+      "feature": "Expense summary",
+      "priority": "P2",
+      "acceptance": "Expense summary is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-007"
+      ]
+    },
+    {
+      "id": "DASH-008",
+      "module": "Dashboard",
+      "feature": "Pending payments",
+      "priority": "P2",
+      "acceptance": "Pending payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-008"
+      ]
+    },
+    {
+      "id": "DASH-009",
+      "module": "Dashboard",
+      "feature": "Recent transactions",
+      "priority": "P2",
+      "acceptance": "Recent transactions is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-009"
+      ]
+    },
+    {
+      "id": "DASH-010",
+      "module": "Dashboard",
+      "feature": "Revenue charts",
+      "priority": "P2",
+      "acceptance": "Revenue charts is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-010"
+      ]
+    },
+    {
+      "id": "DASH-011",
+      "module": "Dashboard",
+      "feature": "Date filters",
+      "priority": "P2",
+      "acceptance": "Date filters is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-011"
+      ]
+    },
+    {
+      "id": "DASH-012",
+      "module": "Dashboard",
+      "feature": "Refresh after transactions",
+      "priority": "P2",
+      "acceptance": "Refresh after transactions is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-012"
+      ]
+    },
+    {
+      "id": "DASH-013",
+      "module": "Dashboard",
+      "feature": "Real database integration",
+      "priority": "P2",
+      "acceptance": "Real database integration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/dashboard",
+      "component": "src/app/features/dashboard/dashboard.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary; service_entries SELECT",
+      "database": "report_summary; service_entries SELECT",
+      "authorization": "Active member; RLS restricts rows",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DASH-013"
+      ]
+    },
+    {
+      "id": "EMP-001",
+      "module": "Employee Management",
+      "feature": "Employee creation",
+      "priority": "P2",
+      "acceptance": "Employee creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-001"
+      ]
+    },
+    {
+      "id": "EMP-002",
+      "module": "Employee Management",
+      "feature": "Employee listing",
+      "priority": "P2",
+      "acceptance": "Employee listing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-002"
+      ]
+    },
+    {
+      "id": "EMP-003",
+      "module": "Employee Management",
+      "feature": "Employee profile",
+      "priority": "P2",
+      "acceptance": "Employee profile is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-003"
+      ]
+    },
+    {
+      "id": "EMP-004",
+      "module": "Employee Management",
+      "feature": "Employee editing",
+      "priority": "P2",
+      "acceptance": "Employee editing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-004"
+      ]
+    },
+    {
+      "id": "EMP-005",
+      "module": "Employee Management",
+      "feature": "Employee archiving",
+      "priority": "P2",
+      "acceptance": "Employee archiving is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-005"
+      ]
+    },
+    {
+      "id": "EMP-006",
+      "module": "Employee Management",
+      "feature": "Active/inactive status",
+      "priority": "P2",
+      "acceptance": "Active/inactive status is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-006"
+      ]
+    },
+    {
+      "id": "EMP-007",
+      "module": "Employee Management",
+      "feature": "Role assignment",
+      "priority": "P2",
+      "acceptance": "Role assignment is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-007"
+      ]
+    },
+    {
+      "id": "EMP-008",
+      "module": "Employee Management",
+      "feature": "Search",
+      "priority": "P2",
+      "acceptance": "Search is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-008"
+      ]
+    },
+    {
+      "id": "EMP-009",
+      "module": "Employee Management",
+      "feature": "Filtering",
+      "priority": "P2",
+      "acceptance": "Filtering is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-009"
+      ]
+    },
+    {
+      "id": "EMP-010",
+      "module": "Employee Management",
+      "feature": "Pagination",
+      "priority": "P2",
+      "acceptance": "Pagination is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-010"
+      ]
+    },
+    {
+      "id": "EMP-011",
+      "module": "Employee Management",
+      "feature": "Work history",
+      "priority": "P2",
+      "acceptance": "Work history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-011"
+      ]
+    },
+    {
+      "id": "EMP-012",
+      "module": "Employee Management",
+      "feature": "Employee performance",
+      "priority": "P2",
+      "acceptance": "Employee performance is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/employees; /employees/:id",
+      "component": "src/app/features/employees/employees-list/employees-list.component.ts; src/app/features/employees/employee-profile/employee-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "database": "employees CRUD; manage-employee-account; owner_set_member_role",
+      "authorization": "Owner/manager management; employee own records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EMP-012"
+      ]
+    },
+    {
+      "id": "CUST-001",
+      "module": "Customer Management",
+      "feature": "Customer creation",
+      "priority": "P2",
+      "acceptance": "Customer creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-001"
+      ]
+    },
+    {
+      "id": "CUST-002",
+      "module": "Customer Management",
+      "feature": "Customer listing",
+      "priority": "P2",
+      "acceptance": "Customer listing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-002"
+      ]
+    },
+    {
+      "id": "CUST-003",
+      "module": "Customer Management",
+      "feature": "Customer profile",
+      "priority": "P2",
+      "acceptance": "Customer profile is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-003"
+      ]
+    },
+    {
+      "id": "CUST-004",
+      "module": "Customer Management",
+      "feature": "Customer editing",
+      "priority": "P2",
+      "acceptance": "Customer editing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-004"
+      ]
+    },
+    {
+      "id": "CUST-005",
+      "module": "Customer Management",
+      "feature": "Customer archiving",
+      "priority": "P2",
+      "acceptance": "Customer archiving is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-005"
+      ]
+    },
+    {
+      "id": "CUST-006",
+      "module": "Customer Management",
+      "feature": "Customer search",
+      "priority": "P2",
+      "acceptance": "Customer search is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-006"
+      ]
+    },
+    {
+      "id": "CUST-007",
+      "module": "Customer Management",
+      "feature": "Pagination",
+      "priority": "P2",
+      "acceptance": "Pagination is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-007"
+      ]
+    },
+    {
+      "id": "CUST-008",
+      "module": "Customer Management",
+      "feature": "Contact information",
+      "priority": "P2",
+      "acceptance": "Contact information is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-008"
+      ]
+    },
+    {
+      "id": "CUST-009",
+      "module": "Customer Management",
+      "feature": "Customer visit history",
+      "priority": "P2",
+      "acceptance": "Customer visit history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-009"
+      ]
+    },
+    {
+      "id": "CUST-010",
+      "module": "Customer Management",
+      "feature": "Customer service history",
+      "priority": "P2",
+      "acceptance": "Customer service history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-010"
+      ]
+    },
+    {
+      "id": "CUST-011",
+      "module": "Customer Management",
+      "feature": "Payment history",
+      "priority": "P2",
+      "acceptance": "Payment history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-011"
+      ]
+    },
+    {
+      "id": "CUST-012",
+      "module": "Customer Management",
+      "feature": "Outstanding balance",
+      "priority": "P2",
+      "acceptance": "Outstanding balance is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/customers; /customers/:id",
+      "component": "src/app/features/customers/customers-list/customers-list.component.ts; src/app/features/customers/customer-profile/customer-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "customers CRUD/count/range; service_entries SELECT",
+      "database": "customers CRUD/count/range; service_entries SELECT",
+      "authorization": "Owner/manager/receptionist; explicit DB capabilities",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CUST-012"
+      ]
+    },
+    {
+      "id": "CAT-001",
+      "module": "Service Categories",
+      "feature": "Category creation",
+      "priority": "P2",
+      "acceptance": "Category creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-001"
+      ]
+    },
+    {
+      "id": "CAT-002",
+      "module": "Service Categories",
+      "feature": "Category listing",
+      "priority": "P2",
+      "acceptance": "Category listing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-002"
+      ]
+    },
+    {
+      "id": "CAT-003",
+      "module": "Service Categories",
+      "feature": "Category editing",
+      "priority": "P2",
+      "acceptance": "Category editing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-003"
+      ]
+    },
+    {
+      "id": "CAT-004",
+      "module": "Service Categories",
+      "feature": "Category deletion or archiving",
+      "priority": "P2",
+      "acceptance": "Category deletion or archiving is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-004"
+      ]
+    },
+    {
+      "id": "CAT-005",
+      "module": "Service Categories",
+      "feature": "Category activation/deactivation",
+      "priority": "P2",
+      "acceptance": "Category activation/deactivation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-005"
+      ]
+    },
+    {
+      "id": "CAT-006",
+      "module": "Service Categories",
+      "feature": "Duplicate category prevention",
+      "priority": "P2",
+      "acceptance": "Duplicate category prevention is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-006"
+      ]
+    },
+    {
+      "id": "CAT-007",
+      "module": "Service Categories",
+      "feature": "Association with services",
+      "priority": "P2",
+      "acceptance": "Association with services is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "service_categories CRUD",
+      "database": "service_categories CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CAT-007"
+      ]
+    },
+    {
+      "id": "SVC-001",
+      "module": "Service Management",
+      "feature": "Service creation",
+      "priority": "P2",
+      "acceptance": "Service creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-001"
+      ]
+    },
+    {
+      "id": "SVC-002",
+      "module": "Service Management",
+      "feature": "Service listing",
+      "priority": "P2",
+      "acceptance": "Service listing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-002"
+      ]
+    },
+    {
+      "id": "SVC-003",
+      "module": "Service Management",
+      "feature": "Service details",
+      "priority": "P2",
+      "acceptance": "Service details is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-003"
+      ]
+    },
+    {
+      "id": "SVC-004",
+      "module": "Service Management",
+      "feature": "Service editing",
+      "priority": "P2",
+      "acceptance": "Service editing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-004"
+      ]
+    },
+    {
+      "id": "SVC-005",
+      "module": "Service Management",
+      "feature": "Service deletion or archiving",
+      "priority": "P2",
+      "acceptance": "Service deletion or archiving is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-005"
+      ]
+    },
+    {
+      "id": "SVC-006",
+      "module": "Service Management",
+      "feature": "Category assignment",
+      "priority": "P2",
+      "acceptance": "Category assignment is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-006"
+      ]
+    },
+    {
+      "id": "SVC-007",
+      "module": "Service Management",
+      "feature": "Service price",
+      "priority": "P2",
+      "acceptance": "Service price is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-007"
+      ]
+    },
+    {
+      "id": "SVC-008",
+      "module": "Service Management",
+      "feature": "Service duration",
+      "priority": "P2",
+      "acceptance": "Service duration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-008"
+      ]
+    },
+    {
+      "id": "SVC-009",
+      "module": "Service Management",
+      "feature": "Service description",
+      "priority": "P2",
+      "acceptance": "Service description is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-009"
+      ]
+    },
+    {
+      "id": "SVC-010",
+      "module": "Service Management",
+      "feature": "Service image",
+      "priority": "P2",
+      "acceptance": "Service image is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-010"
+      ]
+    },
+    {
+      "id": "SVC-011",
+      "module": "Service Management",
+      "feature": "Availability status",
+      "priority": "P2",
+      "acceptance": "Availability status is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-011"
+      ]
+    },
+    {
+      "id": "SVC-012",
+      "module": "Service Management",
+      "feature": "Search and filtering",
+      "priority": "P2",
+      "acceptance": "Search and filtering is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-012"
+      ]
+    },
+    {
+      "id": "SVC-013",
+      "module": "Service Management",
+      "feature": "Historical price preservation",
+      "priority": "P2",
+      "acceptance": "Historical price preservation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/catalog/services",
+      "component": "src/app/features/services/services-list/services-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "services CRUD",
+      "database": "services CRUD",
+      "authorization": "Owner/manager writes; members read",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SVC-013"
+      ]
+    },
+    {
+      "id": "POS-001",
+      "module": "POS and Service Entry",
+      "feature": "Walk-in customer",
+      "priority": "P1",
+      "acceptance": "Walk-in customer is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-001"
+      ]
+    },
+    {
+      "id": "POS-002",
+      "module": "POS and Service Entry",
+      "feature": "Existing customer selection",
+      "priority": "P1",
+      "acceptance": "Existing customer selection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-002"
+      ]
+    },
+    {
+      "id": "POS-003",
+      "module": "POS and Service Entry",
+      "feature": "New customer creation",
+      "priority": "P1",
+      "acceptance": "New customer creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-003"
+      ]
+    },
+    {
+      "id": "POS-004",
+      "module": "POS and Service Entry",
+      "feature": "Employee selection",
+      "priority": "P1",
+      "acceptance": "Employee selection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-004"
+      ]
+    },
+    {
+      "id": "POS-005",
+      "module": "POS and Service Entry",
+      "feature": "Service selection",
+      "priority": "P1",
+      "acceptance": "Service selection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-005"
+      ]
+    },
+    {
+      "id": "POS-006",
+      "module": "POS and Service Entry",
+      "feature": "Multiple service selection",
+      "priority": "P1",
+      "acceptance": "Multiple service selection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-006"
+      ]
+    },
+    {
+      "id": "POS-007",
+      "module": "POS and Service Entry",
+      "feature": "Quantity management",
+      "priority": "P1",
+      "acceptance": "Quantity management is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-007"
+      ]
+    },
+    {
+      "id": "POS-008",
+      "module": "POS and Service Entry",
+      "feature": "Automatic price calculation",
+      "priority": "P1",
+      "acceptance": "Automatic price calculation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-008"
+      ]
+    },
+    {
+      "id": "POS-009",
+      "module": "POS and Service Entry",
+      "feature": "Discounts",
+      "priority": "P1",
+      "acceptance": "Discounts is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-009"
+      ]
+    },
+    {
+      "id": "POS-010",
+      "module": "POS and Service Entry",
+      "feature": "Selected service removal",
+      "priority": "P1",
+      "acceptance": "Selected service removal is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-010"
+      ]
+    },
+    {
+      "id": "POS-011",
+      "module": "POS and Service Entry",
+      "feature": "Transaction summary",
+      "priority": "P1",
+      "acceptance": "Transaction summary is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-011"
+      ]
+    },
+    {
+      "id": "POS-012",
+      "module": "POS and Service Entry",
+      "feature": "Service entry confirmation",
+      "priority": "P1",
+      "acceptance": "Service entry confirmation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-012"
+      ]
+    },
+    {
+      "id": "POS-013",
+      "module": "POS and Service Entry",
+      "feature": "Duplicate submission prevention",
+      "priority": "P1",
+      "acceptance": "Duplicate submission prevention is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-013"
+      ]
+    },
+    {
+      "id": "POS-014",
+      "module": "POS and Service Entry",
+      "feature": "Database persistence",
+      "priority": "P1",
+      "acceptance": "Database persistence is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/services/new",
+      "component": "src/app/features/services/add-service/add-service.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry",
+      "database": "create_service_entry",
+      "authorization": "Owner/manager/receptionist; DB capability grant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-POS-014"
+      ]
+    },
+    {
+      "id": "BILL-001",
+      "module": "Billing",
+      "feature": "Invoice generation",
+      "priority": "P1",
+      "acceptance": "Invoice generation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-001"
+      ]
+    },
+    {
+      "id": "BILL-002",
+      "module": "Billing",
+      "feature": "Unique invoice identification",
+      "priority": "P1",
+      "acceptance": "Unique invoice identification is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-002"
+      ]
+    },
+    {
+      "id": "BILL-003",
+      "module": "Billing",
+      "feature": "Invoice details",
+      "priority": "P1",
+      "acceptance": "Invoice details is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-003"
+      ]
+    },
+    {
+      "id": "BILL-004",
+      "module": "Billing",
+      "feature": "Itemized billing",
+      "priority": "P1",
+      "acceptance": "Itemized billing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-004"
+      ]
+    },
+    {
+      "id": "BILL-005",
+      "module": "Billing",
+      "feature": "Quantity calculation",
+      "priority": "P1",
+      "acceptance": "Quantity calculation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-005"
+      ]
+    },
+    {
+      "id": "BILL-006",
+      "module": "Billing",
+      "feature": "Discount calculation",
+      "priority": "P1",
+      "acceptance": "Discount calculation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-006"
+      ]
+    },
+    {
+      "id": "BILL-007",
+      "module": "Billing",
+      "feature": "Accurate final totals",
+      "priority": "P1",
+      "acceptance": "Accurate final totals is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-007"
+      ]
+    },
+    {
+      "id": "BILL-008",
+      "module": "Billing",
+      "feature": "Bill history",
+      "priority": "P1",
+      "acceptance": "Bill history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-008"
+      ]
+    },
+    {
+      "id": "BILL-009",
+      "module": "Billing",
+      "feature": "Invoice search",
+      "priority": "P1",
+      "acceptance": "Invoice search is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-009"
+      ]
+    },
+    {
+      "id": "BILL-010",
+      "module": "Billing",
+      "feature": "Invoice filtering",
+      "priority": "P1",
+      "acceptance": "Invoice filtering is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-010"
+      ]
+    },
+    {
+      "id": "BILL-011",
+      "module": "Billing",
+      "feature": "Receipt generation",
+      "priority": "P1",
+      "acceptance": "Receipt generation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-011"
+      ]
+    },
+    {
+      "id": "BILL-012",
+      "module": "Billing",
+      "feature": "Receipt sharing",
+      "priority": "P1",
+      "acceptance": "Receipt sharing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-012"
+      ]
+    },
+    {
+      "id": "BILL-013",
+      "module": "Billing",
+      "feature": "Void or cancellation handling",
+      "priority": "P1",
+      "acceptance": "Void or cancellation handling is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "database": "create_service_entry; void_service_entry; service_entry_items SELECT",
+      "authorization": "Owner/manager corrections; receptionist records",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-BILL-013"
+      ]
+    },
+    {
+      "id": "PAY-001",
+      "module": "Payment Management",
+      "feature": "Cash payments",
+      "priority": "P1",
+      "acceptance": "Cash payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-001"
+      ]
+    },
+    {
+      "id": "PAY-002",
+      "module": "Payment Management",
+      "feature": "UPI payments",
+      "priority": "P1",
+      "acceptance": "UPI payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-002"
+      ]
+    },
+    {
+      "id": "PAY-003",
+      "module": "Payment Management",
+      "feature": "Card payments",
+      "priority": "P1",
+      "acceptance": "Card payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-003"
+      ]
+    },
+    {
+      "id": "PAY-004",
+      "module": "Payment Management",
+      "feature": "Split payments",
+      "priority": "P1",
+      "acceptance": "Split payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-004"
+      ]
+    },
+    {
+      "id": "PAY-005",
+      "module": "Payment Management",
+      "feature": "Full payments",
+      "priority": "P1",
+      "acceptance": "Full payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-005"
+      ]
+    },
+    {
+      "id": "PAY-006",
+      "module": "Payment Management",
+      "feature": "Partial payments",
+      "priority": "P1",
+      "acceptance": "Partial payments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-006"
+      ]
+    },
+    {
+      "id": "PAY-007",
+      "module": "Payment Management",
+      "feature": "Payment history",
+      "priority": "P1",
+      "acceptance": "Payment history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-007"
+      ]
+    },
+    {
+      "id": "PAY-008",
+      "module": "Payment Management",
+      "feature": "Payment reference",
+      "priority": "P1",
+      "acceptance": "Payment reference is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-008"
+      ]
+    },
+    {
+      "id": "PAY-009",
+      "module": "Payment Management",
+      "feature": "Payment amount validation",
+      "priority": "P1",
+      "acceptance": "Payment amount validation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-009"
+      ]
+    },
+    {
+      "id": "PAY-010",
+      "module": "Payment Management",
+      "feature": "Payment status",
+      "priority": "P1",
+      "acceptance": "Payment status is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-010"
+      ]
+    },
+    {
+      "id": "PAY-011",
+      "module": "Payment Management",
+      "feature": "Duplicate payment prevention",
+      "priority": "P1",
+      "acceptance": "Duplicate payment prevention is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-011"
+      ]
+    },
+    {
+      "id": "PAY-012",
+      "module": "Payment Management",
+      "feature": "Overpayment prevention",
+      "priority": "P1",
+      "acceptance": "Overpayment prevention is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-012"
+      ]
+    },
+    {
+      "id": "PAY-013",
+      "module": "Payment Management",
+      "feature": "Failed payment handling",
+      "priority": "P1",
+      "acceptance": "Failed payment handling is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-013"
+      ]
+    },
+    {
+      "id": "PAY-014",
+      "module": "Payment Management",
+      "feature": "Transaction persistence",
+      "priority": "P1",
+      "acceptance": "Transaction persistence is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments; /payments/collect",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts; src/app/features/payments/collect-payment/collect-payment.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "record_payment; void_payment; payments SELECT",
+      "database": "record_payment; void_payment; payments SELECT",
+      "authorization": "Owner/manager/receptionist receipts; owner/manager reversal",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-PAY-014"
+      ]
+    },
+    {
+      "id": "DUE-001",
+      "module": "Pending Payments",
+      "feature": "Pending invoice listing",
+      "priority": "P1",
+      "acceptance": "Pending invoice listing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-001"
+      ]
+    },
+    {
+      "id": "DUE-002",
+      "module": "Pending Payments",
+      "feature": "Customer outstanding balances",
+      "priority": "P1",
+      "acceptance": "Customer outstanding balances is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-002"
+      ]
+    },
+    {
+      "id": "DUE-003",
+      "module": "Pending Payments",
+      "feature": "Partial payment tracking",
+      "priority": "P1",
+      "acceptance": "Partial payment tracking is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-003"
+      ]
+    },
+    {
+      "id": "DUE-004",
+      "module": "Pending Payments",
+      "feature": "Remaining balance calculation",
+      "priority": "P1",
+      "acceptance": "Remaining balance calculation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-004"
+      ]
+    },
+    {
+      "id": "DUE-005",
+      "module": "Pending Payments",
+      "feature": "Pending payment collection",
+      "priority": "P1",
+      "acceptance": "Pending payment collection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-005"
+      ]
+    },
+    {
+      "id": "DUE-006",
+      "module": "Pending Payments",
+      "feature": "Automatic balance updates",
+      "priority": "P1",
+      "acceptance": "Automatic balance updates is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-006"
+      ]
+    },
+    {
+      "id": "DUE-007",
+      "module": "Pending Payments",
+      "feature": "Paid/unpaid status updates",
+      "priority": "P1",
+      "acceptance": "Paid/unpaid status updates is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-007"
+      ]
+    },
+    {
+      "id": "DUE-008",
+      "module": "Pending Payments",
+      "feature": "Payment history",
+      "priority": "P1",
+      "acceptance": "Payment history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-008"
+      ]
+    },
+    {
+      "id": "DUE-009",
+      "module": "Pending Payments",
+      "feature": "Search and filtering",
+      "priority": "P1",
+      "acceptance": "Search and filtering is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-009"
+      ]
+    },
+    {
+      "id": "DUE-010",
+      "module": "Pending Payments",
+      "feature": "Accurate total outstanding amount",
+      "priority": "P1",
+      "acceptance": "Accurate total outstanding amount is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/payments",
+      "component": "src/app/features/payments/payments-list/payments-list.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "payments/service_entries SELECT; record_payment",
+      "database": "payments/service_entries SELECT; record_payment",
+      "authorization": "Owner/manager/receptionist",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-DUE-010"
+      ]
+    },
+    {
+      "id": "EXP-001",
+      "module": "Expense Management",
+      "feature": "Expense creation",
+      "priority": "P2",
+      "acceptance": "Expense creation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-001"
+      ]
+    },
+    {
+      "id": "EXP-002",
+      "module": "Expense Management",
+      "feature": "Expense listing",
+      "priority": "P2",
+      "acceptance": "Expense listing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-002"
+      ]
+    },
+    {
+      "id": "EXP-003",
+      "module": "Expense Management",
+      "feature": "Expense editing",
+      "priority": "P2",
+      "acceptance": "Expense editing is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-003"
+      ]
+    },
+    {
+      "id": "EXP-004",
+      "module": "Expense Management",
+      "feature": "Expense archiving or approved reversal",
+      "priority": "P2",
+      "acceptance": "Expense archiving or approved reversal is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-004"
+      ]
+    },
+    {
+      "id": "EXP-005",
+      "module": "Expense Management",
+      "feature": "Expense categories",
+      "priority": "P2",
+      "acceptance": "Expense categories is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-005"
+      ]
+    },
+    {
+      "id": "EXP-006",
+      "module": "Expense Management",
+      "feature": "Expense amount",
+      "priority": "P2",
+      "acceptance": "Expense amount is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-006"
+      ]
+    },
+    {
+      "id": "EXP-007",
+      "module": "Expense Management",
+      "feature": "Expense date",
+      "priority": "P2",
+      "acceptance": "Expense date is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-007"
+      ]
+    },
+    {
+      "id": "EXP-008",
+      "module": "Expense Management",
+      "feature": "Expense payment method",
+      "priority": "P2",
+      "acceptance": "Expense payment method is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-008"
+      ]
+    },
+    {
+      "id": "EXP-009",
+      "module": "Expense Management",
+      "feature": "Receipt upload",
+      "priority": "P2",
+      "acceptance": "Receipt upload is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-009"
+      ]
+    },
+    {
+      "id": "EXP-010",
+      "module": "Expense Management",
+      "feature": "Expense filtering",
+      "priority": "P2",
+      "acceptance": "Expense filtering is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-010"
+      ]
+    },
+    {
+      "id": "EXP-011",
+      "module": "Expense Management",
+      "feature": "Expense search",
+      "priority": "P2",
+      "acceptance": "Expense search is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-011"
+      ]
+    },
+    {
+      "id": "EXP-012",
+      "module": "Expense Management",
+      "feature": "Expense report",
+      "priority": "P2",
+      "acceptance": "Expense report is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-012"
+      ]
+    },
+    {
+      "id": "EXP-013",
+      "module": "Expense Management",
+      "feature": "Accurate expense totals",
+      "priority": "P2",
+      "acceptance": "Accurate expense totals is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/expenses; /expenses/new",
+      "component": "src/app/features/expenses/expenses-list/expenses-list.component.ts; src/app/features/expenses/add-expense/add-expense.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "expenses CRUD; expense_categories CRUD; storage upload",
+      "database": "expenses CRUD; expense_categories CRUD; storage upload",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-EXP-013"
+      ]
+    },
+    {
+      "id": "CLOSE-001",
+      "module": "Daily Closing",
+      "feature": "Business date selection",
+      "priority": "P1",
+      "acceptance": "Business date selection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-001"
+      ]
+    },
+    {
+      "id": "CLOSE-002",
+      "module": "Daily Closing",
+      "feature": "Opening cash balance",
+      "priority": "P1",
+      "acceptance": "Opening cash balance is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-002"
+      ]
+    },
+    {
+      "id": "CLOSE-003",
+      "module": "Daily Closing",
+      "feature": "Daily cash collections",
+      "priority": "P1",
+      "acceptance": "Daily cash collections is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-003"
+      ]
+    },
+    {
+      "id": "CLOSE-004",
+      "module": "Daily Closing",
+      "feature": "UPI collections",
+      "priority": "P1",
+      "acceptance": "UPI collections is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-004"
+      ]
+    },
+    {
+      "id": "CLOSE-005",
+      "module": "Daily Closing",
+      "feature": "Card collections",
+      "priority": "P1",
+      "acceptance": "Card collections is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-005"
+      ]
+    },
+    {
+      "id": "CLOSE-006",
+      "module": "Daily Closing",
+      "feature": "Cash expenses",
+      "priority": "P1",
+      "acceptance": "Cash expenses is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-006"
+      ]
+    },
+    {
+      "id": "CLOSE-007",
+      "module": "Daily Closing",
+      "feature": "Refund adjustments",
+      "priority": "P1",
+      "acceptance": "Refund adjustments is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-007"
+      ]
+    },
+    {
+      "id": "CLOSE-008",
+      "module": "Daily Closing",
+      "feature": "Expected cash calculation",
+      "priority": "P1",
+      "acceptance": "Expected cash calculation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-008"
+      ]
+    },
+    {
+      "id": "CLOSE-009",
+      "module": "Daily Closing",
+      "feature": "Actual counted cash",
+      "priority": "P1",
+      "acceptance": "Actual counted cash is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-009"
+      ]
+    },
+    {
+      "id": "CLOSE-010",
+      "module": "Daily Closing",
+      "feature": "Cash variance",
+      "priority": "P1",
+      "acceptance": "Cash variance is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-010"
+      ]
+    },
+    {
+      "id": "CLOSE-011",
+      "module": "Daily Closing",
+      "feature": "Closing confirmation",
+      "priority": "P1",
+      "acceptance": "Closing confirmation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-011"
+      ]
+    },
+    {
+      "id": "CLOSE-012",
+      "module": "Daily Closing",
+      "feature": "Closing history",
+      "priority": "P1",
+      "acceptance": "Closing history is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-012"
+      ]
+    },
+    {
+      "id": "CLOSE-013",
+      "module": "Daily Closing",
+      "feature": "Duplicate closing prevention",
+      "priority": "P1",
+      "acceptance": "Duplicate closing prevention is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-013"
+      ]
+    },
+    {
+      "id": "CLOSE-014",
+      "module": "Daily Closing",
+      "feature": "Closed transaction protection",
+      "priority": "P1",
+      "acceptance": "Closed transaction protection is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-014"
+      ]
+    },
+    {
+      "id": "CLOSE-015",
+      "module": "Daily Closing",
+      "feature": "Authorized adjustments and audit trail",
+      "priority": "P1",
+      "acceptance": "Authorized adjustments and audit trail is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/closing",
+      "component": "src/app/features/daily-closing/daily-closing.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "close_business_day; daily_closings SELECT",
+      "database": "close_business_day; daily_closings SELECT",
+      "authorization": "Owner/manager",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-CLOSE-015"
+      ]
+    },
+    {
+      "id": "REP-001",
+      "module": "Reports and Analytics",
+      "feature": "Daily revenue reports",
+      "priority": "P2",
+      "acceptance": "Daily revenue reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-001"
+      ]
+    },
+    {
+      "id": "REP-002",
+      "module": "Reports and Analytics",
+      "feature": "Weekly revenue reports",
+      "priority": "P2",
+      "acceptance": "Weekly revenue reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-002"
+      ]
+    },
+    {
+      "id": "REP-003",
+      "module": "Reports and Analytics",
+      "feature": "Monthly revenue reports",
+      "priority": "P2",
+      "acceptance": "Monthly revenue reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-003"
+      ]
+    },
+    {
+      "id": "REP-004",
+      "module": "Reports and Analytics",
+      "feature": "Custom date-range reports",
+      "priority": "P2",
+      "acceptance": "Custom date-range reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-004"
+      ]
+    },
+    {
+      "id": "REP-005",
+      "module": "Reports and Analytics",
+      "feature": "Expense reports",
+      "priority": "P2",
+      "acceptance": "Expense reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-005"
+      ]
+    },
+    {
+      "id": "REP-006",
+      "module": "Reports and Analytics",
+      "feature": "Payment reports",
+      "priority": "P2",
+      "acceptance": "Payment reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-006"
+      ]
+    },
+    {
+      "id": "REP-007",
+      "module": "Reports and Analytics",
+      "feature": "Pending payment reports",
+      "priority": "P2",
+      "acceptance": "Pending payment reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-007"
+      ]
+    },
+    {
+      "id": "REP-008",
+      "module": "Reports and Analytics",
+      "feature": "Employee performance reports",
+      "priority": "P2",
+      "acceptance": "Employee performance reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-008"
+      ]
+    },
+    {
+      "id": "REP-009",
+      "module": "Reports and Analytics",
+      "feature": "Service performance reports",
+      "priority": "P2",
+      "acceptance": "Service performance reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-009"
+      ]
+    },
+    {
+      "id": "REP-010",
+      "module": "Reports and Analytics",
+      "feature": "Customer reports",
+      "priority": "P2",
+      "acceptance": "Customer reports is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-010"
+      ]
+    },
+    {
+      "id": "REP-011",
+      "module": "Reports and Analytics",
+      "feature": "Payment method breakdown",
+      "priority": "P2",
+      "acceptance": "Payment method breakdown is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-011"
+      ]
+    },
+    {
+      "id": "REP-012",
+      "module": "Reports and Analytics",
+      "feature": "Charts and visualizations",
+      "priority": "P2",
+      "acceptance": "Charts and visualizations is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-012"
+      ]
+    },
+    {
+      "id": "REP-013",
+      "module": "Reports and Analytics",
+      "feature": "Report filtering",
+      "priority": "P2",
+      "acceptance": "Report filtering is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-013"
+      ]
+    },
+    {
+      "id": "REP-014",
+      "module": "Reports and Analytics",
+      "feature": "CSV/Excel export where required",
+      "priority": "P2",
+      "acceptance": "CSV/Excel export where required is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-014"
+      ]
+    },
+    {
+      "id": "REP-015",
+      "module": "Reports and Analytics",
+      "feature": "Database reconciliation",
+      "priority": "P2",
+      "acceptance": "Database reconciliation is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/reports",
+      "component": "src/app/features/reports/reports.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "report_summary",
+      "database": "report_summary",
+      "authorization": "Owner/manager/accountant",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-REP-015"
+      ]
+    },
+    {
+      "id": "ROLE-001",
+      "module": "Role Management",
+      "feature": "Owner role",
+      "priority": "P1",
+      "acceptance": "Owner role is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-001"
+      ]
+    },
+    {
+      "id": "ROLE-002",
+      "module": "Role Management",
+      "feature": "Manager role",
+      "priority": "P1",
+      "acceptance": "Manager role is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-002"
+      ]
+    },
+    {
+      "id": "ROLE-003",
+      "module": "Role Management",
+      "feature": "Receptionist role",
+      "priority": "P1",
+      "acceptance": "Receptionist role is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-003"
+      ]
+    },
+    {
+      "id": "ROLE-004",
+      "module": "Role Management",
+      "feature": "Barber/stylist role",
+      "priority": "P1",
+      "acceptance": "Barber/stylist role is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-004"
+      ]
+    },
+    {
+      "id": "ROLE-005",
+      "module": "Role Management",
+      "feature": "Role assignment",
+      "priority": "P1",
+      "acceptance": "Role assignment is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-005"
+      ]
+    },
+    {
+      "id": "ROLE-006",
+      "module": "Role Management",
+      "feature": "Permission management",
+      "priority": "P1",
+      "acceptance": "Permission management is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-006"
+      ]
+    },
+    {
+      "id": "ROLE-007",
+      "module": "Role Management",
+      "feature": "Route-level authorization",
+      "priority": "P1",
+      "acceptance": "Route-level authorization is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-007"
+      ]
+    },
+    {
+      "id": "ROLE-008",
+      "module": "Role Management",
+      "feature": "Component-level authorization",
+      "priority": "P1",
+      "acceptance": "Component-level authorization is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-008"
+      ]
+    },
+    {
+      "id": "ROLE-009",
+      "module": "Role Management",
+      "feature": "API-level authorization",
+      "priority": "P1",
+      "acceptance": "API-level authorization is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-009"
+      ]
+    },
+    {
+      "id": "ROLE-010",
+      "module": "Role Management",
+      "feature": "Database-level authorization",
+      "priority": "P1",
+      "acceptance": "Database-level authorization is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-010"
+      ]
+    },
+    {
+      "id": "ROLE-011",
+      "module": "Role Management",
+      "feature": "Cross-salon access prevention",
+      "priority": "P1",
+      "acceptance": "Cross-salon access prevention is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-011"
+      ]
+    },
+    {
+      "id": "ROLE-012",
+      "module": "Role Management",
+      "feature": "Restricted financial operations",
+      "priority": "P1",
+      "acceptance": "Restricted financial operations is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-012"
+      ]
+    },
+    {
+      "id": "ROLE-013",
+      "module": "Role Management",
+      "feature": "Unauthorized role handling",
+      "priority": "P1",
+      "acceptance": "Unauthorized role handling is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "protected routes; /employees/:id",
+      "component": "src/app/features/employees/employee-profile/employee-profile.component.ts; src/app/core/services/auth.guard.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "RLS; set_member_permission; owner_set_member_role",
+      "database": "RLS; set_member_permission; owner_set_member_role",
+      "authorization": "Role-specific and tenant-isolated",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-ROLE-013"
+      ]
+    },
+    {
+      "id": "SET-001",
+      "module": "Settings",
+      "feature": "Business settings",
+      "priority": "P2",
+      "acceptance": "Business settings is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-001"
+      ]
+    },
+    {
+      "id": "SET-002",
+      "module": "Settings",
+      "feature": "English language",
+      "priority": "P2",
+      "acceptance": "English language is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-002"
+      ]
+    },
+    {
+      "id": "SET-003",
+      "module": "Settings",
+      "feature": "Marathi language",
+      "priority": "P2",
+      "acceptance": "Marathi language is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-003"
+      ]
+    },
+    {
+      "id": "SET-004",
+      "module": "Settings",
+      "feature": "Currency configuration",
+      "priority": "P2",
+      "acceptance": "Currency configuration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-004"
+      ]
+    },
+    {
+      "id": "SET-005",
+      "module": "Settings",
+      "feature": "Date format configuration",
+      "priority": "P2",
+      "acceptance": "Date format configuration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-005"
+      ]
+    },
+    {
+      "id": "SET-006",
+      "module": "Settings",
+      "feature": "Timezone configuration",
+      "priority": "P2",
+      "acceptance": "Timezone configuration is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-006"
+      ]
+    },
+    {
+      "id": "SET-007",
+      "module": "Settings",
+      "feature": "User preferences",
+      "priority": "P2",
+      "acceptance": "User preferences is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-007"
+      ]
+    },
+    {
+      "id": "SET-008",
+      "module": "Settings",
+      "feature": "Receipt preferences",
+      "priority": "P2",
+      "acceptance": "Receipt preferences is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-008"
+      ]
+    },
+    {
+      "id": "SET-009",
+      "module": "Settings",
+      "feature": "Settings persistence",
+      "priority": "P2",
+      "acceptance": "Settings persistence is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-009"
+      ]
+    },
+    {
+      "id": "SET-010",
+      "module": "Settings",
+      "feature": "Validation and permissions",
+      "priority": "P2",
+      "acceptance": "Validation and permissions is usable through the relevant UI; valid input produces the expected result, invalid/unauthorized input is rejected; applicable persistence, reload and tenant isolation are verified. Feature-specific criteria and limits are recorded in the status/test rows.",
+      "route": "/settings; /settings/salon",
+      "component": "src/app/features/settings/settings.component.ts; src/app/features/settings/salon-profile/salon-profile.component.ts",
+      "facade": "SalonStoreService; SalonDataService",
+      "api": "salons/user_profiles UPDATE; localStorage",
+      "database": "salons/user_profiles UPDATE; localStorage",
+      "authorization": "Owner business settings; own profile/preferences",
+      "status": "BLOCKED / UNVERIFIED",
+      "actual": "Pending audit execution",
+      "evidence": [],
+      "testIds": [
+        "AC-SET-010"
+      ]
+    }
+  ]
+}

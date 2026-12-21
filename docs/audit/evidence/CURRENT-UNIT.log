@@ -1,0 +1,21 @@
+Command: npm test -- --watch=false
+Started: 2026-12-19T18:03:13.320Z
+
+> dadhi-cuting@0.0.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [10.166 seconds] - 2026-12-19T18:03:28.450Z
+
+
+ RUN  v5.0.5 C:/Users/ravig/OneDrive/Desktop/website/DadhiCuting
+
+
+ Test Files  44 passed (44)
+      Tests  69 passed (69)
+   Start at  23:33:29
+   Duration  33.87s (transform 51%, environment 42%, setup 3%, import 2%, tests 2%)
+
+
+Exit code: 0

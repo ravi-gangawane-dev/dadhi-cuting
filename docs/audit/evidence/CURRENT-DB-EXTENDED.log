@@ -1,0 +1,17 @@
+Command: node scripts/audit/database-extended.mjs
+Started: 2026-12-19T18:03:19.208Z
+Passed SQL-EMP Employee CRUD and archive
+Passed SQL-CUSTOMER Customer edits archive and 25-row paging
+Passed SQL-CATEGORY Category lifecycle and exact duplicate rejection
+Passed SQL-SERVICE Service price duration and category persist
+Passed SQL-INVOICE Quantity and decimal discount produce exact invoice
+Passed SQL-PRICE-HISTORY Changing catalog price preserves invoice snapshot
+Passed SQL-BOUNDARIES Invalid quantities discounts zero and negative receipts rejected
+Passed SQL-PAYMENTS Cash UPI card and split receipts reconcile
+Passed SQL-RETRY Repeated concurrent queued request is idempotent
+Passed SQL-ATOMIC Invalid split rolls back all parts
+Passed SQL-EXPENSE Expense edit date and decimal totals persist
+Passed SQL-REPORT Report reconciles populated synthetic records
+Passed SQL-CLOSING Closing reconciles decimal cash and locks historical writes
+
+Exit code: 0

@@ -1,0 +1,9 @@
+{
+  "id": "BROWSER",
+  "command": "node scripts/e2e-audit/browser.generated.mjs",
+  "started": "2026-12-20T08:29:46.276Z",
+  "ended": "2026-12-20T08:30:47.331Z",
+  "durationMs": 61055,
+  "exitCode": 0,
+  "log": "evidence/BROWSER.log"
+}

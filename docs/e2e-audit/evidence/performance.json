@@ -1,0 +1,158 @@
+{
+  "environment": "Local production bundle; Windows desktop; Edge headless mobile viewport; real WAN Supabase; no throttling; single run per page",
+  "dataset": {
+    "employees": 3,
+    "customers": 0,
+    "services": 1,
+    "service_entries": 2,
+    "payments": 2,
+    "expenses": 0
+  },
+  "measurements": [
+    {
+      "route": "dashboard",
+      "loadToIdleMs": 3003,
+      "paint": {
+        "lcp": 2452,
+        "cls": 0.0027927579839879656
+      },
+      "resources": 29,
+      "domNodes": 446,
+      "heapBytes": 13174884
+    },
+    {
+      "route": "settings/salon",
+      "loadToIdleMs": 4500,
+      "paint": {
+        "lcp": 2164,
+        "cls": 0.0027927579839879656
+      },
+      "resources": 34,
+      "domNodes": 264,
+      "heapBytes": 17448620
+    },
+    {
+      "route": "employees",
+      "loadToIdleMs": 2477,
+      "paint": {
+        "lcp": 1904,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 32,
+      "domNodes": 158,
+      "heapBytes": 21034436
+    },
+    {
+      "route": "customers",
+      "loadToIdleMs": 3226,
+      "paint": {
+        "lcp": 2400,
+        "cls": 0.3162585275138814
+      },
+      "resources": 34,
+      "domNodes": 137,
+      "heapBytes": 26263364
+    },
+    {
+      "route": "catalog/services",
+      "loadToIdleMs": 2652,
+      "paint": {
+        "lcp": 2072,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 33,
+      "domNodes": 163,
+      "heapBytes": 12615054
+    },
+    {
+      "route": "services/new",
+      "loadToIdleMs": 2470,
+      "paint": {
+        "lcp": 1880,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 32,
+      "domNodes": 141,
+      "heapBytes": 17662385
+    },
+    {
+      "route": "payments",
+      "loadToIdleMs": 2581,
+      "paint": {
+        "lcp": 1984,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 32,
+      "domNodes": 143,
+      "heapBytes": 22632401
+    },
+    {
+      "route": "expenses",
+      "loadToIdleMs": 3865,
+      "paint": {
+        "lcp": 3288,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 32,
+      "domNodes": 152,
+      "heapBytes": 12568522
+    },
+    {
+      "route": "closing",
+      "loadToIdleMs": 2547,
+      "paint": {
+        "lcp": 2000,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 31,
+      "domNodes": 143,
+      "heapBytes": 17526041
+    },
+    {
+      "route": "reports",
+      "loadToIdleMs": 2771,
+      "paint": {
+        "lcp": 2064,
+        "cls": 0.08569666521352066
+      },
+      "resources": 34,
+      "domNodes": 163,
+      "heapBytes": 11957924
+    },
+    {
+      "route": "settings",
+      "loadToIdleMs": 2677,
+      "paint": {
+        "lcp": 2124,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 32,
+      "domNodes": 223,
+      "heapBytes": 15911655
+    },
+    {
+      "route": "appointments",
+      "loadToIdleMs": 2679,
+      "paint": {
+        "lcp": 2124,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 31,
+      "domNodes": 116,
+      "heapBytes": 13394801
+    },
+    {
+      "route": "notifications",
+      "loadToIdleMs": 2356,
+      "paint": {
+        "lcp": 1816,
+        "cls": 0.0028378533840843767
+      },
+      "resources": 29,
+      "domNodes": 159,
+      "heapBytes": 15805553
+    }
+  ],
+  "fieldMetrics": false,
+  "inp": "Not measured"
+}

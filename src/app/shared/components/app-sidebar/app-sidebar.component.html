@@ -1,0 +1,193 @@
+<aside class="dc-sidebar" aria-label="Workspace navigation">
+  <a class="dc-sidebar-brand" routerLink="/dashboard">DADHICUTING</a>
+  <p class="dc-sidebar-caption">Salon workspace</p>
+  <nav class="dc-sidebar-nav" aria-label="Modules">
+    @for (group of menuGroups(); track group.label) {
+      <section class="dc-menu-group" [attr.aria-label]="group.label">
+        <p class="dc-menu-heading">{{ group.label }}</p>
+    @for (item of group.items; track item.key) {
+      <a
+        [routerLink]="item.route"
+        [queryParams]="item.query ?? null"
+        [class.active]="isActive(item.key)"
+        [attr.aria-current]="isActive(item.key) ? 'page' : null"
+        ><app-icon [name]="menuIcons[item.key]" [size]="18" /><span>{{ item.label }}</span></a>
+    }
+      </section>
+    }
+  </nav>
+</aside>
+
+<header class="dc-mobile-bar">
+  <a class="dc-mobile-brand" routerLink="/dashboard">DADHICUTING</a>
+  <button
+    type="button"
+    class="dc-mobile-menu dc-unrestricted"
+    aria-label="Menu"
+    [attr.aria-expanded]="uiState.isMoreMenuOpen()"
+    (click)="openMenu()"
+  >
+    <app-icon name="menu" [size]="20" /> Menu
+  </button>
+</header>
+
+<header class="dc-topbar">
+  <button
+    type="button"
+    class="dc-topbar-icon dc-unrestricted"
+    aria-label="Toggle navigation"
+    [attr.aria-expanded]="!uiState.sidebarCollapsed()"
+    (click)="uiState.toggleSidebar()"
+  >
+    <app-icon name="menu" [size]="22" />
+  </button>
+  <div class="dc-topbar-search">
+    <app-icon name="search" [size]="18" />
+    <input
+      type="search"
+      placeholder="Search anything..."
+      aria-label="Search anything"
+      autocomplete="off"
+      [value]="search()"
+      (input)="onSearchInput($event)"
+      (keydown)="onSearchKey($event)"
+      (focus)="searchOpen.set(true)"
+    />
+    @if (searchOpen() && search().trim()) {
+      <div class="dc-search-results">
+        @for (item of searchResults(); track item.key) {
+          <button type="button" (click)="openItem(item)">{{ item.label }}</button>
+        } @empty {
+          <p class="dc-search-empty">No matching pages</p>
+        }
+      </div>
+    }
+  </div>
+  <div class="dc-topbar-actions">
+    <div class="dc-notif-wrap">
+      <button
+        type="button"
+        class="dc-topbar-bell dc-unrestricted"
+        aria-haspopup="true"
+        [attr.aria-expanded]="notifOpen()"
+        [attr.aria-label]="
+          'Notifications' +
+          (store.unreadNotificationsCount() ? ', ' + store.unreadNotificationsCount() + ' unread' : '')
+        "
+        (click)="toggleNotif()"
+      >
+        <app-icon name="bell" [size]="22" />
+        @if (store.unreadNotificationsCount() > 0) {
+          <span class="dc-badge">{{
+            store.unreadNotificationsCount() > 9 ? '9+' : store.unreadNotificationsCount()
+          }}</span>
+        }
+      </button>
+
+      @if (notifOpen()) {
+        <div class="dc-user-backdrop" (click)="closeNotif()"></div>
+        <div class="dc-notif-panel" role="dialog" aria-label="Recent notifications">
+          <div class="dc-notif-head">
+            <div class="dc-notif-title">
+              <strong>Notifications</strong>
+              <span class="dc-notif-count">{{ store.unreadNotificationsCount() }} unread</span>
+            </div>
+            <button
+              type="button"
+              class="dc-notif-link"
+              (click)="markAllRead()"
+              [disabled]="!store.unreadNotificationsCount() || store.saving()"
+            >
+              Mark all read
+            </button>
+          </div>
+
+          <div class="dc-notif-list">
+            @for (notif of recentNotifications(); track notif.id) {
+              <button
+                type="button"
+                class="dc-notif-row"
+                [class.unread]="!notif.isRead"
+                (click)="markNotifRead(notif)"
+                [attr.aria-label]="notif.title + (notif.isRead ? ', read' : ', mark as read')"
+              >
+                <span
+                  class="dc-notif-tile"
+                  [style.background]="notifIconBg(notif.type)"
+                  [style.color]="notifIconColor(notif.type)"
+                >
+                  <app-icon [name]="notifIcon(notif.type)" [size]="15" />
+                </span>
+                <span class="dc-notif-main">
+                  <strong>{{ notif.title }}</strong>
+                  <span class="dc-notif-body">{{ notif.body }}</span>
+                  <span class="dc-notif-time">{{ notif.time }}</span>
+                </span>
+                @if (!notif.isRead) {
+                  <span class="dc-notif-dot" role="img" aria-label="Unread"></span>
+                }
+              </button>
+            } @empty {
+              <div class="dc-notif-empty">
+                <span class="dc-notif-tile"><app-icon name="bell" [size]="18" /></span>
+                <p>No new notifications.</p>
+              </div>
+            }
+          </div>
+
+          <a class="dc-notif-all" routerLink="/notifications" (click)="closeNotif()">
+            <span>Show all notifications</span>
+            <app-icon name="chevron-right" [size]="14" />
+          </a>
+        </div>
+      }
+    </div>
+    <div class="dc-user-menu-wrap">
+      <button
+        type="button"
+        class="dc-topbar-avatar dc-unrestricted"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="userMenuOpen()"
+        [attr.aria-label]="'Account menu for ' + (store.currentUser().name || 'user')"
+        (click)="toggleUserMenu()"
+      >
+        {{ store.currentUser().initials || 'DC' }}
+      </button>
+
+      @if (userMenuOpen()) {
+        <div class="dc-user-backdrop" (click)="closeUserMenu()"></div>
+        <div class="dc-user-menu" role="menu" aria-label="Account menu">
+          <div class="dc-user-menu-head">
+            <span class="dc-user-menu-avatar">{{ store.currentUser().initials || 'DC' }}</span>
+            <div class="dc-user-menu-identity">
+              <span class="dc-user-menu-label">Your salon</span>
+              <strong>{{ store.salon().name || 'Salon' }}</strong>
+              <span class="dc-user-menu-role">{{ store.currentUser().role || 'Member' }}</span>
+            </div>
+          </div>
+          <button type="button" role="menuitem" class="dc-user-menu-item" (click)="openUserProfile()">
+            <app-icon name="user" [size]="16" />
+            <span>User profile</span>
+            <app-icon name="chevron-right" [size]="14" className="dc-user-menu-chevron" />
+          </button>
+          @if (store.canAccess('/settings/salon')) {
+            <button type="button" role="menuitem" class="dc-user-menu-item" (click)="openSalonProfile()">
+              <app-icon name="scissors" [size]="16" />
+              <span>Salon Profile</span>
+              <app-icon name="chevron-right" [size]="14" className="dc-user-menu-chevron" />
+            </button>
+          }
+          <button
+            type="button"
+            role="menuitem"
+            class="dc-user-menu-item dc-user-menu-danger"
+            (click)="logout()"
+          >
+            <app-icon name="logout" [size]="16" />
+            <span>Logout</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

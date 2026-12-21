@@ -1,0 +1,31 @@
+Command: node scripts/e2e-audit/targeted.generated.mjs
+Started: 2026-12-20T08:33:19.703Z
+Failed DASH19-01
+Failed DASH19-02
+Failed DASH19-03
+Passed DASH19-04
+Passed DASH19-05
+Passed DASH19-06
+Failed DASH19-07
+Failed DASH19-08
+Failed DASH19-09
+Failed DASH19-10
+Failed DASH19-11
+Passed DASH19-12
+Passed DASH19-13
+Failed DASH19-14
+Failed DASH19-15
+Passed DASH19-16
+Failed DASH19-17
+Failed DASH19-18
+Failed DASH19-19
+Failed APT-DURATION
+Failed APT-CONVERT
+Passed NAV-HISTORY
+Failed NAV-PENDING
+Failed OLD-QUANTITY
+Failed OLD-LANGUAGE
+Failed OLD-INVOICE-SEARCH
+Failed OLD-ROLE
+
+Exit code: 0

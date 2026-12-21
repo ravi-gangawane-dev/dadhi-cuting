@@ -1,0 +1,2501 @@
+[
+  {
+    "path": "/auth/login",
+    "text": "DADHICUTING\nMenu\n\nBusiness overview · Sunday, 20 December · Test Salon\n\nGood afternoon, Test\n\nHere's the complete picture of your salon today.\n\nToday\nYesterday\n7 Days\nThis Month\nNew Appointment\nAdd Customer\nAdd Service\nRecord Payment\nAdd Expense\nView Reports\n\nToday's revenue\n\n₹601\n\nRecorded today\n\nToday's customers\n\n2\n\nVisits today\n\nToday's transactions\n\n3\n\nServices completed\n\nNet income\n\n₹581\n\nAfter expenses\n\nTotal employees\n\n1\n\nActive staff\n\nTotal services\n\n2\n\nActive services\n\nTotal customers\n\n1\n\nIn your salon\n\nToday's expenses\n\n₹20\n\nRecorded today\n\nPending payments\n\n₹350\n\nNot yet collected\n\nToday's collections\n\n2 transactions · ₹250 collected\n\n₹350 pending\n₹50\n\nCash collection · 20%\n\n1 transaction\n\n₹100\n\nUPI collection · 40%\n\n0 transactions\n\n₹100\n\nCard collection · 40%\n\n0 transactions\n\nRevenue overview\n\nThis week · 2 days\n\nLast 7 days\n₹601\ntotal revenue\nSun\nSun\nBest day Sunday · ₹400\nAverage/day ₹300\nView full report →\nToday's appointments\n\n1 booked · 1 pending\n\nView all →\n09:00\ntoday\nQR\nQA Repeat Customer\n\nQA Haircut · QA Stylist\n\nPending\nAppointment book\nView and book slots\nOpen\nService popularity\n\nShare of bookings today\n\n3\nbookings\nQA Haircut\n2 bookings\n67%\nQA Care\n1 bookings\n33%\nEmployee performance\n\nSales today · 1 staff\n\nView all staff →\nQS\nQA Stylist\n\nstylist · 3 jobs\n\n₹601\nRecent transactions\n\nLatest payments · Today\n\nView all →\nTIME\tCUSTOMER\tSERVICE\tMETHOD\tSTATUS\tAMOUNT\n02:03 pm\tQA Repeat Customer\nQA Stylist\n\tQA Haircut\tCash\tPartial\t₹201\n02:03 pm\tQA Repeat Customer\nQA Stylist\n\tQA Haircut + QA Care\tSplit\tPartial\t₹400\nUpcoming appointments\n\nNext 2 days · 2 bookings\n\n20\nDEC\nQA Repeat Customer\n\nQA Haircut\n\n09:00 · QA Stylist\n\nQR\n21\nDEC\nQA Repeat Customer\n\nQA Haircut\n\n15:00 · QA Stylist\n\nQR\nSchedule appointment\nHome\nPOS\nClients\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Business overview · Sunday, 20 December · Test Salon",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(247, 243, 236)",
+        "size": "12px",
+        "weight": "600"
+      },
+      {
+        "text": "Here's the complete picture of your salon today.",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(247, 243, 236)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Today",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(47, 36, 28)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Yesterday",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "7 Days",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "This Month",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "New Appointment",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(122, 74, 43)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Add Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Add Service",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Record Payment",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Add Expense",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "View Reports",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Today's revenue",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹601",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "Recorded today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Today's customers",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "2",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "Visits today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Today's transactions",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "3",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "Services completed",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Net income",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹581",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "After expenses",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Total employees",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "1",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Active staff",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Total services",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "2",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Active services",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Total customers",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "1",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "In your salon",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Today's expenses",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹20",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Recorded today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Pending payments",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹350",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Not yet collected",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "2 transactions · ₹250 collected",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹50",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "14.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Cash collection · 20%",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "1 transaction",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹100",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "14.5px",
+        "weight": "700"
+      },
+      {
+        "text": "UPI collection · 40%",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "0 transactions",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹100",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "14.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Card collection · 40%",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "0 transactions",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "This week · 2 days",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹601",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "28px",
+        "weight": "700"
+      },
+      {
+        "text": "Sunday",
+        "color": "rgb(59, 46, 36)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "700"
+      },
+      {
+        "text": "₹300",
+        "color": "rgb(59, 46, 36)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "700"
+      },
+      {
+        "text": "View full report →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "1 booked · 1 pending",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "View all →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "09:00",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut · QA Stylist",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Appointment book\nView and book slots\nOpen",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(251, 246, 238)",
+        "size": "12.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Appointment book",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(251, 246, 238)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "Share of bookings today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "3",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "20px",
+        "weight": "700"
+      },
+      {
+        "text": "67%",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "33%",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "Sales today · 1 staff",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "View all staff →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Stylist",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "stylist · 3 jobs",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹601",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Latest payments · Today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "View all →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "₹201",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "₹400",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "Next 2 days · 2 bookings",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "20",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(243, 235, 224)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "09:00 · QA Stylist",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "21",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(243, 235, 224)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "15:00 · QA Stylist",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Schedule appointment",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "More",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      }
+    ]
+  },
+  {
+    "path": "/dashboard",
+    "text": "DADHICUTING\nMenu\n\nBusiness overview · Sunday, 20 December · Test Salon\n\nGood afternoon, Test\n\nHere's the complete picture of your salon today.\n\nToday\nYesterday\n7 Days\nThis Month\nNew Appointment\nAdd Customer\nAdd Service\nRecord Payment\nAdd Expense\nView Reports\n\nToday's revenue\n\n₹601\n\nRecorded today\n\nToday's customers\n\n2\n\nVisits today\n\nToday's transactions\n\n3\n\nServices completed\n\nNet income\n\n₹581\n\nAfter expenses\n\nTotal employees\n\n1\n\nActive staff\n\nTotal services\n\n2\n\nActive services\n\nTotal customers\n\n1\n\nIn your salon\n\nToday's expenses\n\n₹20\n\nRecorded today\n\nPending payments\n\n₹350\n\nNot yet collected\n\nToday's collections\n\n2 transactions · ₹250 collected\n\n₹350 pending\n₹50\n\nCash collection · 20%\n\n1 transaction\n\n₹100\n\nUPI collection · 40%\n\n0 transactions\n\n₹100\n\nCard collection · 40%\n\n0 transactions\n\nRevenue overview\n\nThis week · 2 days\n\nLast 7 days\n₹601\ntotal revenue\nSun\nSun\nBest day Sunday · ₹400\nAverage/day ₹300\nView full report →\nToday's appointments\n\n1 booked · 1 pending\n\nView all →\n09:00\ntoday\nQR\nQA Repeat Customer\n\nQA Haircut · QA Stylist\n\nPending\nAppointment book\nView and book slots\nOpen\nService popularity\n\nShare of bookings today\n\n3\nbookings\nQA Haircut\n2 bookings\n67%\nQA Care\n1 bookings\n33%\nEmployee performance\n\nSales today · 1 staff\n\nView all staff →\nQS\nQA Stylist\n\nstylist · 3 jobs\n\n₹601\nRecent transactions\n\nLatest payments · Today\n\nView all →\nTIME\tCUSTOMER\tSERVICE\tMETHOD\tSTATUS\tAMOUNT\n02:03 pm\tQA Repeat Customer\nQA Stylist\n\tQA Haircut\tCash\tPartial\t₹201\n02:03 pm\tQA Repeat Customer\nQA Stylist\n\tQA Haircut + QA Care\tSplit\tPartial\t₹400\nUpcoming appointments\n\nNext 2 days · 2 bookings\n\n20\nDEC\nQA Repeat Customer\n\nQA Haircut\n\n09:00 · QA Stylist\n\nQR\n21\nDEC\nQA Repeat Customer\n\nQA Haircut\n\n15:00 · QA Stylist\n\nQR\nSchedule appointment\nHome\nPOS\nClients\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Business overview · Sunday, 20 December · Test Salon",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(247, 243, 236)",
+        "size": "12px",
+        "weight": "600"
+      },
+      {
+        "text": "Here's the complete picture of your salon today.",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(247, 243, 236)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Today",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(47, 36, 28)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Yesterday",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "7 Days",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "This Month",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "New Appointment",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(122, 74, 43)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Add Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Add Service",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Record Payment",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Add Expense",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "View Reports",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Today's revenue",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹601",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "Recorded today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Today's customers",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "2",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "Visits today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Today's transactions",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "3",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "Services completed",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Net income",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹581",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "24px",
+        "weight": "700"
+      },
+      {
+        "text": "After expenses",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Total employees",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "1",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Active staff",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Total services",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "2",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Active services",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Total customers",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "1",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "In your salon",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Today's expenses",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹20",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Recorded today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Pending payments",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "600"
+      },
+      {
+        "text": "₹350",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "19px",
+        "weight": "700"
+      },
+      {
+        "text": "Not yet collected",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "2 transactions · ₹250 collected",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹50",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "14.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Cash collection · 20%",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "1 transaction",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹100",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "14.5px",
+        "weight": "700"
+      },
+      {
+        "text": "UPI collection · 40%",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "0 transactions",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹100",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "14.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Card collection · 40%",
+        "color": "rgb(92, 80, 69)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "0 transactions",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "This week · 2 days",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹601",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "28px",
+        "weight": "700"
+      },
+      {
+        "text": "Sunday",
+        "color": "rgb(59, 46, 36)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "700"
+      },
+      {
+        "text": "₹300",
+        "color": "rgb(59, 46, 36)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "700"
+      },
+      {
+        "text": "View full report →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "1 booked · 1 pending",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "View all →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "09:00",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut · QA Stylist",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Appointment book\nView and book slots\nOpen",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(251, 246, 238)",
+        "size": "12.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Appointment book",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(251, 246, 238)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "Share of bookings today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "3",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "20px",
+        "weight": "700"
+      },
+      {
+        "text": "67%",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "33%",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "Sales today · 1 staff",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "View all staff →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Stylist",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "stylist · 3 jobs",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "₹601",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Latest payments · Today",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "View all →",
+        "color": "rgb(138, 90, 60)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "₹201",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "₹400",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12px",
+        "weight": "700"
+      },
+      {
+        "text": "Next 2 days · 2 bookings",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "20",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(243, 235, 224)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "09:00 · QA Stylist",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "21",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(243, 235, 224)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "15:00 · QA Stylist",
+        "color": "rgb(138, 127, 114)",
+        "background": "rgb(255, 253, 249)",
+        "size": "11.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Schedule appointment",
+        "color": "rgb(43, 33, 24)",
+        "background": "rgb(255, 253, 249)",
+        "size": "12.5px",
+        "weight": "700"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "More",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      }
+    ]
+  },
+  {
+    "path": "/settings/salon",
+    "text": "DADHICUTING\nMenu\nBack\nSalon Profile\n\nManage your salon information and how it appears to customers\n\nSalon Logo\nTS\nTest Salon\nChange Logo\n\nRecommended size: 200x200px\n(PNG, JPG)\n\nSalon Name\n*\n\n10 / 100\n\nSalon Description\n\n0 / 500\n\nBusiness Address\n*\nContact Number\n*\nEmail Address\n*\nBusiness Opening Hours\n09:00 AM - 09:00 PM\n08:00 AM - 08:00 PM\n09:00 AM - 08:00 PM\n10:00 AM - 09:00 PM\n10:00 AM - 10:00 PM\n11:00 AM - 10:00 PM\nWeekly Holidays\nSelect weekly holidays\nBusiness Information Editing\n\nAllow customers to view and edit business information\n\nSave Profile\nSalon Profile Preview\nTS\nTest Salon\nTest Salon\nPune\n+91 9876543210\nowner@example.test\n09:00 AM - 09:00 PM\nClosed on\nNone\nVisit Salon Page\nHome\nPOS\nClients\nMore",
+    "inputs": [
+      {
+        "name": "",
+        "label": "Change salon logo"
+      },
+      {
+        "name": "",
+        "label": "Salon Name\n*"
+      },
+      {
+        "name": "",
+        "label": "Salon Description"
+      },
+      {
+        "name": "",
+        "label": "Business Address\n*"
+      },
+      {
+        "name": "",
+        "label": "Contact Number\n*"
+      },
+      {
+        "name": "",
+        "label": "Email Address\n*"
+      },
+      {
+        "name": "",
+        "label": "Business opening hours"
+      },
+      {
+        "name": "",
+        "label": "Business Information Editing"
+      }
+    ],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Back",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Manage your salon information and how it appears to customers",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Change Logo",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "Recommended size: 200x200px\n(PNG, JPG)",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "12px",
+        "weight": "400"
+      },
+      {
+        "text": "Salon Name\n*",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "10 / 100",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "12px",
+        "weight": "400"
+      },
+      {
+        "text": "Salon Description",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "0 / 500",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "12px",
+        "weight": "400"
+      },
+      {
+        "text": "Business Address\n*",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Contact Number\n*",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Email Address\n*",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Business Opening Hours",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Business Information Editing",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Allow customers to view and edit business information",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "12px",
+        "weight": "400"
+      },
+      {
+        "text": "Save Profile",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "None",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "12.5px",
+        "weight": "600"
+      },
+      {
+        "text": "Visit Salon Page",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "More",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      }
+    ]
+  },
+  {
+    "path": "/customers",
+    "text": "DADHICUTING\nMenu\nBack\n\nCUSTOMER MANAGEMENT\n\nCustomer directory\nमराठी\n Include archived customers\nQR\nQA Repeat Customer\nLast visit 20/12/2026 • 2 visits\nEdit customer\nArchive\nPrevious\n1 customers · Page 1\nNext\n+ Add Customer\nHome\nPOS\nClients\nMore",
+    "inputs": [
+      {
+        "name": "",
+        "label": "Name or mobile number"
+      },
+      {
+        "name": "",
+        "label": " Include archived customers"
+      }
+    ],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Back",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "CUSTOMER MANAGEMENT",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "मराठी",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(246, 244, 240)",
+        "size": "12px",
+        "weight": "600"
+      },
+      {
+        "text": " Include archived customers",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "QR\nQA Repeat Customer\nLast visit 20/12/2026 • 2 visits",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Edit customer",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(246, 244, 240)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Archive",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(246, 244, 240)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Previous",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Next",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "+ Add Customer",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "15px",
+        "weight": "700"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "More",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      }
+    ]
+  },
+  {
+    "path": "/appointments",
+    "text": "DADHICUTING\nMenu\nBack\n\nAPPOINTMENTS\n\nAppointments\nमराठी\nAll\nToday\nUpcoming\nCompleted\nSalon schedule\n09:00\nQ\nQA Repeat Customer\n\nQA Haircut\n\n2026-12-20 · Booked\n\nDone\nCancel\nEdit\nDelete\n15:00\nQ\nQA Repeat Customer\n\nQA Haircut\n\n2026-12-21 · Booked\n\nDone\nCancel\nEdit\nDelete\n+ New Appointment\nHome\nPOS\nClients\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Back",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "APPOINTMENTS",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "मराठी",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(246, 244, 240)",
+        "size": "12px",
+        "weight": "600"
+      },
+      {
+        "text": "All",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "Today",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(241, 239, 234)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Upcoming",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(241, 239, 234)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Completed",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(241, 239, 234)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "09:00",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "2026-12-20 · Booked",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Done",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Cancel",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Edit",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Delete",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "15:00",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "QA Haircut",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "2026-12-21 · Booked",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Done",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Cancel",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Edit",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Delete",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "+ New Appointment",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "15px",
+        "weight": "700"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "More",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      }
+    ]
+  },
+  {
+    "path": "/payments",
+    "text": "DADHICUTING\nMenu\nBack\n\nPAYMENT MANAGEMENT\n\nPayment overview\nमराठी\nALL\nCASH\nUPI\nPENDING\n\nCollected today\n\n₹250.35\n\nRecent payments\nView all\nQ\nQA Repeat Customer\n\nCASH · 02:03 pm\n\n₹50.25\n\npaid\n\nView receiptReverse receipt\nQ\nQA Repeat Customer\n\nUPI · 02:03 pm\n\n₹100.1\n\npaid\n\nView receiptReverse receipt\nQ\nQA Repeat Customer\n\nCARD · 02:03 pm\n\n₹100\n\npaid\n\nView receiptReverse receipt\nQ\nQA Repeat Customer\n\nPENDING · 02:03 pm\n\n₹150.25\n\npending\n\nView receiptVoid invoice\nQ\nQA Repeat Customer\n\nPENDING · 02:03 pm\n\n₹200.15\n\npending\n\nView receiptVoid invoice\n+ Collect Payment\nHome\nPOS\nClients\nMore",
+    "inputs": [
+      {
+        "name": "",
+        "label": "Search transactions"
+      }
+    ],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Back",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "PAYMENT MANAGEMENT",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "मराठी",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(246, 244, 240)",
+        "size": "12px",
+        "weight": "600"
+      },
+      {
+        "text": "ALL",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "CASH",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(241, 239, 234)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "UPI",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(241, 239, 234)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "PENDING",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(241, 239, 234)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Collected today",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "₹250.35",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      },
+      {
+        "text": "View all",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(246, 244, 240)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Q\nQA Repeat Customer\n\nCASH · 02:03 pm\n\n₹50.25\n\npaid",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "CASH · 02:03 pm",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "₹50.25",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "paid",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "View receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Reverse receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Q\nQA Repeat Customer\n\nUPI · 02:03 pm\n\n₹100.1\n\npaid",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "UPI · 02:03 pm",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "₹100.1",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "paid",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "View receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Reverse receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Q\nQA Repeat Customer\n\nCARD · 02:03 pm\n\n₹100\n\npaid",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "CARD · 02:03 pm",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "₹100",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "paid",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "View receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Reverse receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Q\nQA Repeat Customer\n\nPENDING · 02:03 pm\n\n₹150.25\n\npending",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "PENDING · 02:03 pm",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "₹150.25",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "pending",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "View receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Void invoice",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Q\nQA Repeat Customer\n\nPENDING · 02:03 pm\n\n₹200.15\n\npending",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "QA Repeat Customer",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "PENDING · 02:03 pm",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "₹200.15",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "pending",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "View receipt",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "Void invoice",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "700"
+      },
+      {
+        "text": "+ Collect Payment",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(197, 160, 89)",
+        "size": "15px",
+        "weight": "700"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "More",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      }
+    ]
+  },
+  {
+    "path": "/settings",
+    "text": "DADHICUTING\nMenu\nBack\n\nSETTINGS\n\nGeneral settings\nमराठी\nSalon Profile\nTeam & Permissions\nServices & Pricing\nPayments\nLanguage\nNotifications\nReports & Analytics\nDaily Closing\nLanguage: English\nDate format\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD\nUpdate date format\nSalon timezone\nUpdate timezone\nReceipt preferences\nYour account & mobile verification\nLog out\n\nDadhiCutting · 1.0.0\n\nHome\nPOS\nClients\nMore",
+    "inputs": [
+      {
+        "name": "dateFormat",
+        "label": "Date format\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD"
+      },
+      {
+        "name": "timezone",
+        "label": "Salon timezone"
+      }
+    ],
+    "unnamedButtons": 0,
+    "headingCount": 1,
+    "language": "en",
+    "colors": [
+      {
+        "text": "DADHICUTING",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(24, 25, 22)",
+        "size": "21px",
+        "weight": "800"
+      },
+      {
+        "text": "Menu",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(24, 25, 22)",
+        "size": "16px",
+        "weight": "500"
+      },
+      {
+        "text": "Back",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "SETTINGS",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "मराठी",
+        "color": "rgb(197, 160, 89)",
+        "background": "rgb(246, 244, 240)",
+        "size": "12px",
+        "weight": "600"
+      },
+      {
+        "text": "Salon Profile",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Salon Profile",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Team & Permissions",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Team & Permissions",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Services & Pricing",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Services & Pricing",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Payments",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Payments",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Language",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Language",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Notifications",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Notifications",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Reports & Analytics",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Reports & Analytics",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Daily Closing",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Daily Closing",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Language: English",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "400"
+      },
+      {
+        "text": "Language: English",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "16px",
+        "weight": "700"
+      },
+      {
+        "text": "Date format\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Update date format",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "15px",
+        "weight": "700"
+      },
+      {
+        "text": "Salon timezone",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Update timezone",
+        "color": "rgb(23, 23, 23)",
+        "background": "rgb(255, 255, 255)",
+        "size": "15px",
+        "weight": "700"
+      },
+      {
+        "text": "Log out",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(179, 38, 30)",
+        "size": "15px",
+        "weight": "700"
+      },
+      {
+        "text": "DadhiCutting · 1.0.0",
+        "color": "rgb(102, 99, 94)",
+        "background": "rgb(246, 244, 240)",
+        "size": "13px",
+        "weight": "400"
+      },
+      {
+        "text": "Home",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "POS",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "Clients",
+        "color": "rgb(24, 25, 22)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "600"
+      },
+      {
+        "text": "More",
+        "color": "rgb(122, 90, 32)",
+        "background": "rgb(255, 255, 255)",
+        "size": "13px",
+        "weight": "700"
+      }
+    ]
+  }
+]

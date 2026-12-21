@@ -1,3 +1,424 @@
 :host {
   display: block;
+  --li-black: #171717;
+  --li-gold: #c5a059;
+  --li-bg: #f6f5f2;
+  --li-white: #ffffff;
+  --li-muted: #66635e;
+  --li-border: #e7e3db;
+}
+
+.login-page {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--li-bg);
+}
+
+.login-panel {
+  min-height: 0;
+}
+
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--li-black);
+  color: var(--li-white);
+}
+
+.login-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(197, 160, 89, 0.16), transparent 32%),
+    linear-gradient(145deg, #1d1d1b 0%, #171717 58%, #101010 100%);
+  pointer-events: none;
+}
+
+.login-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px 24px;
+}
+
+.login-hero-orbit {
+  position: absolute;
+  right: -110px;
+  bottom: -140px;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(197, 160, 89, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-hero-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 42px;
+  border: 1px solid rgba(197, 160, 89, 0.12);
+  border-radius: 50%;
+}
+
+:host ::ng-deep .dc-login-hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--li-gold) !important;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 432px;
+  padding: 28px;
+  background: var(--li-white);
+  border: 1px solid var(--li-border);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(23, 23, 23, 0.08);
+  gap: 18px;
+}
+
+.login-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:host ::ng-deep .dc-login-logo {
+  color: #8a6a2f !important;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.login-card-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #fbf7f0;
+  border: 1px solid #efe6d2;
+  color: #8a6a2f;
+}
+
+:host ::ng-deep .dc-login-card h1 {
+  color: var(--li-black);
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+
+:host ::ng-deep .dc-login-card .dc-muted {
+  color: var(--li-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.login-form {
+  gap: 14px;
+}
+
+:host ::ng-deep .login-field input {
+  height: 50px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--li-border);
+  border-radius: 10px;
+  background: var(--li-white);
+  color: var(--li-black);
+  font-size: 14px;
+}
+
+:host ::ng-deep .login-field input::placeholder {
+  color: #9a968e;
+}
+
+:host ::ng-deep .login-field input:focus {
+  border-color: var(--li-gold);
+  box-shadow: 0 0 0 1px var(--li-gold);
+}
+
+.login-submit {
+  min-height: 50px;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--li-gold);
+  border-color: var(--li-gold);
+  border-radius: 10px;
+  color: var(--li-black);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: #b8934c;
+  border-color: #b8934c;
+}
+
+.login-links {
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+:host ::ng-deep .login-text-button {
+  color: #8a6a2f !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:host ::ng-deep .login-text-button:hover {
+  color: var(--li-black) !important;
+}
+
+:host ::ng-deep .dc-login-copyright {
+  color: #85817a;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.login-modal {
+  gap: 16px;
+}
+
+.login-modal-copy {
+  margin: 0;
+  color: var(--li-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:host ::ng-deep .login-modal input {
+  height: 50px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--li-border);
+  border-radius: 10px;
+  background: var(--li-white);
+  color: var(--li-black);
+  font-size: 14px;
+}
+
+:host ::ng-deep .login-modal input:focus {
+  border-color: var(--li-gold);
+  box-shadow: 0 0 0 1px var(--li-gold);
+}
+
+:host ::ng-deep .login-otp-input {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+.login-modal-primary {
+  min-height: 50px;
+  background: var(--li-gold);
+  border-color: var(--li-gold);
+  border-radius: 10px;
+  color: var(--li-black);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-modal-primary:hover:not(:disabled) {
+  background: #b8934c;
+}
+
+:host ::ng-deep .login-modal-alt {
+  align-self: center;
+  color: #8a6a2f !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reset-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reset-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reset-step-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--li-border);
+}
+
+.reset-step-label {
+  color: #9a968e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reset-step.is-active .reset-step-track,
+.reset-step.is-done .reset-step-track {
+  background: var(--li-gold);
+}
+
+.reset-step.is-active .reset-step-label,
+.reset-step.is-done .reset-step-label {
+  color: #8a6a2f;
+}
+
+.reset-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reset-intro-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #efe6d2;
+  border-radius: 10px;
+  background: #fbf7f0;
+  color: #8a6a2f;
+}
+
+.reset-title {
+  margin: 0 0 4px;
+  color: var(--li-black);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.reset-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--li-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reset-label-row app-icon {
+  color: #8a6a2f;
+}
+
+.reset-helper {
+  margin: -8px 0 0;
+  color: #8b8780;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.reset-secondary-row {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  :host ::ng-deep .dc-login-hero h2 {
+    margin-bottom: 22px;
+    font-size: 46px;
+    line-height: 1.18;
+  }
+
+  :host ::ng-deep .dc-login-hero h2 .gold {
+    color: var(--li-gold);
+  }
+
+  :host ::ng-deep .dc-login-hero-tagline {
+    color: #d8d5cf;
+    font-size: 17px;
+  }
+
+  :host ::ng-deep .dc-login-hero-caption {
+    color: var(--li-gold);
+  }
+}
+
+@media (min-width: 1024px) {
+  .login-hero-content {
+    padding: 0;
+  }
+
+  :host ::ng-deep .dc-login-hero h2 {
+    font-size: 52px;
+  }
+
+  .login-card {
+    padding: 34px 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :host ::ng-deep .dc-login-hero h2 {
+    font-size: 58px;
+  }
+}
+
+/* Keep login and the reset dialog inside short viewport heights. */
+@media (max-height: 720px) {
+  .login-card {
+    gap: 12px;
+    padding: 20px;
+  }
+
+  :host ::ng-deep .dc-login-card h1 {
+    font-size: 26px;
+  }
+
+  .login-form {
+    gap: 10px;
+  }
+
+  :host ::ng-deep .login-field input {
+    height: 46px;
+    min-height: 46px;
+  }
+
+  .login-submit {
+    min-height: 46px;
+  }
+
+  .dc-login-copyright {
+    display: none;
+  }
+}
+
+@media (max-height: 720px) {
+  .login-modal {
+    gap: 12px;
+  }
+
+  .reset-intro-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .login-modal-copy {
+    font-size: 12px;
+  }
+
+  :host ::ng-deep .login-modal input {
+    height: 46px;
+    min-height: 46px;
+  }
+
+  .login-modal-primary {
+    min-height: 46px;
+  }
+
+  .reset-helper {
+    margin: -6px 0 0;
+  }
 }

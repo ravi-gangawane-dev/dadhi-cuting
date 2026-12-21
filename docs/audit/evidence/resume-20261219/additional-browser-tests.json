@@ -1,0 +1,105 @@
+[
+  {
+    "id": "UI-LANGUAGE",
+    "requirements": [
+      "SET-003",
+      "SET-009"
+    ],
+    "name": "Language preference survives reload and translates dashboard",
+    "status": "Failed",
+    "actual": "Language resets to salon default on reload\n\n0 !== 1\n",
+    "started": "2026-12-19T18:05:07.001Z",
+    "durationMs": 1486
+  },
+  {
+    "id": "UI-LANGUAGE-LINK",
+    "requirements": [
+      "SET-007"
+    ],
+    "name": "Language shortcut opens language controls",
+    "status": "Failed",
+    "actual": "Language shortcut routes to Salon Profile\n+ actual - expected\n\n+ '/settings/salon'\n- '/settings'\n            ^\n",
+    "started": "2026-12-19T18:05:08.490Z",
+    "durationMs": 998
+  },
+  {
+    "id": "UI-QUANTITY",
+    "requirements": [
+      "POS-007",
+      "BILL-005"
+    ],
+    "name": "POS supports service quantities",
+    "status": "Failed",
+    "actual": "No quantity control; each selected service has quantity 1",
+    "started": "2026-12-19T18:05:09.493Z",
+    "durationMs": 827
+  },
+  {
+    "id": "UI-POS-CUSTOMER",
+    "requirements": [
+      "POS-003"
+    ],
+    "name": "POS offers creation of a new customer",
+    "status": "Failed",
+    "actual": "Customer selector only offers existing customers and walk-in",
+    "started": "2026-12-19T18:05:10.326Z",
+    "durationMs": 820
+  },
+  {
+    "id": "UI-EMP-PAGING",
+    "requirements": [
+      "EMP-010"
+    ],
+    "name": "Employee list has pagination",
+    "status": "Failed",
+    "actual": "No employee pagination controls",
+    "started": "2026-12-19T18:05:11.152Z",
+    "durationMs": 740
+  },
+  {
+    "id": "UI-EXP-SEARCH",
+    "requirements": [
+      "EXP-011"
+    ],
+    "name": "Expenses support text search",
+    "status": "Failed",
+    "actual": "Expense page has date/category filters but no text search",
+    "started": "2026-12-19T18:05:11.898Z",
+    "durationMs": 770
+  },
+  {
+    "id": "UI-ROLE-CAPABILITY",
+    "requirements": [
+      "ROLE-006",
+      "ROLE-007",
+      "ROLE-008"
+    ],
+    "name": "Granted employee can open POS",
+    "status": "Failed",
+    "actual": "Employee capability ignored by role guard\n+ actual - expected\n\n+ '/dashboard'\n- '/services/new'\n",
+    "started": "2026-12-19T18:05:12.675Z",
+    "durationMs": 782
+  },
+  {
+    "id": "UI-INVOICE-SEARCH",
+    "requirements": [
+      "BILL-009"
+    ],
+    "name": "Search accepts invoice identifier",
+    "status": "Failed",
+    "actual": "Invoice UUID excluded from payment search fields",
+    "started": "2026-12-19T18:05:13.464Z",
+    "durationMs": 804
+  },
+  {
+    "id": "UI-REPORT-EXPORT",
+    "requirements": [
+      "REP-014"
+    ],
+    "name": "Report CSV download contains summary and payment sections",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:05:14.275Z",
+    "durationMs": 1301
+  }
+]

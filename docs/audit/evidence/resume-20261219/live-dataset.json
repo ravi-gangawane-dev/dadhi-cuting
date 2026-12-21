@@ -1,0 +1,12 @@
+{
+  "target": "Existing dedicated temporary test salon; no audit writes",
+  "counts": {
+    "employees": 0,
+    "customers": 0,
+    "services": 1,
+    "service_entries": 0,
+    "payments": 0,
+    "expenses": 0
+  },
+  "timezone": "Asia/Kolkata"
+}

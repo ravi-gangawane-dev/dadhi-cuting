@@ -1,0 +1,9 @@
+{
+  "id": "DB-EXTENDED-RETRY",
+  "command": "node scripts/e2e-audit/database-extended.generated.mjs",
+  "started": "2026-12-20T08:30:18.885Z",
+  "ended": "2026-12-20T08:30:25.823Z",
+  "durationMs": 6938,
+  "exitCode": 0,
+  "log": "evidence/DB-EXTENDED-RETRY.log"
+}

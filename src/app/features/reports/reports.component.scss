@@ -1,3 +1,396 @@
 :host {
   display: block;
+  background: #f7f3ec;
+  color: #2b2118;
+  min-height: 100%;
+}
+
+.rp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: none;
+  width: 100%;
+  padding: 18px 16px 40px;
+}
+
+.rp-card {
+  background: #fffdf9;
+  border: 1px solid #ece3d6;
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(43, 33, 24, 0.04);
+}
+
+.rp-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rp-dates {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c5045;
+}
+
+.rp-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #2b2118;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.rp-field input:focus {
+  outline: none;
+  border-color: #c39a6b;
+  box-shadow: 0 0 0 2px rgba(195, 154, 107, 0.25);
+}
+
+.rp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rp-chip {
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid #e6dccd;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: #5c5045;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rp-chip:hover {
+  border-color: #c39a6b;
+}
+
+.rp-chip.active {
+  background: #2f241c;
+  border-color: #2f241c;
+  color: #fff;
+}
+
+.rp-alert {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: #f3ebe0;
+  color: #6f4630;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rp-alert-error {
+  background: #f9e9e3;
+  color: #b4442f;
+}
+
+.rp-revenue {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rp-rev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.rp-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a7f72;
+}
+
+.rp-value {
+  display: block;
+  margin-top: 3px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #2b2118;
+}
+
+.rp-value.sm {
+  font-size: 22px;
+}
+
+.rp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3ebe0;
+  color: #6f4630;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.rp-pill.green {
+  background: #e6f2e7;
+  color: #2f7d4f;
+}
+
+.rp-pill.red {
+  background: #f9e9e3;
+  color: #b4442f;
+}
+
+.rp-heading {
+  margin: 6px 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #2b2118;
+}
+
+.rp-kpis {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.rp-kpi {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.rp-tile {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f3e7d8;
+  color: #7a4a2b;
+}
+
+.rp-list {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px;
+}
+
+.rp-item,
+.rp-emp {
+  padding: 13px 0;
+  border-top: 1px solid #f3ebe0;
+  min-width: 0;
+}
+
+.rp-item:first-child,
+.rp-emp:first-child {
+  border-top: 0;
+}
+
+.rp-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.rp-item strong,
+.rp-emp strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b2118;
+  word-break: break-word;
+}
+
+.rp-note {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #8a7f72;
+}
+
+.rp-empty {
+  padding: 14px 0;
+}
+
+.rp-money {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b2118;
+  white-space: nowrap;
+}
+
+.rp-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #f3ebe0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.rp-progress::-webkit-progress-bar {
+  background: #f3ebe0;
+  border-radius: 999px;
+}
+
+.rp-progress::-webkit-progress-value {
+  background: #8a5a3c;
+  border-radius: 999px;
+}
+
+.rp-progress::-moz-progress-bar {
+  background: #8a5a3c;
+  border-radius: 999px;
+}
+
+.rp-emp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rp-emp strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rp-emp-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.rp-flush {
+  padding: 0;
+}
+
+.rp-loss {
+  color: #b4442f;
+}
+
+.rp-collect {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #7a4a2b;
+  color: #fffdf9;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rp-collect:hover {
+  background: #6a3f24;
+}
+
+.rp-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3e7d8;
+  color: #6f4630;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rp-btn-primary {
+  border: 1px solid #7a4a2b;
+  background: #7a4a2b;
+  color: #fff;
+}
+
+.rp-btn-primary:hover:not(:disabled) {
+  background: #6a3f24;
+}
+
+.rp-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (min-width: 720px) {
+  .rp-page {
+    padding: 22px 24px 48px;
+  }
+  .rp-card {
+    padding: 18px;
+  }
+  .rp-list {
+    padding: 4px 18px;
+  }
+  .rp-kpis {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-page {
+    padding: 22px 32px 48px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .rp-dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rp-btn {
+    width: 100%;
+  }
 }

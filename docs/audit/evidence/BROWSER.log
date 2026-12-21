@@ -1,0 +1,41 @@
+Command: node scripts/audit/browser-fixture.generated.mjs
+Started: 2026-12-18T18:00:58.874Z
+PASS protected route redirects to login without a session
+VISUAL 01_Login checked at seven requested viewports
+PASS email/password login loads salon membership
+PASS session survives reload
+PASS create employee through existing dialog
+PASS create customer through existing dialog
+PASS create service through existing dialog
+PASS record service creates unpaid invoice and opens payment screen
+PASS partial cash receipt preserves remaining balance
+PASS remaining payment completes invoice
+PASS owner reverses a mis-keyed receipt with a reason
+PASS expense save updates dashboard totals
+PASS daily closing persists entered cash and displays reports
+PASS mobile layout stays within viewport
+PASS dashboard renders the last-7-days revenue trend
+VISUAL 02_Dashboard checked at seven requested viewports
+VISUAL 03_Add_Service checked at seven requested viewports
+VISUAL 04_Services___Pricing checked at seven requested viewports
+VISUAL 05_Employee_List checked at seven requested viewports
+VISUAL 06_Employee_Profile checked at seven requested viewports
+VISUAL 07_Customer_List checked at seven requested viewports
+VISUAL 08_Customer_Profile checked at seven requested viewports
+VISUAL 09_Payments checked at seven requested viewports
+VISUAL 10_Collect_Payment checked at seven requested viewports
+VISUAL 11_Expenses checked at seven requested viewports
+VISUAL 12_Add_Expense checked at seven requested viewports
+VISUAL 13_Daily_Closing checked at seven requested viewports
+VISUAL 14_Reports___Insights checked at seven requested viewports
+VISUAL 15_Notifications checked at seven requested viewports
+VISUAL 16_Settings checked at seven requested viewports
+VISUAL 17_Salon_Profile checked at seven requested viewports
+VISUAL 18_Appointments checked at seven requested viewports
+PASS notifications mark read through the existing API
+PASS appointment edit and delete use existing handlers
+PASS dialog keyboard navigation and Escape dismissal
+PASS logout returns to sign-in
+16 browser checks passed (API fixture; not hosted Supabase verification).
+
+Exit code: 0

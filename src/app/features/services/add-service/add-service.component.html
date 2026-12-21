@@ -1,79 +1,193 @@
-<app-header title="Add Service" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <label class="dc-field"
-    >Customer (optional)<button
-      type="button"
-      class="dc-card dc-row justify-between"
-      (click)="showCustomerModal.set(true)"
-    >
-      <span>{{ selectedCustomer().name }}</span
-      ><app-icon name="search" /></button
-  ></label>
-  <h2 class="dc-heading">Select employee</h2>
-  <div class="dc-chips">
-    @for (emp of activeEmployees(); track emp.id) {
-      <button
-        class="dc-chip"
-        [class.active]="selectedEmployeeId() === emp.id"
-        [attr.aria-pressed]="selectedEmployeeId() === emp.id"
-        (click)="chooseStaff(emp)"
-      >
-        {{ emp.name }}
-      </button>
-    } @empty {
-      <p class="dc-muted">Add an active employee before recording services.</p>
-    }
-  </div>
-  <h2 class="dc-heading">Select services</h2>
-  <input
-    class="dc-search"
-    aria-label="Search services"
-    placeholder="Search services"
-    [ngModel]="serviceQuery()"
-    (ngModelChange)="serviceQuery.set($event)"
-  />
-  <div class="dc-service-grid">
-    @for (service of activeServices(); track service.id) {
-      <button
-        class="dc-service-tile"
-        [class.selected]="isServiceSelected(service.id)"
-        [attr.aria-pressed]="isServiceSelected(service.id)"
-        (click)="toggleService(service)"
-      >
-        <app-icon name="scissors" [size]="26" /><strong>{{ service.name }}</strong
-        ><span>₹{{ service.price }}</span>
-      </button>
-    } @empty {
-      <p class="dc-muted">No active services.</p>
-    }
-  </div>
-  <label class="dc-field"
-    >Discount (₹)<input
-      type="number"
-      name="discount"
-      [ngModel]="discount()"
-      (ngModelChange)="discount.set($event)"
-      min="0"
-      step="0.01"
-  /></label>
-  <section class="dc-summary dc-row justify-between">
-    <div>
-      <p class="dc-muted">Estimated total</p>
-      <p class="dc-amount">₹{{ estimatedTotal().toLocaleString('en-IN') }}</p>
+<app-header
+  title="Add Service"
+  eyebrow="POS / Service Entry"
+  subtitle="Walk-in entry"
+  [showBack]="true"
+  backUrl="/dashboard"
+/>
+
+<div class="dc-content as-page">
+  <div class="as-layout">
+    <div class="as-main">
+      <section class="as-card" aria-labelledby="as-customer-heading">
+        <div class="as-section-head">
+          <div>
+            <p class="as-step">Step 01</p>
+            <h2 id="as-customer-heading" class="as-section-title">Customer</h2>
+            <p class="as-section-sub">Choose an existing client or continue as a walk-in guest.</p>
+          </div>
+        </div>
+
+        <button type="button" class="as-customer-select" (click)="showCustomerModal.set(true)">
+          <span class="as-customer-icon" aria-hidden="true">
+            <app-icon name="user" [size]="20" />
+          </span>
+          <span class="as-customer-copy">
+            <span class="as-select-label">Selected customer</span>
+            <strong>{{ selectedCustomer().name || 'Walk-in customer' }}</strong>
+            <span class="as-select-meta">{{ selectedCustomer().phone || 'Anonymous guest' }}</span>
+          </span>
+          <span class="as-select-action" aria-hidden="true">
+            <app-icon name="chevron-right" [size]="18" />
+          </span>
+        </button>
+      </section>
+
+      <section class="as-card" aria-labelledby="as-employee-heading">
+        <div class="as-section-head">
+          <div>
+            <p class="as-step">Step 02</p>
+            <h2 id="as-employee-heading" class="as-section-title">Select employee</h2>
+            <p class="as-section-sub">Choose the team member performing the service.</p>
+          </div>
+        </div>
+
+        <div class="as-employee-list">
+          @for (emp of activeEmployees(); track emp.id) {
+            <button
+              type="button"
+              class="as-employee-chip"
+              [class.selected]="selectedEmployeeId() === emp.id"
+              [attr.aria-pressed]="selectedEmployeeId() === emp.id"
+              (click)="chooseStaff(emp)"
+            >
+              <span class="as-employee-avatar">{{ emp.initials || emp.name.slice(0, 2).toUpperCase() }}</span>
+              <span class="as-employee-copy">
+                <strong>{{ emp.name || 'Employee' }}</strong>
+                <small>{{ emp.roleDisplay || 'barber' }}</small>
+              </span>
+              @if (selectedEmployeeId() === emp.id) {
+                <span class="as-chip-check" aria-hidden="true"><app-icon name="check" [size]="14" /></span>
+              }
+            </button>
+          } @empty {
+            <p class="as-empty-text">Add an active employee before recording services.</p>
+          }
+        </div>
+      </section>
+
+      <section class="as-card" aria-labelledby="as-services-heading">
+        <div class="as-section-head">
+          <div>
+            <p class="as-step">Step 03</p>
+            <h2 id="as-services-heading" class="as-section-title">Select services</h2>
+            <p class="as-section-sub">Tap one or more services to add them to this bill.</p>
+          </div>
+        </div>
+
+        <div class="as-search-wrap">
+          <span class="as-search-icon" aria-hidden="true">
+            <app-icon name="search" [size]="18" />
+          </span>
+          <input
+            class="dc-search as-search"
+            aria-label="Search services"
+            placeholder="Search services"
+            [ngModel]="serviceQuery()"
+            (ngModelChange)="serviceQuery.set($event)"
+          />
+        </div>
+
+        <div class="as-service-grid">
+          @for (service of activeServices(); track service.id) {
+            <button
+              type="button"
+              class="as-service-tile"
+              [class.selected]="isServiceSelected(service.id)"
+              [attr.aria-pressed]="isServiceSelected(service.id)"
+              (click)="toggleService(service)"
+            >
+              <span class="as-service-icon" aria-hidden="true">
+                <app-icon name="scissors" [size]="22" />
+              </span>
+              <span class="as-service-copy">
+                <strong>{{ service.name || 'Service' }}</strong>
+                <small>{{ service.category || 'General' }} · {{ service.durationMinutes }} min</small>
+              </span>
+              <span class="as-service-price">₹{{ service.price }}</span>
+              @if (isServiceSelected(service.id)) {
+                <span class="as-service-check" aria-hidden="true"><app-icon name="check" [size]="14" /></span>
+              }
+            </button>
+          } @empty {
+            <p class="as-empty-text">No active services.</p>
+          }
+        </div>
+      </section>
     </div>
-    <span>{{ selectedServices().length }} services</span>
-  </section>
-  <p class="dc-muted">
-    The bill is saved as unpaid. Collect full or partial payment in the next step.
-  </p>
-  <button
-    class="dc-button"
-    (click)="continueToPayment()"
-    [disabled]="!selectedServices().length || store.saving() || !selectedEmployeeId()"
-  >
-    {{ store.saving() ? 'Saving…' : i18n.t('continueToPayment') }}
-  </button>
+
+    <aside class="as-side" aria-label="Bill summary">
+      <section class="as-card as-summary-card">
+        <div class="as-summary-head">
+          <div class="as-summary-icon" aria-hidden="true">
+            <app-icon name="receipt" [size]="20" />
+          </div>
+          <div>
+            <p class="as-step">Summary</p>
+            <h2 class="as-section-title">Bill details</h2>
+          </div>
+        </div>
+
+        <div class="as-summary-detail">
+          <span class="as-summary-label">Customer</span>
+          <strong>{{ selectedCustomer().name || 'Walk-in customer' }}</strong>
+        </div>
+        <div class="as-summary-detail">
+          <span class="as-summary-label">Employee</span>
+          <strong>{{ selectedEmployee()?.name || 'Not selected' }}</strong>
+        </div>
+
+        <div class="as-summary-services">
+          <span class="as-summary-label">Services</span>
+          @if (selectedServices().length) {
+            <div class="as-selected-list">
+              @for (service of selectedServices(); track service.id) {
+                <div class="as-selected-row">
+                  <span>{{ service.name || 'Service' }}</span>
+                  <strong>₹{{ service.price }}</strong>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="as-empty-text">No services selected.</p>
+          }
+        </div>
+
+        <label class="dc-field as-discount">
+          Discount (₹)
+          <input
+            type="number"
+            name="discount"
+            [ngModel]="discount()"
+            (ngModelChange)="discount.set($event)"
+            min="0"
+            step="0.01"
+          />
+        </label>
+
+        <div class="as-total">
+          <span>Estimated total</span>
+          <strong>₹{{ estimatedTotal().toLocaleString('en-IN') }}</strong>
+        </div>
+
+        <button
+          type="button"
+          class="dc-button as-continue-btn"
+          (click)="continueToPayment()"
+          [disabled]="!selectedServices().length || store.saving() || !selectedEmployeeId()"
+        >
+          <span>{{ store.saving() ? 'Saving…' : i18n.t('continueToPayment') }}</span>
+          <app-icon name="arrow-right" [size]="16" />
+        </button>
+
+        <p class="as-note">
+          The bill is saved as unpaid. Collect full or partial payment in the next step.
+        </p>
+      </section>
+    </aside>
+  </div>
 </div>
+
 <!-- Staff Selector Modal -->
 <app-custom-dialog
   [isOpen]="showStaffModal()"
@@ -81,30 +195,21 @@
   subtitle="Assign the service to a stylist or barber"
   (closed)="showStaffModal.set(false)"
 >
-  <div class="flex flex-col gap-2">
+  <div class="as-modal-list">
     @for (emp of activeEmployees(); track emp.id) {
       <button
         type="button"
+        class="as-option"
+        [class.selected]="selectedEmployeeId() === emp.id"
         (click)="chooseStaff(emp)"
-        class="w-full p-3 rounded-xl border border-[var(--color-border)] flex items-center justify-between active:bg-[var(--color-background)] transition-colors text-left"
-        [class.bg-[var(--color-background)]]="selectedEmployeeId() === emp.id"
-        [class.border-[var(--color-accent)]]="selectedEmployeeId() === emp.id"
       >
-        <div class="flex items-center gap-3">
-          <div
-            class="w-9 h-9 rounded-full bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] font-bold text-xs flex items-center justify-center"
-          >
-            {{ emp.initials }}
-          </div>
-          <div>
-            <div class="text-sm font-bold text-[var(--color-text-primary)]">{{ emp.name }}</div>
-            <div class="text-xs text-[var(--color-text-secondary)]">
-              {{ emp.roleDisplay }} · {{ emp.servicesToday }} services today
-            </div>
-          </div>
-        </div>
+        <span class="as-option-avatar">{{ emp.initials || emp.name.slice(0, 2).toUpperCase() }}</span>
+        <span class="as-option-copy">
+          <strong>{{ emp.name || 'Employee' }}</strong>
+          <small>{{ emp.roleDisplay || 'barber' }} · {{ emp.servicesToday }} services today</small>
+        </span>
         @if (selectedEmployeeId() === emp.id) {
-          <span class="text-[var(--color-accent)]"><app-icon name="check" [size]="18" /></span>
+          <span class="as-option-check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
         }
       </button>
     }
@@ -118,28 +223,20 @@
   subtitle="Choose an existing client or walk-in guest"
   (closed)="showCustomerModal.set(false)"
 >
-  <div class="flex flex-col gap-2">
-    <!-- Walk-in option -->
+  <div class="as-modal-list">
     <button
       type="button"
+      class="as-option"
+      [class.selected]="selectedCustomerId() === 'cust_walkin'"
       (click)="chooseCustomer(null)"
-      class="w-full p-3 rounded-xl border border-[var(--color-border)] flex items-center justify-between active:bg-[var(--color-background)] transition-colors text-left"
-      [class.bg-[var(--color-background)]]="selectedCustomerId() === 'cust_walkin'"
-      [class.border-[var(--color-accent)]]="selectedCustomerId() === 'cust_walkin'"
     >
-      <div class="flex items-center gap-3">
-        <div
-          class="w-9 h-9 rounded-full bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] font-bold text-xs flex items-center justify-center"
-        >
-          W
-        </div>
-        <div>
-          <div class="text-sm font-bold text-[var(--color-text-primary)]">Walk-in customer</div>
-          <div class="text-xs text-[var(--color-text-secondary)]">Quick anonymous service</div>
-        </div>
-      </div>
+      <span class="as-option-avatar">W</span>
+      <span class="as-option-copy">
+        <strong>Walk-in customer</strong>
+        <small>Quick anonymous service</small>
+      </span>
       @if (selectedCustomerId() === 'cust_walkin') {
-        <span class="text-[var(--color-accent)]"><app-icon name="check" [size]="18" /></span>
+        <span class="as-option-check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
       }
     </button>
 
@@ -147,26 +244,17 @@
       @if (!cust.isWalkIn) {
         <button
           type="button"
+          class="as-option"
+          [class.selected]="selectedCustomerId() === cust.id"
           (click)="chooseCustomer(cust)"
-          class="w-full p-3 rounded-xl border border-[var(--color-border)] flex items-center justify-between active:bg-[var(--color-background)] transition-colors text-left"
-          [class.bg-[var(--color-background)]]="selectedCustomerId() === cust.id"
-          [class.border-[var(--color-accent)]]="selectedCustomerId() === cust.id"
         >
-          <div class="flex items-center gap-3">
-            <div
-              class="w-9 h-9 rounded-full bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] font-bold text-xs flex items-center justify-center"
-            >
-              {{ cust.initials }}
-            </div>
-            <div>
-              <div class="text-sm font-bold text-[var(--color-text-primary)]">{{ cust.name }}</div>
-              <div class="text-xs text-[var(--color-text-secondary)]">
-                {{ cust.phone }} · {{ cust.visitsCount }} visits
-              </div>
-            </div>
-          </div>
+          <span class="as-option-avatar">{{ cust.initials || (cust.name || 'C').slice(0, 2).toUpperCase() }}</span>
+          <span class="as-option-copy">
+            <strong>{{ cust.name || 'Customer' }}</strong>
+            <small>{{ cust.phone || 'No phone' }} · {{ cust.visitsCount }} visits</small>
+          </span>
           @if (selectedCustomerId() === cust.id) {
-            <span class="text-[var(--color-accent)]"><app-icon name="check" [size]="18" /></span>
+            <span class="as-option-check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
           }
         </button>
       }

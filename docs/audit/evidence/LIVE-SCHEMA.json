@@ -1,0 +1,3818 @@
+{
+  "columns": [
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "customer_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "employee_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "appointment_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "start_time",
+      "data_type": "time without time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "end_time",
+      "data_type": "time without time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "appointments"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "actor_user_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "action",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "entity_type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "entity_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "audit_logs"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "full_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "gender",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "customers"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "closing_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "opening_cash",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "cash_collected",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "cash_expenses",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "expected_cash",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "counted_cash",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "difference",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "gross_sales",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "expenses",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "services_count",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "closed_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "daily_closings"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "user_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "full_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "designation",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "avatar_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "commission_rate",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 5,
+      "numeric_scale": 2,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "employees"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expense_categories"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expense_categories"
+    },
+    {
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expense_categories"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "category_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "expense_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "payment_method",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "attachment_path",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "expenses"
+    },
+    {
+      "column_name": "key",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "label",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "lifecycle",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "platform_enabled",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "sort_order",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "feature_flags"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "recipient_user_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "title",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "message",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "read_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "notifications"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "service_entry_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "payment_method",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "confirmation",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "request_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "part",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "paid_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "payments"
+    },
+    {
+      "column_name": "user_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_admins"
+    },
+    {
+      "column_name": "granted_by",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_admins"
+    },
+    {
+      "column_name": "granted_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_admins"
+    },
+    {
+      "column_name": "note",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_admins"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "actor_user_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "action",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "entity_type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "entity_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "details",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "platform_audit_logs"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_feature_overrides"
+    },
+    {
+      "column_name": "flag_key",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_feature_overrides"
+    },
+    {
+      "column_name": "enabled",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_feature_overrides"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_members"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_members"
+    },
+    {
+      "column_name": "user_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_members"
+    },
+    {
+      "column_name": "role",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_members"
+    },
+    {
+      "column_name": "active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_members"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_members"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_permissions"
+    },
+    {
+      "column_name": "user_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_permissions"
+    },
+    {
+      "column_name": "permission",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_permissions"
+    },
+    {
+      "column_name": "granted",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_permissions"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_permissions"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salon_permissions"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "address",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "logo_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "opening_hours",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "timezone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "language",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "name_marathi",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "tagline",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "tagline_marathi",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "salons"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_categories"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_categories"
+    },
+    {
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_categories"
+    },
+    {
+      "column_name": "active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_categories"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "customer_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "employee_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "service_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "subtotal",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "discount_amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "total_amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "request_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "request_payload",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entries"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "service_entry_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "service_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "service_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "quantity",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "unit_price",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "line_total",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "service_entry_items"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "salon_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "category_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "price",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "table_name": "services"
+    },
+    {
+      "column_name": "duration_minutes",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "table_name": "services"
+    },
+    {
+      "column_name": "active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "services"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "user_profiles"
+    },
+    {
+      "column_name": "full_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "user_profiles"
+    },
+    {
+      "column_name": "avatar_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "user_profiles"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "user_profiles"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "user_profiles"
+    },
+    {
+      "column_name": "phone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "table_name": "user_profiles"
+    }
+  ],
+  "constraints": [
+    {
+      "definition": "FOREIGN KEY (granted_by) REFERENCES auth.users(id)",
+      "name": "platform_admins_granted_by_fkey",
+      "table_name": "platform_admins",
+      "type": "f"
+    },
+    {
+      "definition": "PRIMARY KEY (user_id)",
+      "name": "platform_admins_pkey",
+      "table_name": "platform_admins",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "name": "platform_admins_user_id_fkey",
+      "table_name": "platform_admins",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM action)) > 0))",
+      "name": "platform_audit_logs_action_check",
+      "table_name": "platform_audit_logs",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (actor_user_id) REFERENCES auth.users(id)",
+      "name": "platform_audit_logs_actor_user_id_fkey",
+      "table_name": "platform_audit_logs",
+      "type": "f"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "platform_audit_logs_pkey",
+      "table_name": "platform_audit_logs",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (flag_key) REFERENCES feature_flags(key) ON DELETE CASCADE",
+      "name": "salon_feature_overrides_flag_key_fkey",
+      "table_name": "salon_feature_overrides",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id) ON DELETE CASCADE",
+      "name": "salon_feature_overrides_salon_id_fkey",
+      "table_name": "salon_feature_overrides",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, flag_key)",
+      "name": "salon_feature_overrides_salon_id_flag_key_key",
+      "table_name": "salon_feature_overrides",
+      "type": "u"
+    },
+    {
+      "definition": "CHECK ((lifecycle = ANY (ARRAY['planned'::text, 'beta'::text, 'enabled'::text, 'disabled'::text, 'deprecated'::text])))",
+      "name": "feature_flags_lifecycle_check",
+      "table_name": "feature_flags",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (key)",
+      "name": "feature_flags_pkey",
+      "table_name": "feature_flags",
+      "type": "p"
+    },
+    {
+      "definition": "CHECK ((permission = ANY (ARRAY['record_services'::text, 'manage_customers'::text, 'manage_appointments'::text, 'manage_services'::text, 'manage_expenses'::text])))",
+      "name": "salon_permissions_permission_check",
+      "table_name": "salon_permissions",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id) ON DELETE CASCADE",
+      "name": "salon_permissions_salon_id_fkey",
+      "table_name": "salon_permissions",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, user_id, permission)",
+      "name": "salon_permissions_salon_id_user_id_permission_key",
+      "table_name": "salon_permissions",
+      "type": "u"
+    },
+    {
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "name": "salon_permissions_user_id_fkey",
+      "table_name": "salon_permissions",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "name": "user_profiles_id_fkey",
+      "table_name": "user_profiles",
+      "type": "f"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "user_profiles_pkey",
+      "table_name": "user_profiles",
+      "type": "p"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "salon_members_pkey",
+      "table_name": "salon_members",
+      "type": "p"
+    },
+    {
+      "definition": "CHECK ((role = ANY (ARRAY['owner'::text, 'manager'::text, 'receptionist'::text, 'employee'::text, 'accountant'::text])))",
+      "name": "salon_members_role_check",
+      "table_name": "salon_members",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "salon_members_salon_id_fkey",
+      "table_name": "salon_members",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, user_id)",
+      "name": "salon_members_salon_id_user_id_key",
+      "table_name": "salon_members",
+      "type": "u"
+    },
+    {
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+      "name": "salon_members_user_id_fkey",
+      "table_name": "salon_members",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((language = ANY (ARRAY['en'::text, 'mr'::text])))",
+      "name": "salons_language_check",
+      "table_name": "salons",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))",
+      "name": "salons_name_check",
+      "table_name": "salons",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "salons_pkey",
+      "table_name": "salons",
+      "type": "p"
+    },
+    {
+      "definition": "CHECK ((commission_rate <> 'NaN'::numeric))",
+      "name": "commission_rate_finite",
+      "table_name": "employees",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK (((commission_rate >= (0)::numeric) AND (commission_rate <= (100)::numeric)))",
+      "name": "employees_commission_rate_check",
+      "table_name": "employees",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM full_name)) > 0))",
+      "name": "employees_full_name_check",
+      "table_name": "employees",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "employees_pkey",
+      "table_name": "employees",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "employees_salon_id_fkey",
+      "table_name": "employees",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, id)",
+      "name": "employees_salon_id_id_key",
+      "table_name": "employees",
+      "type": "u"
+    },
+    {
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+      "name": "employees_user_id_fkey",
+      "table_name": "employees",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM full_name)) > 0))",
+      "name": "customers_full_name_check",
+      "table_name": "customers",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "customers_pkey",
+      "table_name": "customers",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "customers_salon_id_fkey",
+      "table_name": "customers",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, id)",
+      "name": "customers_salon_id_id_key",
+      "table_name": "customers",
+      "type": "u"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))",
+      "name": "service_categories_name_check",
+      "table_name": "service_categories",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "service_categories_pkey",
+      "table_name": "service_categories",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "service_categories_salon_id_fkey",
+      "table_name": "service_categories",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, id)",
+      "name": "service_categories_salon_id_id_key",
+      "table_name": "service_categories",
+      "type": "u"
+    },
+    {
+      "definition": "UNIQUE (salon_id, name)",
+      "name": "service_categories_salon_id_name_key",
+      "table_name": "service_categories",
+      "type": "u"
+    },
+    {
+      "definition": "CHECK ((amount <> 'NaN'::numeric))",
+      "name": "amount_finite",
+      "table_name": "payments",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((amount > (0)::numeric))",
+      "name": "payments_amount_check",
+      "table_name": "payments",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM confirmation)) > 0))",
+      "name": "payments_confirmation_check",
+      "table_name": "payments",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+      "name": "payments_created_by_fkey",
+      "table_name": "payments",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((payment_method = ANY (ARRAY['cash'::text, 'upi'::text, 'card'::text])))",
+      "name": "payments_payment_method_check",
+      "table_name": "payments",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "payments_pkey",
+      "table_name": "payments",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "payments_salon_id_fkey",
+      "table_name": "payments",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, request_id, part)",
+      "name": "payments_salon_id_request_id_part_key",
+      "table_name": "payments",
+      "type": "u"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, service_entry_id) REFERENCES service_entries(salon_id, id)",
+      "name": "payments_salon_id_service_entry_id_fkey",
+      "table_name": "payments",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((status = 'paid'::text))",
+      "name": "payments_status_check",
+      "table_name": "payments",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((amount <> 'NaN'::numeric))",
+      "name": "amount_finite",
+      "table_name": "expenses",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((amount > (0)::numeric))",
+      "name": "expenses_amount_check",
+      "table_name": "expenses",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+      "name": "expenses_created_by_fkey",
+      "table_name": "expenses",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM description)) > 0))",
+      "name": "expenses_description_check",
+      "table_name": "expenses",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((payment_method = ANY (ARRAY['cash'::text, 'upi'::text, 'card'::text, 'bank_transfer'::text])))",
+      "name": "expenses_payment_method_check",
+      "table_name": "expenses",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "expenses_pkey",
+      "table_name": "expenses",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, category_id) REFERENCES expense_categories(salon_id, id)",
+      "name": "expenses_salon_id_category_id_fkey",
+      "table_name": "expenses",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "expenses_salon_id_fkey",
+      "table_name": "expenses",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((discount_amount <> 'NaN'::numeric))",
+      "name": "discount_amount_finite",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK (((discount_amount >= (0)::numeric) AND (discount_amount <= subtotal)))",
+      "name": "service_entries_check",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((total_amount = (subtotal - discount_amount)))",
+      "name": "service_entries_check1",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+      "name": "service_entries_created_by_fkey",
+      "table_name": "service_entries",
+      "type": "f"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "service_entries_pkey",
+      "table_name": "service_entries",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, customer_id) REFERENCES customers(salon_id, id)",
+      "name": "service_entries_salon_id_customer_id_fkey",
+      "table_name": "service_entries",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, employee_id) REFERENCES employees(salon_id, id)",
+      "name": "service_entries_salon_id_employee_id_fkey",
+      "table_name": "service_entries",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "service_entries_salon_id_fkey",
+      "table_name": "service_entries",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, id)",
+      "name": "service_entries_salon_id_id_key",
+      "table_name": "service_entries",
+      "type": "u"
+    },
+    {
+      "definition": "UNIQUE (salon_id, request_id)",
+      "name": "service_entries_salon_id_request_id_key",
+      "table_name": "service_entries",
+      "type": "u"
+    },
+    {
+      "definition": "CHECK ((status = ANY (ARRAY['completed'::text, 'in_progress'::text, 'cancelled'::text])))",
+      "name": "service_entries_status_check",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((subtotal >= (0)::numeric))",
+      "name": "service_entries_subtotal_check",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((subtotal <> 'NaN'::numeric))",
+      "name": "subtotal_finite",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((total_amount <> 'NaN'::numeric))",
+      "name": "total_amount_finite",
+      "table_name": "service_entries",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "expense_categories_pkey",
+      "table_name": "expense_categories",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "expense_categories_salon_id_fkey",
+      "table_name": "expense_categories",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, id)",
+      "name": "expense_categories_salon_id_id_key",
+      "table_name": "expense_categories",
+      "type": "u"
+    },
+    {
+      "definition": "UNIQUE (salon_id, name)",
+      "name": "expense_categories_salon_id_name_key",
+      "table_name": "expense_categories",
+      "type": "u"
+    },
+    {
+      "definition": "CHECK ((line_total <> 'NaN'::numeric))",
+      "name": "line_total_finite",
+      "table_name": "service_entry_items",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "service_entry_items_pkey",
+      "table_name": "service_entry_items",
+      "type": "p"
+    },
+    {
+      "definition": "CHECK (((quantity > 0) AND (quantity <= 100)))",
+      "name": "service_entry_items_quantity_check",
+      "table_name": "service_entry_items",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "service_entry_items_salon_id_fkey",
+      "table_name": "service_entry_items",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, service_entry_id) REFERENCES service_entries(salon_id, id)",
+      "name": "service_entry_items_salon_id_service_entry_id_fkey",
+      "table_name": "service_entry_items",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, service_id) REFERENCES services(salon_id, id)",
+      "name": "service_entry_items_salon_id_service_id_fkey",
+      "table_name": "service_entry_items",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((unit_price >= (0)::numeric))",
+      "name": "service_entry_items_unit_price_check",
+      "table_name": "service_entry_items",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((unit_price <> 'NaN'::numeric))",
+      "name": "unit_price_finite",
+      "table_name": "service_entry_items",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((price <> 'NaN'::numeric))",
+      "name": "price_finite",
+      "table_name": "services",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((duration_minutes > 0))",
+      "name": "services_duration_minutes_check",
+      "table_name": "services",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))",
+      "name": "services_name_check",
+      "table_name": "services",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "services_pkey",
+      "table_name": "services",
+      "type": "p"
+    },
+    {
+      "definition": "CHECK ((price >= (0)::numeric))",
+      "name": "services_price_check",
+      "table_name": "services",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, category_id) REFERENCES service_categories(salon_id, id)",
+      "name": "services_salon_id_category_id_fkey",
+      "table_name": "services",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "services_salon_id_fkey",
+      "table_name": "services",
+      "type": "f"
+    },
+    {
+      "definition": "UNIQUE (salon_id, id)",
+      "name": "services_salon_id_id_key",
+      "table_name": "services",
+      "type": "u"
+    },
+    {
+      "definition": "CHECK ((end_time > start_time))",
+      "name": "appointments_check",
+      "table_name": "appointments",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "appointments_pkey",
+      "table_name": "appointments",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, customer_id) REFERENCES customers(salon_id, id)",
+      "name": "appointments_salon_id_customer_id_fkey",
+      "table_name": "appointments",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id, employee_id) REFERENCES employees(salon_id, id)",
+      "name": "appointments_salon_id_employee_id_fkey",
+      "table_name": "appointments",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "appointments_salon_id_fkey",
+      "table_name": "appointments",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((status = ANY (ARRAY['Booked'::text, 'Done'::text, 'Cancelled'::text])))",
+      "name": "appointments_status_check",
+      "table_name": "appointments",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "notifications_pkey",
+      "table_name": "notifications",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (recipient_user_id) REFERENCES auth.users(id)",
+      "name": "notifications_recipient_user_id_fkey",
+      "table_name": "notifications",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "notifications_salon_id_fkey",
+      "table_name": "notifications",
+      "type": "f"
+    },
+    {
+      "definition": "FOREIGN KEY (actor_user_id) REFERENCES auth.users(id)",
+      "name": "audit_logs_actor_user_id_fkey",
+      "table_name": "audit_logs",
+      "type": "f"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "audit_logs_pkey",
+      "table_name": "audit_logs",
+      "type": "p"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "audit_logs_salon_id_fkey",
+      "table_name": "audit_logs",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((cash_collected <> 'NaN'::numeric))",
+      "name": "cash_collected_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((cash_expenses <> 'NaN'::numeric))",
+      "name": "cash_expenses_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((counted_cash <> 'NaN'::numeric))",
+      "name": "counted_cash_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((expected_cash = ((opening_cash + cash_collected) - cash_expenses)))",
+      "name": "daily_closings_check",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((difference = (counted_cash - expected_cash)))",
+      "name": "daily_closings_check1",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "FOREIGN KEY (closed_by) REFERENCES auth.users(id)",
+      "name": "daily_closings_closed_by_fkey",
+      "table_name": "daily_closings",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((counted_cash >= (0)::numeric))",
+      "name": "daily_closings_counted_cash_check",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((opening_cash >= (0)::numeric))",
+      "name": "daily_closings_opening_cash_check",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "PRIMARY KEY (id)",
+      "name": "daily_closings_pkey",
+      "table_name": "daily_closings",
+      "type": "p"
+    },
+    {
+      "definition": "UNIQUE (salon_id, closing_date)",
+      "name": "daily_closings_salon_id_closing_date_key",
+      "table_name": "daily_closings",
+      "type": "u"
+    },
+    {
+      "definition": "FOREIGN KEY (salon_id) REFERENCES salons(id)",
+      "name": "daily_closings_salon_id_fkey",
+      "table_name": "daily_closings",
+      "type": "f"
+    },
+    {
+      "definition": "CHECK ((difference <> 'NaN'::numeric))",
+      "name": "difference_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((expected_cash <> 'NaN'::numeric))",
+      "name": "expected_cash_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((expenses <> 'NaN'::numeric))",
+      "name": "expenses_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((gross_sales <> 'NaN'::numeric))",
+      "name": "gross_sales_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    },
+    {
+      "definition": "CHECK ((opening_cash <> 'NaN'::numeric))",
+      "name": "opening_cash_finite",
+      "table_name": "daily_closings",
+      "type": "c"
+    }
+  ],
+  "functions": [
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.expense_day()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\n begin\r\n perform private.lock_open_day(new.salon_id,new.expense_date);\r\n if TG_OP='UPDATE' then perform private.lock_open_day(old.salon_id,old.expense_date); end if;\r\n return new;\r\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "expense_day",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.notify(s uuid, t text, heading text, body text)\n RETURNS void\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\n insert into public.notifications(salon_id,recipient_user_id,type,title,message)\r\n select s,user_id,t,heading,body from public.salon_members where salon_id=s and active and role in ('owner','manager','receptionist');\r\n$function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "notify",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.has_permission(s uuid, u uuid, k text)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select exists(\n    select 1 from public.salon_permissions p\n    join public.salon_members m on m.salon_id=p.salon_id and m.user_id=p.user_id\n    where p.salon_id=s and p.user_id=u and p.permission=k and p.granted and m.active and m.role<>'owner'\n  );\n $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "has_permission",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.touch()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$ begin new.updated_at=now(); return new; end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "touch",
+      "prosecdef": false
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.audit()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n begin\n insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n values(new.salon_id,auth.uid(),TG_OP,TG_TABLE_NAME,new.id); return new;\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "audit",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.has_role(s uuid, roles text[])\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select exists(select 1 from public.salon_members where salon_id=s and user_id=auth.uid() and active and role=any(roles));\n$function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "has_role",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.provision_salon(p_owner uuid, p_name text)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n declare s uuid; begin\n if not exists(select 1 from auth.users where id=p_owner) then raise exception 'Create the Auth user first'; end if;\n insert into public.salons(name) values(p_name) returning id into s;\n insert into public.salon_members(salon_id,user_id,role) values(s,p_owner,'owner');\n insert into public.user_profiles(id) values(p_owner) on conflict do nothing;\n insert into public.service_categories(salon_id,name) select s,unnest(array['Hair','Beard','Combo','Facial','Wellness','Treatment']);\n insert into public.expense_categories(salon_id,name) select s,unnest(array['Shop supplies','Electricity','Staff advance','Tea & refreshments','Rent','Equipment maintenance','Other']);\n return s;\n end; $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "provision_salon",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.own_employee(s uuid, e uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select exists(select 1 from public.employees where salon_id=s and id=e and user_id=auth.uid() and active)\n and private.has_role(s,array['employee']);\n$function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "own_employee",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.set_member_role(p_salon uuid, p_user uuid, p_role text)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n declare m record; begin\n  if p_role not in ('manager','receptionist','employee','accountant') then raise exception 'Invalid role'; end if;\n  if not private.has_role(p_salon,array['owner']) then raise exception 'Not authorized'; end if;\n  select id,role into m from public.salon_members where salon_id=p_salon and user_id=p_user for update;\n  if not found then raise exception 'Member not found'; end if;\n  if m.role='owner' or p_role='owner' then raise exception 'Owner memberships are provisioned by the platform only'; end if;\n  update public.salon_members set role=p_role where id=m.id;\n  insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n    values(p_salon,auth.uid(),'SET_ROLE '||p_role,'salon_members',m.id);\n  return m.id;\n end $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "set_member_role",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.close_business_day(p_salon uuid, p_date date, p_opening numeric, p_counted numeric)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n declare cash_in numeric; cash_out numeric; gross numeric; costs numeric; service_count integer; result uuid; tz text;\n begin\n if not private.has_role(p_salon,array['owner','manager']) then raise exception 'Not authorized'; end if;\n if not private.feature_enabled(p_salon,'daily_closing') then raise exception 'The Daily Closing feature is not available for this salon'; end if;\n select timezone into tz from public.salons where id=p_salon for update;\n if p_date is null or p_date>(now() at time zone tz)::date or p_opening is null or p_counted is null or p_opening<0 or p_counted<0 or p_opening<>round(p_opening,2) or p_counted<>round(p_counted,2) then raise exception 'Invalid closing inputs'; end if;\n perform private.lock_open_day(p_salon,p_date);\n select coalesce(sum(amount),0) into cash_in from public.payments where salon_id=p_salon and payment_method='cash' and (paid_at at time zone tz)::date=p_date;\n select coalesce(sum(amount) filter(where payment_method='cash'),0),coalesce(sum(amount),0) into cash_out,costs from public.expenses where salon_id=p_salon and expense_date=p_date;\n select coalesce(sum(total_amount),0) into gross from public.service_entries where salon_id=p_salon and service_date=p_date and status='completed';\n select coalesce(sum(i.quantity),0) into service_count from public.service_entry_items i join public.service_entries e on e.id=i.service_entry_id where e.salon_id=p_salon and e.service_date=p_date and e.status='completed';\n insert into public.daily_closings(salon_id,closing_date,opening_cash,cash_collected,cash_expenses,expected_cash,counted_cash,difference,gross_sales,expenses,services_count)\n values(p_salon,p_date,p_opening,cash_in,cash_out,p_opening+cash_in-cash_out,p_counted,p_counted-(p_opening+cash_in-cash_out),gross,costs,service_count) returning id into result;\n perform private.notify(p_salon,'closing','Day closed',p_date::text);\n return result;\n end $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "close_business_day",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.report_summary(p_salon uuid, p_from date, p_to date)\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\r\n select jsonb_build_object(\r\n 'revenue',coalesce((select sum(total_amount) from public.service_entries where salon_id=p_salon and service_date between p_from and p_to and status='completed'),0),\r\n 'services',coalesce((select sum(i.quantity) from public.service_entry_items i join public.service_entries e on e.id=i.service_entry_id where e.salon_id=p_salon and e.service_date between p_from and p_to and e.status='completed'),0),\r\n 'visits',(select count(*) from public.service_entries where salon_id=p_salon and service_date between p_from and p_to and status='completed'),\r\n 'expenses',coalesce((select sum(amount) from public.expenses where salon_id=p_salon and expense_date between p_from and p_to),0),\r\n 'outstanding',coalesce((select sum(e.total_amount-coalesce((select sum(amount) from public.payments p where p.service_entry_id=e.id),0)) from public.service_entries e where salon_id=p_salon and status='completed'),0),\r\n 'methods',coalesce((select jsonb_object_agg(payment_method,amount) from (select p.payment_method,sum(p.amount) amount from public.payments p join public.salons s on s.id=p.salon_id where p.salon_id=p_salon and (paid_at at time zone s.timezone)::date between p_from and p_to group by p.payment_method) m),'{}'),\r\n 'chart',coalesce((select jsonb_agg(x order by label) from (select service_date::text label,sum(total_amount) value from public.service_entries where salon_id=p_salon and service_date between p_from and p_to and status='completed' group by service_date) x),'[]'),\r\n 'topServices',coalesce((select jsonb_agg(x) from (select i.service_name name,sum(i.quantity) count,sum(i.line_total * case when e.subtotal=0 then 0 else e.total_amount/e.subtotal end) revenue from public.service_entry_items i join public.service_entries e on e.id=i.service_entry_id where e.salon_id=p_salon and e.service_date between p_from and p_to and e.status='completed' group by i.service_name order by revenue desc limit 5) x),'[]'),\r\n 'employees',coalesce((select jsonb_agg(x) from (select employee_id,sum(total_amount) revenue,count(*) visits from public.service_entries where salon_id=p_salon and service_date between p_from and p_to and status='completed' group by employee_id) x),'[]')\r\n ); $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "report_summary",
+      "prosecdef": false
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.lock_open_day(s uuid, d date)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\n begin\r\n perform 1 from public.salons where id=s for update;\r\n if exists(select 1 from public.daily_closings where salon_id=s and closing_date=d) then raise exception 'Business day is closed'; end if;\r\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "lock_open_day",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.void_service_entry(p_salon uuid, p_entry uuid, p_reason text)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare e public.service_entries%rowtype;\nbegin\n  if not private.has_role(p_salon,array['owner','manager']) then raise exception 'Not authorized'; end if;\n  if p_reason is null or length(trim(p_reason)) < 3 then raise exception 'Enter a reason of at least 3 characters'; end if;\n  select * into e from public.service_entries where salon_id=p_salon and id=p_entry for update;\n  if not found then raise exception 'Invalid invoice'; end if;\n  if e.status <> 'completed' then raise exception 'Only a completed invoice can be voided'; end if;\n  perform private.lock_open_day(p_salon,e.service_date);\n  if exists(select 1 from public.payments p where p.salon_id=p_salon and p.service_entry_id=p_entry) then\n    raise exception 'Reverse the receipts on this invoice before voiding it';\n  end if;\n  update public.service_entries set status='cancelled' where id=p_entry;\n  insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n    values(p_salon,auth.uid(),'VOID '||left(trim(p_reason),80),'service_entries',p_entry);\n  perform private.notify(p_salon,'pending','Invoice voided',left(trim(p_reason),120));\n  return p_entry;\nend; $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "void_service_entry",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.void_payment(p_salon uuid, p_payment uuid, p_reason text)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare pay public.payments%rowtype; tz text; d date;\nbegin\n  if not private.has_role(p_salon,array['owner','manager']) then raise exception 'Not authorized'; end if;\n  if p_reason is null or length(trim(p_reason)) < 3 then raise exception 'Enter a reason of at least 3 characters'; end if;\n  select timezone into tz from public.salons where id=p_salon for update;\n  select * into pay from public.payments where salon_id=p_salon and id=p_payment for update;\n  if not found then raise exception 'Invalid receipt'; end if;\n  d := (pay.paid_at at time zone tz)::date;\n  perform private.lock_open_day(p_salon,d);\n  delete from public.payments where id=p_payment;\n  insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n    values(p_salon,auth.uid(),'VOID_PAYMENT '||left(trim(p_reason),80),'payments',p_payment);\n  perform private.notify(p_salon,'payment','Receipt reversed',left(trim(p_reason),120));\n  return p_payment;\nend; $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "void_payment",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.email_for_mobile(p_mobile text)\n RETURNS text\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\n  select u.email\n  from public.user_profiles p\n  join auth.users u on u.id = p.id\n  where length(public.normalize_mobile(p_mobile)) = 10\n    and public.normalize_mobile(p.phone) = public.normalize_mobile(p_mobile)\n    and u.email_confirmed_at is not null\n  limit 1;\n$function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "proname": "email_for_mobile",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.normalize_mobile(p_mobile text)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE\nAS $function$\n  select case\n    when d = '' then ''\n    when length(d) = 12 and d like '91%' then right(d, 10)\n    when length(d) > 10 then right(d, 10)\n    else d\n  end\n  from (select regexp_replace(coalesce(p_mobile, ''), '\\D', '', 'g') as d) s;\n$function$\n",
+      "nspname": "public",
+      "proconfig": null,
+      "proname": "normalize_mobile",
+      "prosecdef": false
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.audit_delete()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n begin\n insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n values(old.salon_id,auth.uid(),'DELETE',TG_TABLE_NAME,old.id);\n return old;\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "audit_delete",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.set_member_active(p_salon uuid, p_user uuid, p_active boolean)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n declare m record; begin\n  if not private.has_role(p_salon,array['owner']) then raise exception 'Not authorized'; end if;\n  select id,role into m from public.salon_members where salon_id=p_salon and user_id=p_user for update;\n  if not found then raise exception 'Member not found'; end if;\n  if m.role='owner' then raise exception 'Owner membership cannot be suspended here'; end if;\n  update public.salon_members set active=p_active where id=m.id;\n  insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n    values(p_salon,auth.uid(),case when p_active then 'RESTORE_MEMBER' else 'SUSPEND_MEMBER' end,'salon_members',m.id);\n  return m.id;\n end $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "set_member_active",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.feature_state(p_salon uuid)\n RETURNS jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select case\n    when private.has_role(\n           p_salon,\n           array['owner','manager','receptionist','employee']\n         )\n         or private.is_platform_admin()\n    then (\n      select coalesce(jsonb_object_agg(k,v order by s),'{}') from (\n        select f.key k, f.sort_order s,\n          jsonb_build_object('label',f.label,'description',f.description,'lifecycle',f.lifecycle,\n            'platformEnabled',f.platform_enabled,\n            'available', private.feature_enabled(p_salon,f.key),\n            'entitled', coalesce((select o.enabled from public.salon_feature_overrides o\n                                  where o.salon_id=p_salon and o.flag_key=f.key), true)) v\n        from public.feature_flags f) x\n    )\n    else '{}'::jsonb\n  end;\n $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "feature_state",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.create_my_salon(p_name text)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare s uuid; u uuid := auth.uid(); gate record;\nbegin\n  if u is null then raise exception 'Sign in to create a salon'; end if;\n  if length(trim(coalesce(p_name,''))) = 0 then raise exception 'Enter a salon name'; end if;\n  -- Registry-controlled: a missing row fails closed so the gate cannot be\n  -- weakened by deleting the registry entry.\n  select lifecycle, platform_enabled into gate from public.feature_flags where key='salon_self_onboarding';\n  if not found or gate.lifecycle not in ('enabled','beta') or not gate.platform_enabled then\n    raise exception 'Salon self-onboarding is disabled; ask your platform administrator';\n  end if;\n  -- Serialise concurrent taps from the same account so a double submit cannot\n  -- create two salons.\n  perform pg_advisory_xact_lock(hashtext(u::text));\n  if exists(select 1 from public.salon_members where user_id=u and active) then\n    raise exception 'This account already belongs to a salon';\n  end if;\n  if exists(select 1 from public.salon_members where user_id=u) then\n    raise exception 'This account is suspended; ask your salon owner for access';\n  end if;\n  -- Platform administrators must never mix salon ownership into their account.\n  if private.is_platform_admin() then\n    raise exception 'Platform administrators do not own salons';\n  end if;\n  insert into public.salons(name) values(trim(p_name)) returning id into s;\n  insert into public.salon_members(salon_id,user_id,role) values(s,u,'owner');\n  insert into public.user_profiles(id) values(u) on conflict (id) do nothing;\n  insert into public.service_categories(salon_id,name)\n    select s,unnest(array['Hair','Beard','Combo','Facial','Wellness','Treatment']);\n  insert into public.expense_categories(salon_id,name)\n    select s,unnest(array['Shop supplies','Electricity','Staff advance','Tea & refreshments','Rent','Equipment maintenance','Other']);\n  return s;\nend $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "create_my_salon",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.expense_delete_day()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n begin\n perform private.lock_open_day(old.salon_id,old.expense_date);\n return old;\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "expense_delete_day",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.platform_feature_set(p_key text, p_platform_enabled boolean, p_lifecycle text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n begin\n  if not private.is_platform_admin() then raise exception 'Not authorized'; end if;\n  if p_lifecycle is not null and p_lifecycle not in ('planned','beta','enabled','disabled','deprecated')\n    then raise exception 'Invalid lifecycle'; end if;\n  update public.feature_flags set\n    platform_enabled = coalesce(p_platform_enabled,platform_enabled),\n    lifecycle = coalesce(p_lifecycle,lifecycle),\n    updated_at = now()\n  where key=p_key;\n  if not found then raise exception 'Unknown feature'; end if;\n  insert into public.platform_audit_logs(actor_user_id,action,entity_type,entity_id,details)\n    values(auth.uid(),'FEATURE_SET','feature_flags',p_key,\n      jsonb_build_object('platformEnabled',p_platform_enabled,'lifecycle',p_lifecycle));\n end $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "platform_feature_set",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.platform_salon_feature(p_salon uuid, p_key text, p_enabled boolean)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n begin\n  if not private.is_platform_admin() then raise exception 'Not authorized'; end if;\n  if not exists(select 1 from public.feature_flags where key=p_key) then raise exception 'Unknown feature'; end if;\n  if not exists(select 1 from public.salons where id=p_salon) then raise exception 'Unknown salon'; end if;\n  if p_enabled is null then\n    delete from public.salon_feature_overrides where salon_id=p_salon and flag_key=p_key;\n  else\n    insert into public.salon_feature_overrides(salon_id,flag_key,enabled) values(p_salon,p_key,p_enabled)\n      on conflict (salon_id,flag_key) do update set enabled=excluded.enabled;\n  end if;\n  insert into public.platform_audit_logs(actor_user_id,action,entity_type,entity_id,details)\n    values(auth.uid(),'SALON_FEATURE','salon_feature_overrides',p_salon::text,\n      jsonb_build_object('flag',p_key,'enabled',p_enabled));\n end $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "platform_salon_feature",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.create_service_entry(p_salon uuid, p_employee uuid, p_customer uuid, p_items jsonb, p_discount numeric, p_notes text, p_request uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n declare e uuid; d date; item jsonb; price numeric; subtotal numeric:=0; qty integer; payload jsonb; old_payload jsonb;\n begin\n if not (private.has_role(p_salon,array['owner','manager','receptionist'])\n         or private.has_permission(p_salon,auth.uid(),'record_services')) then raise exception 'Not authorized'; end if;\n if not private.feature_enabled(p_salon,'services') then raise exception 'The Services feature is not available for this salon'; end if;\n select (now() at time zone timezone)::date into d from public.salons where id=p_salon for update;\n payload=jsonb_build_object('employee',p_employee,'customer',p_customer,'items',p_items,'discount',p_discount,'notes',p_notes);\n select id,request_payload into e,old_payload from public.service_entries where salon_id=p_salon and request_id=p_request;\n if found then if old_payload<>payload then raise exception 'Idempotency key reused with different request'; end if; return e; end if;\n perform private.lock_open_day(p_salon,d);\n if p_request is null or p_discount is null or p_discount<0 or p_discount<>round(p_discount,2) then raise exception 'Invalid discount/request'; end if;\n if not exists(select 1 from public.employees where salon_id=p_salon and id=p_employee and active) then raise exception 'Choose an active employee'; end if;\n if p_customer is not null and not exists(select 1 from public.customers where salon_id=p_salon and id=p_customer) then raise exception 'Invalid customer'; end if;\n if p_items is null or jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items) not between 1 and 100 then raise exception 'Select 1 to 100 service items'; end if;\n for item in select * from jsonb_array_elements(p_items) loop\n qty=(item->>'quantity')::integer;\n if qty is null or qty<1 or qty>100 or (item->>'quantity')::numeric<>qty then raise exception 'Invalid quantity'; end if;\n select s.price into price from public.services s where s.id=(item->>'service_id')::uuid and salon_id=p_salon and active for share;\n if not found then raise exception 'Invalid or archived service'; end if;\n subtotal=subtotal+price*qty;\n end loop;\n if p_discount>subtotal then raise exception 'Discount exceeds subtotal'; end if;\n insert into public.service_entries(salon_id,employee_id,customer_id,service_date,subtotal,discount_amount,total_amount,notes,request_id,request_payload)\n values(p_salon,p_employee,p_customer,d,subtotal,p_discount,subtotal-p_discount,coalesce(p_notes,''),p_request,payload) returning id into e;\n insert into public.service_entry_items(salon_id,service_entry_id,service_id,service_name,quantity,unit_price)\n select p_salon,e,s.id,s.name,(i->>'quantity')::integer,s.price from jsonb_array_elements(p_items) i join public.services s on s.id=(i->>'service_id')::uuid and s.salon_id=p_salon;\n perform private.notify(p_salon,'pending','Service recorded','An invoice was created. Collect payment separately.');\n return e;\n end; $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "create_service_entry",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.validate_timezone()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\n begin\n if not exists(select 1 from pg_catalog.pg_timezone_names where name=new.timezone) then raise exception 'Invalid salon timezone'; end if;\n if TG_OP='UPDATE' and new.timezone<>old.timezone and exists(select 1 from public.service_entries where salon_id=new.id) then raise exception 'Timezone changes after trading require an administrator migration'; end if;\n return new;\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "validate_timezone",
+      "prosecdef": false
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.appointment_valid()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n begin\n perform 1 from public.employees where salon_id=new.salon_id and id=new.employee_id for update;\n if new.status='Booked' then\n if not exists(select 1 from public.employees where salon_id=new.salon_id and id=new.employee_id and active) then raise exception 'Choose an active employee'; end if;\n if exists(select 1 from public.appointments where salon_id=new.salon_id and employee_id=new.employee_id and appointment_date=new.appointment_date and id<>new.id and status='Booked' and start_time<new.end_time and end_time>new.start_time) then raise exception 'Employee already has an overlapping appointment'; end if;\n end if;\n return new;\n end; $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "appointment_valid",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.is_platform_admin()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select exists(select 1 from public.platform_admins where user_id=auth.uid());\n $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "is_platform_admin",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION private.feature_enabled(p_salon uuid, p_key text)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select f.lifecycle in ('enabled','beta') and f.platform_enabled\n    and coalesce((select o.enabled from public.salon_feature_overrides o\n                  where o.salon_id=p_salon and o.flag_key=p_key), true)\n  from public.feature_flags f\n  where f.key = p_key;\n $function$\n",
+      "nspname": "private",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "feature_enabled",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.is_platform_admin()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select private.is_platform_admin();\n $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "is_platform_admin",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.set_member_permission(p_salon uuid, p_user uuid, p_permission text, p_granted boolean)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n declare m record; begin\n  if not private.has_role(p_salon,array['owner']) then raise exception 'Not authorized'; end if;\n  if p_permission not in\n     ('record_services','manage_customers','manage_appointments','manage_services','manage_expenses')\n  then raise exception 'Unknown capability'; end if;\n  if p_granted is null then raise exception 'Specify granted true or false'; end if;\n  select role,active into m from public.salon_members\n    where salon_id=p_salon and user_id=p_user for update;\n  if not found or not m.active or m.role='owner' then raise exception 'Active staff member required'; end if;\n  if p_granted then\n    insert into public.salon_permissions(salon_id,user_id,permission,granted) values(p_salon,p_user,p_permission,true)\n    on conflict (salon_id,user_id,permission) do update set granted=true, updated_at=now();\n  else\n    delete from public.salon_permissions where salon_id=p_salon and user_id=p_user and permission=p_permission;\n  end if;\n  insert into public.audit_logs(salon_id,actor_user_id,action,entity_type,entity_id)\n    values(p_salon,auth.uid(),\n      case when p_granted then 'GRANT_'||p_permission else 'REVOKE_'||p_permission end,\n      'salon_permissions',p_user);\n end $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "set_member_permission",
+      "prosecdef": true
+    },
+    {
+      "definition": "CREATE OR REPLACE FUNCTION public.record_payment(p_salon uuid, p_entry uuid, p_parts jsonb, p_confirmation text, p_request uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare total numeric; received numeric; amount numeric:=0; part jsonb; result uuid; n integer:=0; d date; old_parts jsonb;\n begin\n if not (private.has_role(p_salon,array['owner','manager','receptionist'])\n         or private.has_permission(p_salon,auth.uid(),'record_services')) then raise exception 'Not authorized'; end if;\n if not private.feature_enabled(p_salon,'payments') then raise exception 'The Payments feature is not available for this salon'; end if;\n select (now() at time zone timezone)::date into d from public.salons where id=p_salon for update;\n if p_request is null or p_confirmation is null or length(trim(p_confirmation))=0 then raise exception 'Confirm receipt before recording payment'; end if;\n select service_entry_id into result from public.payments where salon_id=p_salon and request_id=p_request limit 1;\n if found then\n select jsonb_agg(jsonb_build_object('method',p.payment_method,'amount',p.amount) order by p.part) into old_parts from public.payments p where p.salon_id=p_salon and request_id=p_request;\n if result<>p_entry or old_parts<>p_parts or exists(select 1 from public.payments where salon_id=p_salon and request_id=p_request and confirmation<>p_confirmation) then raise exception 'Idempotency key reused with different request'; end if;\n return result;\n end if;\n perform private.lock_open_day(p_salon,d);\n select total_amount into total from public.service_entries where salon_id=p_salon and id=p_entry and status='completed' for update;\n if not found then raise exception 'Invalid invoice'; end if;\n if p_parts is null or jsonb_typeof(p_parts)<>'array' or jsonb_array_length(p_parts) not between 1 and 3 then raise exception 'Invalid payment parts'; end if;\n for part in select * from jsonb_array_elements(p_parts) loop\n if (part->>'method') is null or (part->>'method') not in ('cash','upi','card') or (part->>'amount') is null or (part->>'amount')::numeric<=0 or (part->>'amount')::numeric<>round((part->>'amount')::numeric,2) then raise exception 'Invalid payment'; end if;\n amount=amount+(part->>'amount')::numeric;\n end loop;\n select coalesce(sum(p.amount),0) into received from public.payments p where p.salon_id=p_salon and service_entry_id=p_entry;\n if amount>total-received then raise exception 'Payment exceeds outstanding balance'; end if;\n for part in select * from jsonb_array_elements(p_parts) loop\n n=n+1;\n insert into public.payments(salon_id,service_entry_id,amount,payment_method,confirmation,request_id,part)\n   values(p_salon,p_entry,(part->>'amount')::numeric,part->>'method',p_confirmation,p_request,n);\n end loop;\n perform private.notify(p_salon,'payment','Payment recorded','Receipt manually confirmed by staff; no provider settlement implied.');\n return p_entry;\n end; $function$\n",
+      "nspname": "public",
+      "proconfig": [
+        "search_path=\"\""
+      ],
+      "proname": "record_payment",
+      "prosecdef": true
+    }
+  ],
+  "indexes": [
+    {
+      "indexdef": "CREATE UNIQUE INDEX platform_admins_pkey ON public.platform_admins USING btree (user_id)",
+      "indexname": "platform_admins_pkey",
+      "tablename": "platform_admins"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX platform_audit_logs_pkey ON public.platform_audit_logs USING btree (id)",
+      "indexname": "platform_audit_logs_pkey",
+      "tablename": "platform_audit_logs"
+    },
+    {
+      "indexdef": "CREATE INDEX platform_audit_logs_created_at_idx ON public.platform_audit_logs USING btree (created_at)",
+      "indexname": "platform_audit_logs_created_at_idx",
+      "tablename": "platform_audit_logs"
+    },
+    {
+      "indexdef": "CREATE INDEX platform_audit_logs_action_idx ON public.platform_audit_logs USING btree (action)",
+      "indexname": "platform_audit_logs_action_idx",
+      "tablename": "platform_audit_logs"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX salon_feature_overrides_salon_id_flag_key_key ON public.salon_feature_overrides USING btree (salon_id, flag_key)",
+      "indexname": "salon_feature_overrides_salon_id_flag_key_key",
+      "tablename": "salon_feature_overrides"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX feature_flags_pkey ON public.feature_flags USING btree (key)",
+      "indexname": "feature_flags_pkey",
+      "tablename": "feature_flags"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX salon_permissions_salon_id_user_id_permission_key ON public.salon_permissions USING btree (salon_id, user_id, permission)",
+      "indexname": "salon_permissions_salon_id_user_id_permission_key",
+      "tablename": "salon_permissions"
+    },
+    {
+      "indexdef": "CREATE INDEX salon_permissions_user_id_idx ON public.salon_permissions USING btree (user_id)",
+      "indexname": "salon_permissions_user_id_idx",
+      "tablename": "salon_permissions"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX user_profiles_pkey ON public.user_profiles USING btree (id)",
+      "indexname": "user_profiles_pkey",
+      "tablename": "user_profiles"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX user_profiles_phone_key ON public.user_profiles USING btree (normalize_mobile(phone)) WHERE (normalize_mobile(phone) <> ''::text)",
+      "indexname": "user_profiles_phone_key",
+      "tablename": "user_profiles"
+    },
+    {
+      "indexdef": "CREATE INDEX salon_members_salon_id_idx ON public.salon_members USING btree (salon_id)",
+      "indexname": "salon_members_salon_id_idx",
+      "tablename": "salon_members"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX salon_members_pkey ON public.salon_members USING btree (id)",
+      "indexname": "salon_members_pkey",
+      "tablename": "salon_members"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX salon_members_salon_id_user_id_key ON public.salon_members USING btree (salon_id, user_id)",
+      "indexname": "salon_members_salon_id_user_id_key",
+      "tablename": "salon_members"
+    },
+    {
+      "indexdef": "CREATE INDEX salon_members_user_id_active_idx ON public.salon_members USING btree (user_id, active)",
+      "indexname": "salon_members_user_id_active_idx",
+      "tablename": "salon_members"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX salons_pkey ON public.salons USING btree (id)",
+      "indexname": "salons_pkey",
+      "tablename": "salons"
+    },
+    {
+      "indexdef": "CREATE INDEX employees_salon_id_idx ON public.employees USING btree (salon_id)",
+      "indexname": "employees_salon_id_idx",
+      "tablename": "employees"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX employees_pkey ON public.employees USING btree (id)",
+      "indexname": "employees_pkey",
+      "tablename": "employees"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX employees_salon_id_id_key ON public.employees USING btree (salon_id, id)",
+      "indexname": "employees_salon_id_id_key",
+      "tablename": "employees"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX employees_user_account_key ON public.employees USING btree (user_id) WHERE (user_id IS NOT NULL)",
+      "indexname": "employees_user_account_key",
+      "tablename": "employees"
+    },
+    {
+      "indexdef": "CREATE INDEX customers_salon_id_idx ON public.customers USING btree (salon_id)",
+      "indexname": "customers_salon_id_idx",
+      "tablename": "customers"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customers_pkey ON public.customers USING btree (id)",
+      "indexname": "customers_pkey",
+      "tablename": "customers"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX customers_salon_id_id_key ON public.customers USING btree (salon_id, id)",
+      "indexname": "customers_salon_id_id_key",
+      "tablename": "customers"
+    },
+    {
+      "indexdef": "CREATE INDEX customers_salon_id_full_name_id_idx ON public.customers USING btree (salon_id, full_name, id)",
+      "indexname": "customers_salon_id_full_name_id_idx",
+      "tablename": "customers"
+    },
+    {
+      "indexdef": "CREATE INDEX service_categories_salon_id_idx ON public.service_categories USING btree (salon_id)",
+      "indexname": "service_categories_salon_id_idx",
+      "tablename": "service_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_categories_pkey ON public.service_categories USING btree (id)",
+      "indexname": "service_categories_pkey",
+      "tablename": "service_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_categories_salon_id_name_key ON public.service_categories USING btree (salon_id, name)",
+      "indexname": "service_categories_salon_id_name_key",
+      "tablename": "service_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_categories_salon_id_id_key ON public.service_categories USING btree (salon_id, id)",
+      "indexname": "service_categories_salon_id_id_key",
+      "tablename": "service_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)",
+      "indexname": "payments_pkey",
+      "tablename": "payments"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX payments_salon_id_request_id_part_key ON public.payments USING btree (salon_id, request_id, part)",
+      "indexname": "payments_salon_id_request_id_part_key",
+      "tablename": "payments"
+    },
+    {
+      "indexdef": "CREATE INDEX payments_salon_id_idx ON public.payments USING btree (salon_id)",
+      "indexname": "payments_salon_id_idx",
+      "tablename": "payments"
+    },
+    {
+      "indexdef": "CREATE INDEX payments_salon_id_paid_at_idx ON public.payments USING btree (salon_id, paid_at)",
+      "indexname": "payments_salon_id_paid_at_idx",
+      "tablename": "payments"
+    },
+    {
+      "indexdef": "CREATE INDEX payments_service_entry_id_idx ON public.payments USING btree (service_entry_id)",
+      "indexname": "payments_service_entry_id_idx",
+      "tablename": "payments"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX expenses_pkey ON public.expenses USING btree (id)",
+      "indexname": "expenses_pkey",
+      "tablename": "expenses"
+    },
+    {
+      "indexdef": "CREATE INDEX expenses_salon_id_idx ON public.expenses USING btree (salon_id)",
+      "indexname": "expenses_salon_id_idx",
+      "tablename": "expenses"
+    },
+    {
+      "indexdef": "CREATE INDEX expenses_salon_id_expense_date_idx ON public.expenses USING btree (salon_id, expense_date)",
+      "indexname": "expenses_salon_id_expense_date_idx",
+      "tablename": "expenses"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_entries_pkey ON public.service_entries USING btree (id)",
+      "indexname": "service_entries_pkey",
+      "tablename": "service_entries"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_entries_salon_id_id_key ON public.service_entries USING btree (salon_id, id)",
+      "indexname": "service_entries_salon_id_id_key",
+      "tablename": "service_entries"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_entries_salon_id_request_id_key ON public.service_entries USING btree (salon_id, request_id)",
+      "indexname": "service_entries_salon_id_request_id_key",
+      "tablename": "service_entries"
+    },
+    {
+      "indexdef": "CREATE INDEX service_entries_salon_id_idx ON public.service_entries USING btree (salon_id)",
+      "indexname": "service_entries_salon_id_idx",
+      "tablename": "service_entries"
+    },
+    {
+      "indexdef": "CREATE INDEX service_entries_salon_id_service_date_idx ON public.service_entries USING btree (salon_id, service_date)",
+      "indexname": "service_entries_salon_id_service_date_idx",
+      "tablename": "service_entries"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX expense_categories_pkey ON public.expense_categories USING btree (id)",
+      "indexname": "expense_categories_pkey",
+      "tablename": "expense_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX expense_categories_salon_id_name_key ON public.expense_categories USING btree (salon_id, name)",
+      "indexname": "expense_categories_salon_id_name_key",
+      "tablename": "expense_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX expense_categories_salon_id_id_key ON public.expense_categories USING btree (salon_id, id)",
+      "indexname": "expense_categories_salon_id_id_key",
+      "tablename": "expense_categories"
+    },
+    {
+      "indexdef": "CREATE INDEX expense_categories_salon_id_idx ON public.expense_categories USING btree (salon_id)",
+      "indexname": "expense_categories_salon_id_idx",
+      "tablename": "expense_categories"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX service_entry_items_pkey ON public.service_entry_items USING btree (id)",
+      "indexname": "service_entry_items_pkey",
+      "tablename": "service_entry_items"
+    },
+    {
+      "indexdef": "CREATE INDEX service_entry_items_salon_id_idx ON public.service_entry_items USING btree (salon_id)",
+      "indexname": "service_entry_items_salon_id_idx",
+      "tablename": "service_entry_items"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX services_pkey ON public.services USING btree (id)",
+      "indexname": "services_pkey",
+      "tablename": "services"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX services_salon_id_id_key ON public.services USING btree (salon_id, id)",
+      "indexname": "services_salon_id_id_key",
+      "tablename": "services"
+    },
+    {
+      "indexdef": "CREATE INDEX services_salon_id_idx ON public.services USING btree (salon_id)",
+      "indexname": "services_salon_id_idx",
+      "tablename": "services"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX appointments_pkey ON public.appointments USING btree (id)",
+      "indexname": "appointments_pkey",
+      "tablename": "appointments"
+    },
+    {
+      "indexdef": "CREATE INDEX appointments_salon_id_idx ON public.appointments USING btree (salon_id)",
+      "indexname": "appointments_salon_id_idx",
+      "tablename": "appointments"
+    },
+    {
+      "indexdef": "CREATE INDEX appointments_salon_id_appointment_date_idx ON public.appointments USING btree (salon_id, appointment_date)",
+      "indexname": "appointments_salon_id_appointment_date_idx",
+      "tablename": "appointments"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)",
+      "indexname": "notifications_pkey",
+      "tablename": "notifications"
+    },
+    {
+      "indexdef": "CREATE INDEX notifications_salon_id_idx ON public.notifications USING btree (salon_id)",
+      "indexname": "notifications_salon_id_idx",
+      "tablename": "notifications"
+    },
+    {
+      "indexdef": "CREATE INDEX notifications_recipient_user_id_read_at_idx ON public.notifications USING btree (recipient_user_id, read_at)",
+      "indexname": "notifications_recipient_user_id_read_at_idx",
+      "tablename": "notifications"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)",
+      "indexname": "audit_logs_pkey",
+      "tablename": "audit_logs"
+    },
+    {
+      "indexdef": "CREATE INDEX audit_logs_salon_id_idx ON public.audit_logs USING btree (salon_id)",
+      "indexname": "audit_logs_salon_id_idx",
+      "tablename": "audit_logs"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX daily_closings_pkey ON public.daily_closings USING btree (id)",
+      "indexname": "daily_closings_pkey",
+      "tablename": "daily_closings"
+    },
+    {
+      "indexdef": "CREATE UNIQUE INDEX daily_closings_salon_id_closing_date_key ON public.daily_closings USING btree (salon_id, closing_date)",
+      "indexname": "daily_closings_salon_id_closing_date_key",
+      "tablename": "daily_closings"
+    },
+    {
+      "indexdef": "CREATE INDEX daily_closings_salon_id_idx ON public.daily_closings USING btree (salon_id)",
+      "indexname": "daily_closings_salon_id_idx",
+      "tablename": "daily_closings"
+    }
+  ],
+  "migrations": [
+    "202610240001",
+    "202610240002",
+    "202610240003",
+    "202610240004",
+    "202610240005",
+    "202610240006",
+    "202610240007",
+    "202610250001",
+    "202610250002",
+    "202610250003",
+    "202610250004",
+    "202610250005",
+    "202610250006"
+  ],
+  "policies": [
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_read_admins",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "platform_admins",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_admin_inspect",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "platform_audit_logs",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "overrides_platform_read",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_feature_overrides",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "flags_read",
+      "qual": "true",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "feature_flags",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "salon_permissions_read",
+      "qual": "((user_id = auth.uid()) OR private.has_role(salon_id, ARRAY['owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_permissions",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "salon_permissions_write",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_permissions",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text]) AND granted)"
+    },
+    {
+      "cmd": "DELETE",
+      "policyname": "salon_permissions_write_delete",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_permissions",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "salon_permissions_write_update",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_permissions",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text]) AND granted)"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_read_profiles",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_profiles",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "profile_edit",
+      "qual": "(id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_profiles",
+      "with_check": "(id = auth.uid())"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "profile_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_profiles",
+      "with_check": "(id = auth.uid())"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "profile_read",
+      "qual": "(id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_profiles",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "member_read",
+      "qual": "((user_id = auth.uid()) OR private.has_role(salon_id, ARRAY['owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_members",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_read_members",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salon_members",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_read_salons",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salons",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "salon_edit",
+      "qual": "private.has_role(id, ARRAY['owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salons",
+      "with_check": "private.has_role(id, ARRAY['owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "salon_read",
+      "qual": "private.has_role(id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text, 'employee'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "salons",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "employees",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'employees'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "employees",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'employees'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "employees",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'employees'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "employees",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "own_employee",
+      "qual": "private.own_employee(salon_id, id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "employees",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_read_staff",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "employees",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'customers'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'customers'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'customers'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "perm_edit_customers",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_customers'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_customers'::text)"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_customers",
+      "qual": "(private.has_permission(salon_id, auth.uid(), 'record_services'::text) OR private.has_permission(salon_id, auth.uid(), 'manage_customers'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "perm_write_customers",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_customers'::text)"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "platform_read_customers",
+      "qual": "private.is_platform_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "customers",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_categories",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "category_staff",
+      "qual": "private.has_role(salon_id, ARRAY['employee'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_categories",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'services'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_categories",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'services'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_categories",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'services'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_categories",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "finance_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_payments",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'record_services'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "policyname": "operational_delete",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "perm_edit_expenses",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_expenses'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_expenses'::text)"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_expenses",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_expenses'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "perm_write_expenses",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expenses",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_expenses'::text)"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entries",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "finance_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entries",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "own_entries",
+      "qual": "private.own_employee(salon_id, employee_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entries",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_entries",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'record_services'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entries",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expense_categories",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expense_categories",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'expenses'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expense_categories",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_expense_categories",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_expenses'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "expense_categories",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entry_items",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "finance_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entry_items",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "own_items",
+      "qual": "(EXISTS ( SELECT 1\n   FROM service_entries e\n  WHERE ((e.id = service_entry_items.service_entry_id) AND private.own_employee(e.salon_id, e.employee_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entry_items",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_items",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'record_services'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_entry_items",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "catalog_staff",
+      "qual": "private.has_role(salon_id, ARRAY['employee'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'services'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'services'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text]) AND private.feature_enabled(salon_id, 'services'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "perm_edit_services",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_services'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_services'::text)"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "perm_write_services",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_services'::text)"
+    },
+    {
+      "cmd": "DELETE",
+      "policyname": "operational_delete",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'appointments'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "operational_edit",
+      "qual": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'appointments'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'appointments'::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "operational_insert",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": "(private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text]) AND private.feature_enabled(salon_id, 'appointments'::text))"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "operational_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "own_appointments",
+      "qual": "private.own_employee(salon_id, employee_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "perm_edit_appointments",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_appointments'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_appointments'::text)"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "perm_read_appointments",
+      "qual": "private.has_permission(salon_id, auth.uid(), 'manage_appointments'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "policyname": "perm_write_appointments",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "with_check": "private.has_permission(salon_id, auth.uid(), 'manage_appointments'::text)"
+    },
+    {
+      "cmd": "UPDATE",
+      "policyname": "notification_edit",
+      "qual": "((recipient_user_id = auth.uid()) AND private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text, 'employee'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "notifications",
+      "with_check": "(recipient_user_id = auth.uid())"
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "notification_read",
+      "qual": "((recipient_user_id = auth.uid()) AND private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text, 'employee'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "notifications",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "audit_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "audit_logs",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "accountant_read",
+      "qual": "private.has_role(salon_id, ARRAY['accountant'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "daily_closings",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "policyname": "finance_read",
+      "qual": "private.has_role(salon_id, ARRAY['owner'::text, 'manager'::text, 'receptionist'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "daily_closings",
+      "with_check": null
+    }
+  ],
+  "tables": [
+    {
+      "name": "appointments",
+      "rls": true
+    },
+    {
+      "name": "audit_logs",
+      "rls": true
+    },
+    {
+      "name": "customers",
+      "rls": true
+    },
+    {
+      "name": "daily_closings",
+      "rls": true
+    },
+    {
+      "name": "employees",
+      "rls": true
+    },
+    {
+      "name": "expense_categories",
+      "rls": true
+    },
+    {
+      "name": "expenses",
+      "rls": true
+    },
+    {
+      "name": "feature_flags",
+      "rls": true
+    },
+    {
+      "name": "notifications",
+      "rls": true
+    },
+    {
+      "name": "payments",
+      "rls": true
+    },
+    {
+      "name": "platform_admins",
+      "rls": true
+    },
+    {
+      "name": "platform_audit_logs",
+      "rls": true
+    },
+    {
+      "name": "salon_feature_overrides",
+      "rls": true
+    },
+    {
+      "name": "salon_members",
+      "rls": true
+    },
+    {
+      "name": "salon_permissions",
+      "rls": true
+    },
+    {
+      "name": "salons",
+      "rls": true
+    },
+    {
+      "name": "service_categories",
+      "rls": true
+    },
+    {
+      "name": "service_entries",
+      "rls": true
+    },
+    {
+      "name": "service_entry_items",
+      "rls": true
+    },
+    {
+      "name": "services",
+      "rls": true
+    },
+    {
+      "name": "user_profiles",
+      "rls": true
+    }
+  ],
+  "triggers": [
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "salons",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "user_profiles",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "employees",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "customers",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "services",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "service_entries",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "expenses",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.touch()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "appointments",
+      "trigger_name": "touch"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "employees",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "employees",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "customers",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "customers",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "services",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "services",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "service_entries",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "service_entries",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "payments",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "payments",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "expenses",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "expenses",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "daily_closings",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "daily_closings",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "appointments",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "appointments",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "salon_members",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "salon_members",
+      "trigger_name": "audit"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.expense_day()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "expenses",
+      "trigger_name": "expense_open_day"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.expense_day()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "expenses",
+      "trigger_name": "expense_open_day"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.validate_timezone()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "salons",
+      "trigger_name": "validate_timezone"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.validate_timezone()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "salons",
+      "trigger_name": "validate_timezone"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.appointment_valid()",
+      "event_manipulation": "INSERT",
+      "event_object_table": "appointments",
+      "trigger_name": "appointment_valid"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.appointment_valid()",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "appointments",
+      "trigger_name": "appointment_valid"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.expense_delete_day()",
+      "event_manipulation": "DELETE",
+      "event_object_table": "expenses",
+      "trigger_name": "expense_delete_day"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit_delete()",
+      "event_manipulation": "DELETE",
+      "event_object_table": "expenses",
+      "trigger_name": "audit_delete"
+    },
+    {
+      "action_statement": "EXECUTE FUNCTION private.audit_delete()",
+      "event_manipulation": "DELETE",
+      "event_object_table": "appointments",
+      "trigger_name": "audit_delete"
+    }
+  ]
+}

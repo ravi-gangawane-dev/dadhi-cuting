@@ -1,0 +1,26 @@
+Command: npm audit --omit=dev --json
+Started: 2026-12-20T08:32:28.435Z
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 22,
+      "dev": 444,
+      "optional": 179,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 465
+    }
+  }
+}
+
+Exit code: 0

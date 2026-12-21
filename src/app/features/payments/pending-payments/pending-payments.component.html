@@ -1,0 +1,110 @@
+<app-header title="Pending payments" eyebrow="Billing & Payments" [showBack]="true" backUrl="/payments" />
+
+<div class="pd-page">
+  <section class="pd-card pd-hero" aria-label="Outstanding balance">
+    <span class="pd-tile"><app-icon name="clock" [size]="20" /></span>
+    <div>
+      <p class="pd-kicker">Total outstanding balance</p>
+      <strong class="pd-value">{{ formatCurrency(totalPending()) }}</strong>
+      <p class="pd-note">Unpaid invoices across all dates. Collect them from this screen.</p>
+    </div>
+  </section>
+
+  <section class="pd-kpis" aria-label="Pending summary">
+    <article class="pd-card pd-kpi">
+      <p class="pd-kicker">Unpaid invoices</p>
+      <strong class="pd-value sm">{{ pendingInvoices() }}</strong>
+    </article>
+    <article class="pd-card pd-kpi">
+      <p class="pd-kicker">Customers with dues</p>
+      <strong class="pd-value sm">{{ balances().length }}</strong>
+    </article>
+    <article class="pd-card pd-kpi">
+      <p class="pd-kicker">Collected today</p>
+      <strong class="pd-value sm">{{ formatCurrency(store.todayCollected()) }}</strong>
+    </article>
+  </section>
+
+  <div class="pd-search-wrap">
+    <span class="pd-search-icon" aria-hidden="true"><app-icon name="search" [size]="17" /></span>
+    <input
+      class="pd-search"
+      aria-label="Search pending payments"
+      placeholder="Search by customer name"
+      [ngModel]="query()"
+      (ngModelChange)="query.set($event)"
+    />
+  </div>
+
+  <div class="pd-cols">
+    <section aria-label="Outstanding balances">
+      <h2 class="pd-heading">Pending invoices</h2>
+      <div class="pd-card pd-list">
+        @for (row of pendingRows(); track row.id) {
+          <article class="pd-row">
+            <span class="pd-avatar">{{ (row.customerName || 'W').slice(0, 1).toUpperCase() }}</span>
+            <div class="pd-row-copy">
+              <strong>{{ row.customerName || 'Walk-in customer' }}</strong>
+              <span class="pd-meta">{{ row.time }} · {{ row.employeeName || 'Front desk' }}</span>
+            </div>
+            <div class="pd-row-end">
+              <strong>{{ formatCurrency(row.amount) }}</strong>
+              <button type="button" class="pd-btn" (click)="collect(row.invoiceId)">
+                Collect
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <div class="pd-empty">
+            <p class="pd-empty-title">No pending invoices</p>
+            <p class="pd-note">All invoices are paid. Change the search to see more rows.</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section aria-label="Customer balances">
+      <h2 class="pd-heading">Customer balances</h2>
+      <div class="pd-card pd-list">
+        @for (row of balances(); track row.name) {
+          <div class="pd-balance-row">
+            <div class="pd-row-copy">
+              <strong>{{ row.name }}</strong>
+              <span class="pd-meta">{{ row.invoices }} unpaid {{ row.invoices === 1 ? 'invoice' : 'invoices' }}</span>
+            </div>
+            <strong>{{ formatCurrency(row.amount) }}</strong>
+          </div>
+        } @empty {
+          <div class="pd-empty">
+            <p class="pd-empty-title">No customer dues</p>
+            <p class="pd-note">Customers with unpaid invoices will show here.</p>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <section aria-label="Collection history">
+    <div class="pd-history-head">
+      <h2 class="pd-heading">Collection history</h2>
+      <a routerLink="/payments" class="pd-link">View all payments</a>
+    </div>
+    <div class="pd-card pd-list">
+      @for (row of collectionHistory(); track row.id) {
+        <div class="pd-row">
+          <span class="pd-avatar paid">{{ (row.customerName || 'W').slice(0, 1).toUpperCase() }}</span>
+          <div class="pd-row-copy">
+            <strong>{{ row.customerName || 'Walk-in customer' }}</strong>
+            <span class="pd-meta">{{ row.date.slice(0, 10) }} · {{ row.time }} · {{ row.method | uppercase }}</span>
+          </div>
+          <strong class="pd-paid">{{ formatCurrency(row.amount) }}</strong>
+        </div>
+      } @empty {
+        <div class="pd-empty">
+          <p class="pd-empty-title">No collections yet</p>
+          <p class="pd-note">Recorded payments will show here.</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>

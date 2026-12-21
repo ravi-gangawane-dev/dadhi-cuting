@@ -1,21 +1,25 @@
-<header class="dc-header">
+<header class="dc-page-head" [class.has-back]="showBack()">
   @if (showBack()) {
-    <button type="button" class="dc-icon-button" (click)="onBack()" aria-label="Back">
-      <app-icon name="chevron-left" [size]="24" />
+    <button type="button" class="dc-back dc-unrestricted" (click)="onBack()" aria-label="Back">
+      <app-icon name="chevron-left" [size]="18" /><span>Back</span>
     </button>
   }
-  <div class="dc-header-title">
+  <div class="dc-page-head-text">
+    @if (eyebrow()) {
+      <p class="dc-eyebrow">{{ eyebrow() }}</p>
+    }
     <h1>{{ title() }}</h1>
     @if (subtitle()) {
-      <p>{{ subtitle() }}</p>
+      <p class="dc-page-head-subtitle">{{ subtitle() }}</p>
     }
   </div>
   @if (showLanguageToggle()) {
     <button
       type="button"
-      class="dc-language"
+      class="dc-language dc-unrestricted"
       (click)="toggleLanguage()"
-      aria-label="Change language"
+      [attr.aria-label]="i18n.isMarathi() ? 'Switch to English' : 'Switch to Marathi'"
+      [attr.lang]="i18n.isMarathi() ? 'en' : 'mr'"
     >
       {{ i18n.isMarathi() ? 'EN' : 'मराठी' }}
     </button>

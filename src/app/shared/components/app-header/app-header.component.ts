@@ -17,6 +17,7 @@ export class AppHeaderComponent {
   readonly store = inject(SalonStoreService);
 
   readonly title = input.required<string>();
+  readonly eyebrow = input<string>('');
   readonly subtitle = input<string>('');
   readonly showBack = input<boolean>(false);
   readonly backUrl = input<string>('/dashboard');

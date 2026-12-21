@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-20T08:41:55.152Z",
+  "reports": 25,
+  "features": 253,
+  "testRecords": 560,
+  "defects": 29,
+  "sourceFilesUnchanged": 250,
+  "sourceChanged": [],
+  "scannedTextFiles": 97,
+  "failures": [],
+  "limits": "Pattern scan is not exhaustive secret scanning; fixture traces contain synthetic sessions only."
+}

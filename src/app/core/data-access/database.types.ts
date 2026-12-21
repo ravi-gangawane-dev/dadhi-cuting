@@ -13,6 +13,8 @@ export interface SalonRow {
   name_marathi: string;
   tagline: string;
   tagline_marathi: string;
+  date_format: string;
+  receipt_preferences: Json;
   created_at: string;
   updated_at: string;
 }
@@ -31,6 +33,7 @@ export interface CustomerRow extends Base {
   phone: string;
   gender: string | null;
   notes: string;
+  active: boolean;
   updated_at: string;
 }
 export interface CategoryRow {
@@ -45,6 +48,8 @@ export interface ServiceRow extends Base {
   price: number;
   duration_minutes: number;
   active: boolean;
+  description: string;
+  image_url: string | null;
   updated_at: string;
 }
 export interface EntryRow extends Base {

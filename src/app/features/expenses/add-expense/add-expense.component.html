@@ -1,61 +1,164 @@
-<app-header title="Add Expense" [showBack]="true" backUrl="/expenses" />
-<form class="dc-content" (ngSubmit)="saveExpense()">
-  <label class="dc-field"
-    >Expense category<select
-      name="category"
-      [ngModel]="category()"
-      (ngModelChange)="category.set($event)"
-    >
-      @for (cat of categories; track cat) {
-        <option [value]="cat">{{ cat }}</option>
-      }
-    </select></label
-  ><label class="dc-field"
-    >Amount (₹)<input
-      type="number"
-      name="amount"
-      [ngModel]="amount()"
-      (ngModelChange)="amount.set($event)"
-      min="0.01"
-      step="0.01"
-      required /></label
-  ><label class="dc-field"
-    >Expense date<input
-      type="date"
-      name="date"
-      [ngModel]="date()"
-      (ngModelChange)="date.set($event)"
-      required /></label
-  ><label class="dc-field"
-    >Payment method<select
-      name="paidUsing"
-      [ngModel]="paidUsing()"
-      (ngModelChange)="paidUsing.set($event)"
-    >
-      <option value="cash">Cash</option>
-      <option value="upi">UPI</option>
-      <option value="card">Card</option>
-      <option value="bank_transfer">Bank transfer</option>
-    </select></label
-  ><label class="dc-field"
-    >Description<input
-      type="text"
-      name="title"
-      [ngModel]="title()"
-      (ngModelChange)="title.set($event)"
-      required /></label
-  ><label class="dc-field"
-    >Notes (optional)<input
-      type="text"
-      name="notes"
-      [ngModel]="notes()"
-      (ngModelChange)="notes.set($event)" /></label
-  ><label class="dc-field"
-    >Receipt image (optional)<input
-      type="file"
-      accept="image/jpeg,image/png,image/webp,application/pdf"
-      (change)="onFile($event)" /></label
-  ><button class="dc-button" type="submit" [disabled]="store.saving()">
-    {{ store.saving() ? 'Saving…' : 'Save Expense' }}
-  </button>
+<app-header
+  [title]="editId ? 'Edit Expense' : 'Add Expense'"
+  eyebrow="Expense Management"
+  subtitle="Record and organise salon spending"
+  [showBack]="true"
+  backUrl="/expenses"
+/>
+
+<form class="dc-content ae-page" (ngSubmit)="saveExpense()">
+  <div class="ae-layout">
+    <div class="ae-main">
+      <section class="ae-card" aria-labelledby="ae-details-heading">
+        <div class="ae-section-head">
+          <p class="ae-step">Expense details</p>
+          <h2 id="ae-details-heading" class="ae-section-title">Record the expense</h2>
+          <p class="ae-section-sub">Add the amount, category, and payment details for this entry.</p>
+        </div>
+
+        <div class="ae-form-grid">
+          <label class="dc-field ae-field-wide">
+            Description
+            <input
+              type="text"
+              name="title"
+              [ngModel]="title()"
+              (ngModelChange)="title.set($event)"
+              placeholder="e.g. Hair products"
+              required
+            />
+          </label>
+
+          <label class="dc-field">
+            Expense category
+            <select
+              name="category"
+              [ngModel]="category()"
+              (ngModelChange)="category.set($event)"
+            >
+              @for (cat of categories; track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="dc-field">
+            Amount (₹)
+            <input
+              type="number"
+              name="amount"
+              [ngModel]="amount()"
+              (ngModelChange)="amount.set($event)"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </label>
+
+          <label class="dc-field">
+            Expense date
+            <input
+              type="date"
+              name="date"
+              [ngModel]="date()"
+              (ngModelChange)="date.set($event)"
+              required
+            />
+          </label>
+
+          <label class="dc-field">
+            Payment method
+            <select
+              name="paidUsing"
+              [ngModel]="paidUsing()"
+              (ngModelChange)="paidUsing.set($event)"
+            >
+              <option value="cash">Cash</option>
+              <option value="upi">UPI</option>
+              <option value="card">Card</option>
+              <option value="bank_transfer">Bank transfer</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="ae-divider"></div>
+
+        <label class="dc-field">
+          Notes (optional)
+          <input
+            type="text"
+            name="notes"
+            [ngModel]="notes()"
+            (ngModelChange)="notes.set($event)"
+            placeholder="e.g. Monthly stock refill"
+          />
+        </label>
+
+        <label class="dc-field ae-file-field">
+          Receipt image (optional)
+          <span class="ae-file-control">
+            <app-icon name="upload" [size]="18" />
+            <span class="ae-file-copy">
+              <strong>{{ attachment()?.name || 'Choose a receipt' }}</strong>
+              <small>JPEG, PNG, WebP or PDF</small>
+            </span>
+            <input
+              type="file"
+              name="receipt"
+              accept="image/jpeg,image/png,image/webp,application/pdf"
+              (change)="onFile($event)"
+            />
+          </span>
+        </label>
+      </section>
+    </div>
+
+    <aside class="ae-side" aria-label="Expense summary">
+      <section class="ae-card ae-summary-card">
+        <div class="ae-summary-head">
+          <div class="ae-summary-icon" aria-hidden="true">
+            <app-icon name="receipt" [size]="20" />
+          </div>
+          <div>
+            <p class="ae-step">Summary</p>
+            <h2 class="ae-section-title">Entry preview</h2>
+          </div>
+        </div>
+
+        <div class="ae-summary-detail">
+          <span class="ae-summary-label">Expense</span>
+          <strong>{{ title() || 'Untitled expense' }}</strong>
+        </div>
+        <div class="ae-summary-detail">
+          <span class="ae-summary-label">Category</span>
+          <strong>{{ category() || 'General' }}</strong>
+        </div>
+        <div class="ae-summary-detail">
+          <span class="ae-summary-label">Amount</span>
+          <strong class="ae-summary-amount">₹{{ (amount() || 0).toLocaleString('en-IN') }}</strong>
+        </div>
+        <div class="ae-summary-detail">
+          <span class="ae-summary-label">Payment method</span>
+          <strong>{{ paidUsing().replace('_', ' ') }}</strong>
+        </div>
+        <div class="ae-summary-detail">
+          <span class="ae-summary-label">Date</span>
+          <strong>{{ date() || 'Not selected' }}</strong>
+        </div>
+
+        @if (notes().trim()) {
+          <div class="ae-summary-detail">
+            <span class="ae-summary-label">Notes</span>
+            <strong>{{ notes() }}</strong>
+          </div>
+        }
+
+        <button type="submit" class="dc-button ae-save-btn" [disabled]="store.saving()">
+          {{ store.saving() ? 'Saving…' : 'Save Expense' }}
+        </button>
+
+        <p class="ae-note">A receipt can be attached now or added later when editing this expense.</p>
+      </section>
+    </aside>
+  </div>
 </form>

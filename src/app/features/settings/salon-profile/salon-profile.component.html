@@ -1,64 +1,247 @@
-<app-header title="Salon Profile" [showBack]="true" backUrl="/settings" />
-<div class="dc-content">
-  <section class="dc-login-brand !min-h-0 !rounded-2xl">
-    <img src="assets/images/dadhicutting-logo.svg" alt="DadhiCutting" class="dc-brand-logo" />
-    <p>Salon management</p>
-  </section>
-  <form [formGroup]="form" (ngSubmit)="save()" class="dc-stack">
-    <label class="dc-field"
-      >Salon name<input formControlName="name" type="text" />
-      @if (hasError('name')) {
-        <span class="dc-error">Please enter a valid salon name.</span>
-      }</label
-    ><label class="dc-field"
-      >Phone number<input formControlName="phone" type="tel" />
-      @if (hasError('phone')) {
-        <span class="dc-error">Please enter a valid phone number.</span>
-      }</label
-    ><label class="dc-field"
-      >Address / city<input formControlName="city" type="text" />
-      @if (hasError('city')) {
-        <span class="dc-error">Please enter a valid address / city.</span>
-      }</label
-    ><label class="dc-field"
-      >Opening time<input formControlName="openingTime" type="text" />
-      @if (hasError('openingTime')) {
-        <span class="dc-error">Please enter a valid opening time.</span>
-      }</label
-    ><label class="dc-field"
-      >Closing time<input formControlName="closingTime" type="text" />
-      @if (hasError('closingTime')) {
-        <span class="dc-error">Please enter a valid closing time.</span>
-      }</label
-    ><label class="dc-field"
-      >Salon timezone<input formControlName="timezone" type="text" />
-      @if (hasError('timezone')) {
-        <span class="dc-error">Please enter a valid salon timezone.</span>
-      }
-    </label>
-    <div class="dc-chips">
-      <button
-        type="button"
-        class="dc-chip"
-        [class.active]="selectedLanguage() === 'en'"
-        (click)="setLanguage('en')"
-      >
-        English</button
-      ><button
-        type="button"
-        class="dc-chip"
-        [class.active]="selectedLanguage() === 'mr'"
-        (click)="setLanguage('mr')"
-      >
-        मराठी
+<app-header
+  title="Salon Profile"
+  subtitle="Manage your salon information and how it appears to customers"
+  [showBack]="true"
+  backUrl="/settings"
+  [showLanguageToggle]="false"
+/>
+<div class="dc-content sp-content">
+  <div class="sp-layout">
+    <form class="sp-card" [formGroup]="form" (ngSubmit)="save()">
+      <div class="sp-top">
+        <div class="sp-logo-block">
+          <span class="sp-label">Salon Logo <app-icon name="info" [size]="14" /></span>
+          <div class="sp-logo-row">
+            <div class="sp-logo-wrap">
+              <div class="sp-logo-tile">
+                @if (logoUrl()) {
+                  <img [src]="logoUrl()" alt="Salon logo" />
+                } @else {
+                  <span class="sp-logo-monogram">{{ previewInitials() }}</span>
+                  <span class="sp-logo-name">{{ previewName() }}</span>
+                }
+              </div>
+              <label
+                class="sp-logo-edit"
+                [class.busy]="logoBusy()"
+                title="Change logo"
+                aria-label="Change salon logo"
+              >
+                <app-icon [name]="logoBusy() ? 'upload' : 'edit'" [size]="15" />
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  [disabled]="logoBusy()"
+                  (change)="uploadLogo($event)"
+                  class="sp-file"
+                  aria-label="Change salon logo"
+                />
+              </label>
+            </div>
+            <div class="sp-logo-actions">
+              <p class="sp-hint">Recommended: 200 x 200px · PNG, JPG</p>
+              @if (logoError()) {
+                <p class="sp-error" role="alert">{{ logoError() }}</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-right">
+          <label class="sp-label" for="spName"
+            >Salon Name <span class="sp-req">*</span></label
+          >
+          <input id="spName" class="sp-input" formControlName="name" maxlength="100" />
+          <p class="sp-counter">{{ nameLength() }} / 100</p>
+          @if (hasError('name')) {
+            <p class="sp-error">Please enter a valid salon name.</p>
+          }
+          <label class="sp-label sp-desc-label" for="spDesc"
+            >Salon Description <app-icon name="info" [size]="14" /></label
+          >
+          <textarea
+            id="spDesc"
+            class="sp-input sp-textarea"
+            formControlName="description"
+            maxlength="500"
+            rows="4"
+          ></textarea>
+          <p class="sp-counter">{{ descriptionLength() }} / 500</p>
+        </div>
+      </div>
+
+      <div class="sp-grid">
+        <div class="sp-group">
+          <label class="sp-label" for="spAddress"
+            >Business Address <span class="sp-req">*</span></label
+          >
+          <div class="sp-icon-input">
+            <app-icon name="map-pin" [size]="18" />
+            <input id="spAddress" formControlName="city" placeholder="Street, city, PIN" />
+          </div>
+          @if (hasError('city')) {
+            <p class="sp-error">Please enter a valid address / city.</p>
+          }
+        </div>
+
+        <div class="sp-group">
+          <label class="sp-label" for="spPhone"
+            >Contact Number <span class="sp-req">*</span></label
+          >
+          <div class="sp-icon-input">
+            <app-icon name="phone" [size]="18" />
+            <input id="spPhone" formControlName="phone" type="tel" placeholder="+91 98765 43210" />
+          </div>
+          @if (hasError('phone')) {
+            <p class="sp-error">Please enter a valid phone number.</p>
+          }
+        </div>
+
+        <div class="sp-group">
+          <label class="sp-label" for="spEmail"
+            >Email Address <span class="sp-req">*</span></label
+          >
+          <div class="sp-icon-input">
+            <app-icon name="mail" [size]="18" />
+            <input id="spEmail" formControlName="email" type="email" placeholder="info@salon.com" />
+          </div>
+          @if (hasError('email')) {
+            <p class="sp-error">Please enter a valid email address.</p>
+          }
+        </div>
+
+        <div class="sp-group">
+          <label class="sp-label" for="spHours">Business Opening Hours</label>
+          <div class="sp-icon-input">
+            <app-icon name="clock" [size]="18" />
+            <select
+              id="spHours"
+              [value]="hoursValue()"
+              (change)="onHoursChange($event)"
+              aria-label="Business opening hours"
+            >
+              @for (range of hoursOptions(); track range.value) {
+                <option [value]="range.value">{{ range.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="sp-group sp-holidays">
+          <span class="sp-label">Weekly Holidays</span>
+          <div class="sp-holiday-box">
+            <div class="sp-holiday-field">
+              <app-icon name="calendar" [size]="18" />
+              <div class="sp-holiday-values">
+                @for (day of holidays(); track day) {
+                  <span class="sp-tag">
+                    {{ day }}
+                    <button
+                      type="button"
+                      class="sp-tag-x dc-unrestricted"
+                      [attr.aria-label]="'Remove ' + day"
+                      (click)="removeHoliday(day)"
+                    >
+                      ×
+                    </button>
+                  </span>
+                } @empty {
+                  <span class="sp-placeholder">Select weekly holidays</span>
+                }
+              </div>
+              <button
+                type="button"
+                class="sp-holiday-toggle dc-unrestricted"
+                [attr.aria-expanded]="holidayOpen()"
+                aria-label="Choose weekly holidays"
+                (click)="holidayOpen.set(!holidayOpen())"
+              >
+                <app-icon name="chevron-down" [size]="18" />
+              </button>
+            </div>
+            @if (holidayOpen()) {
+              <div class="sp-dropdown" role="group" aria-label="Weekly holidays">
+                @for (day of weekDays; track day) {
+                  <label class="sp-option">
+                    <input
+                      type="checkbox"
+                      [checked]="isHoliday(day)"
+                      (change)="toggleHoliday(day)"
+                    />
+                    <span>{{ day }}</span>
+                  </label>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="sp-group sp-toggle-group">
+          <label class="sp-toggle-row" for="spInfoEditing">
+            <span class="sp-label sp-toggle-label">Business Information Editing</span>
+            <span class="sp-switch">
+              <input id="spInfoEditing" type="checkbox" formControlName="businessInfoEditable" />
+              <span class="sp-slider" aria-hidden="true"></span>
+            </span>
+          </label>
+          <p class="sp-hint">Allow customers to view and edit business information</p>
+        </div>
+      </div>
+
+      <button type="submit" class="sp-save" [disabled]="isSaving()">
+        <app-icon name="save" [size]="18" />
+        {{ isSaving() ? 'Saving…' : 'Save Profile' }}
       </button>
-    </div>
-    <app-file-upload kind="logo" [recordId]="store.salon().id" label="Salon logo" /><button
-      type="submit"
-      class="dc-button"
-      [disabled]="isSaving()"
-    >
-      {{ isSaving() ? 'Saving…' : 'Save Profile' }}
-    </button>
-  </form>
+    </form>
+
+    <aside class="sp-preview" aria-label="Salon profile preview">
+      <div class="sp-preview-head">
+        <app-icon name="eye" [size]="18" />
+        <span>Salon Profile Preview</span>
+      </div>
+      <div class="sp-preview-cover">
+        <img src="assets/images/salon-cover.jpg" alt="Salon interior" />
+      </div>
+      <div class="sp-preview-avatar">
+        @if (logoUrl()) {
+          <img [src]="logoUrl()" alt="Salon logo" />
+        } @else {
+          <span class="sp-preview-monogram">{{ previewInitials() }}</span>
+          <span class="sp-preview-name">{{ previewName() }}</span>
+        }
+      </div>
+      <div class="sp-preview-body">
+        <h2>{{ previewName() }}</h2>
+        @if (previewDescription()) {
+          <p class="sp-preview-desc">{{ previewDescription() }}</p>
+        }
+        <hr />
+        <div class="sp-preview-grid">
+          <div class="sp-preview-item">
+            <app-icon name="map-pin" [size]="17" />
+            <span>{{ previewAddress() || 'Address not set' }}</span>
+          </div>
+          <div class="sp-preview-item">
+            <app-icon name="phone" [size]="17" />
+            <span>{{ previewPhone() || 'Phone not set' }}</span>
+          </div>
+          <div class="sp-preview-item sp-preview-wide">
+            <app-icon name="mail" [size]="17" />
+            <span>{{ previewEmail() || 'Email not set' }}</span>
+          </div>
+          <div class="sp-preview-item">
+            <app-icon name="clock" [size]="17" />
+            <span>{{ previewHours() }}</span>
+          </div>
+          <div class="sp-preview-item">
+            <app-icon name="calendar" [size]="17" />
+            <span>Closed on<br /><strong>{{ holidaysText() }}</strong></span>
+          </div>
+        </div>
+        <button type="button" class="sp-visit" (click)="onVisitSalonPage()">
+          Visit Salon Page <app-icon name="arrow-right" [size]="16" />
+        </button>
+      </div>
+    </aside>
+  </div>
 </div>

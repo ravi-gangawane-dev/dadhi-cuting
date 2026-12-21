@@ -1,75 +1,153 @@
-<app-header title="Daily Closing" [showBack]="true" backUrl="/dashboard" />
-<div class="dc-content">
-  <label class="dc-field">Closing date<input type="date" [value]="store.today()" readonly /></label>
+<app-header title="Daily closing" eyebrow="Daily Closing" [showBack]="true" backUrl="/dashboard" />
+
+<div class="cl-page">
+  <div class="cl-top">
+    <label class="cl-field cl-date">
+      <span>Closing date</span>
+      <input type="date" [value]="store.today()" readonly />
+    </label>
+    <span class="cl-pill" [class.green]="isClosed()">
+      <app-icon [name]="isClosed() ? 'check' : 'clock'" [size]="13" />
+      {{ isClosed() ? 'Closed' : 'Open day' }}
+    </span>
+  </div>
+
   @if (isClosed()) {
-    <p class="dc-summary" role="status">Day Closed Successfully</p>
+  <p class="cl-closed" role="status">
+    <app-icon name="check" [size]="16" />
+    <span>Day Closed Successfully</span>
+  </p>
   }
-  <section class="dc-summary dc-stack">
-    <div class="dc-row justify-between">
-      <span>Total revenue</span><strong>{{ formatCurrency(totalRevenue()) }}</strong>
-    </div>
-    <div class="dc-row justify-between">
-      <span>Total expenses</span><strong>{{ formatCurrency(totalExpenses()) }}</strong>
-    </div>
-    <div class="dc-row justify-between">
-      <span>Net earnings</span><strong>{{ formatCurrency(todayKPIs().netResult) }}</strong>
-    </div>
-  </section>
-  <h2 class="dc-heading">Payment breakdown</h2>
-  <div class="dc-card dc-row justify-between">
-    <span>Cash</span><strong>{{ formatCurrency(cashCollected()) }}</strong>
-  </div>
-  <div class="dc-card dc-row justify-between">
-    <span>UPI</span><strong>{{ formatCurrency(upiCollected()) }}</strong>
-  </div>
-  <div class="dc-card dc-row justify-between">
-    <span>Card</span><strong>{{ formatCurrency(store.paymentMethodTotals().card) }}</strong>
-  </div>
-  <div class="dc-grid">
-    <label class="dc-field"
-      >Opening cash<input
-        name="openingCash"
-        type="number"
-        [ngModel]="openingCash()"
-        (ngModelChange)="openingCash.set($event)"
-        min="0"
-        step="0.01"
-        [disabled]="isClosed()" /></label
-    ><label class="dc-field"
-      >Counted cash<input
-        name="countedCash"
-        type="number"
-        [ngModel]="countedCash()"
-        (ngModelChange)="countedCash.set($event)"
-        min="0"
-        step="0.01"
-        [disabled]="isClosed()"
-    /></label>
-  </div>
-  <div class="dc-card dc-stack">
-    <div class="dc-row justify-between">
-      <span>Expected cash</span><strong>{{ formatCurrency(expectedCash()) }}</strong>
-    </div>
-    <div class="dc-row justify-between">
-      <span>Cash difference</span
-      ><strong class="text-2xl" [class.dc-error]="difference() !== 0">{{
-        formatCurrency(difference())
-      }}</strong>
-    </div>
-  </div>
-  <button class="dc-button" (click)="closeDay()" [disabled]="isClosed() || isClosing()">
-    {{ isClosing() ? 'Closing…' : 'Close Business Day' }}
-  </button>
-  <details class="dc-card">
-    <summary>Closing history</summary>
-    @for (day of store.closingHistory(); track day.id) {
-      <div class="dc-row justify-between py-3">
-        <span>{{ day.date }}</span
-        ><span>Difference {{ formatCurrency(day.variance) }}</span>
+
+  <section class="cl-kpis" aria-label="Today's summary">
+    <article class="cl-card cl-kpi">
+      <span class="cl-tile"><app-icon name="rupee" [size]="18" /></span>
+      <div>
+        <p class="cl-label">Total revenue</p>
+        <strong class="cl-value">{{ formatCurrency(totalRevenue()) }}</strong>
       </div>
-    } @empty {
-      <p class="dc-muted">No closed days yet.</p>
-    }
+    </article>
+    <article class="cl-card cl-kpi">
+      <span class="cl-tile"><app-icon name="receipt" [size]="18" /></span>
+      <div>
+        <p class="cl-label">Total expenses</p>
+        <strong class="cl-value">{{ formatCurrency(totalExpenses()) }}</strong>
+      </div>
+    </article>
+    <article class="cl-card cl-kpi">
+      <span class="cl-tile"><app-icon name="trending-up" [size]="18" /></span>
+      <div>
+        <p class="cl-label">Net earnings</p>
+        <strong class="cl-value">{{ formatCurrency(todayKPIs().netResult) }}</strong>
+      </div>
+    </article>
+  </section>
+
+  <div class="cl-cols">
+    <section class="cl-card" aria-label="Payment breakdown">
+      <div class="cl-card-head">
+        <div>
+          <h2>Payment breakdown</h2>
+          <p class="cl-note">Collected today by payment method</p>
+        </div>
+      </div>
+      <div class="cl-bar" aria-hidden="true">
+        @if (paymentTotal() > 0) {
+        @if (cashCollected() > 0) {
+        <span [style.width.%]="share(cashCollected())" style="background: #8a5a3c"></span>
+        }
+        @if (upiCollected() > 0) {
+        <span [style.width.%]="share(upiCollected())" style="background: #c39a6b"></span>
+        }
+        @if (cardCollected() > 0) {
+        <span [style.width.%]="share(cardCollected())" style="background: #e6d6bd"></span>
+        }
+        }
+      </div>
+      <div class="cl-pay-list">
+        <div class="cl-pay-row">
+          <span class="cl-pay-name"><i style="background: #8a5a3c"></i>Cash</span>
+          <strong>{{ formatCurrency(cashCollected()) }}</strong>
+        </div>
+        <div class="cl-pay-row">
+          <span class="cl-pay-name"><i style="background: #c39a6b"></i>UPI</span>
+          <strong>{{ formatCurrency(upiCollected()) }}</strong>
+        </div>
+        <div class="cl-pay-row">
+          <span class="cl-pay-name"><i style="background: #e6d6bd"></i>Card</span>
+          <strong>{{ formatCurrency(cardCollected()) }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="cl-card" aria-label="Cash reconciliation">
+      <div class="cl-card-head">
+        <div>
+          <h2>Cash reconciliation</h2>
+          <p class="cl-note">Enter opening and counted cash to check the drawer</p>
+        </div>
+      </div>
+      <div class="cl-inputs">
+        <label class="cl-field">
+          <span>Opening cash</span>
+          <input name="openingCash" type="number" [ngModel]="openingCash()" (ngModelChange)="openingCash.set($event)"
+            min="0" step="0.01" [disabled]="isClosed()" />
+        </label>
+        <label class="cl-field">
+          <span>Counted cash</span>
+          <input name="countedCash" type="number" [ngModel]="countedCash()" (ngModelChange)="countedCash.set($event)"
+            min="0" step="0.01" [disabled]="isClosed()" />
+        </label>
+      </div>
+      <div class="cl-cash-rows">
+        <div class="cl-row">
+          <span>Expected cash</span>
+          <strong>{{ formatCurrency(expectedCash()) }}</strong>
+        </div>
+        <div class="cl-row">
+          <span>Cash difference</span>
+          <span class="cl-diff-wrap">
+            <strong class="cl-diff" [class.good]="difference() === 0" [class.bad]="difference() !== 0">
+              {{ formatCurrency(difference()) }}
+            </strong>
+            <span class="cl-diff-note" [class.good]="difference() === 0" [class.bad]="difference() !== 0">
+              {{ differenceLabel() }}
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cl-actions">
+    <button type="button" class="cl-btn cl-btn-primary" (click)="closeDay()" [disabled]="isClosed() || isClosing()">
+      <app-icon name="lock" [size]="15" />
+      <span>{{ isClosing() ? 'Closing…' : 'Close Business Day' }}</span>
+    </button>
+    <a routerLink="/reports" class="cl-btn cl-btn-ghost">
+      <span>View reports</span>
+      <app-icon name="arrow-right" [size]="15" />
+    </a>
+    <a routerLink="/closing/history" class="cl-btn cl-btn-ghost">
+      <span>Closing history</span>
+      <app-icon name="arrow-right" [size]="15" />
+    </a>
+  </div>
+
+  <details class="cl-card cl-history">
+    <summary>
+      <span>Closing history</span>
+      <span class="cl-pill">{{ store.closingHistory().length }} closed</span>
+    </summary>
+    <div class="cl-history-list">
+      @for (day of store.closingHistory(); track day.id) {
+      <div class="cl-row">
+        <span>{{ day.date }}</span>
+        <span class="cl-diff-note" [class.bad]="day.variance !== 0">Difference {{ formatCurrency(day.variance) }}</span>
+      </div>
+      } @empty {
+      <p class="cl-note cl-empty">No closed days yet.</p>
+      }
+    </div>
   </details>
-  <a routerLink="/reports" class="dc-button dc-outline">View reports</a>
 </div>

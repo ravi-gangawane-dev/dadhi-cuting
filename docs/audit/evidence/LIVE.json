@@ -1,0 +1,9 @@
+{
+  "id": "LIVE",
+  "command": "node scripts/audit/live-readonly.mjs",
+  "started": "2026-12-18T18:03:26.001Z",
+  "ended": "2026-12-18T18:04:17.223Z",
+  "durationMs": 51222,
+  "exitCode": 0,
+  "log": "evidence/LIVE.log"
+}

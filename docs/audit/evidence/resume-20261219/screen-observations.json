@@ -1,0 +1,729 @@
+[
+  {
+    "screen": "01_Login",
+    "path": "/auth/login",
+    "text": "SALON · BOOKING · MANAGEMENT\n\nWelcome back\n\nSign in to manage your salon\n\nMobile number or email\nPassword\nForgot password?\nSign in\nRecover access with OTP\n\nNew to DadhiCutting? Create an account",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "mobile",
+        "readOnly": false,
+        "label": "Mobile number or email",
+        "placeholder": "Mobile number or email"
+      },
+      {
+        "tag": "INPUT",
+        "type": "password",
+        "name": "pwd",
+        "readOnly": false,
+        "label": "Password",
+        "placeholder": "Enter your password"
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 1,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Welcome back"
+      }
+    ]
+  },
+  {
+    "screen": "02_Dashboard",
+    "path": "/dashboard",
+    "text": "Welcome back\n\nSalon overview\n\nTest Salon · 2026-12-19\n\nToday's revenue\n\n₹200\n\nTotal services\n\n1\n\nCustomers\n\n1\n\nPending dues\n\n₹50\n\nExpenses\n\n₹30\nQuick actions\nAdd service\nCustomers\nPayment\nBooking\nRecent services\nView all\nW\nWalk-in customer\n\nTest Haircut · Test Barber\n\n₹200\n\n11:34 pm\n\nStaff performance\nTB\nTest Barber\n\n1 services today\n\n₹200\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "smallTargets": 2,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Salon overview"
+      },
+      {
+        "level": "H2",
+        "text": "Quick actions"
+      },
+      {
+        "level": "H2",
+        "text": "Recent services"
+      },
+      {
+        "level": "H2",
+        "text": "Staff performance"
+      }
+    ]
+  },
+  {
+    "screen": "03_Add_Service",
+    "path": "/services/new",
+    "text": "Add Service\nमराठी\nCustomer (optional)\nWalk-in customer\nSelect employee\nTest Barber\nSelect services\nTest Haircut\n₹200\nDiscount (₹)\n\nEstimated total\n\n₹0\n\n0 services\n\nThe bill is saved as unpaid. Collect full or partial payment in the next step.\n\nContinue to payment\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Search services",
+        "placeholder": "Search services"
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "discount",
+        "readOnly": false,
+        "label": "Discount (₹)",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Add Service"
+      },
+      {
+        "level": "H2",
+        "text": "Select employee"
+      },
+      {
+        "level": "H2",
+        "text": "Select services"
+      }
+    ]
+  },
+  {
+    "screen": "04_Services___Pricing",
+    "path": "/catalog/services",
+    "text": "Services & Pricing\nमराठी\nAll\nHair\n Include archived services\nT\nTest Haircut\n\n30 min · Hair\n\n₹200\nEdit\nArchive\n+ Add New Service\nManage categories\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Search services",
+        "placeholder": "Search services or categories"
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": " Include archived services",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 1,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Services & Pricing"
+      }
+    ]
+  },
+  {
+    "screen": "05_Employee_List",
+    "path": "/employees",
+    "text": "Employee List\nमराठी\n Include archived employees\nTB\nTest Barber\n\nbarber · Active\n\n1\njobs today\nEdit\nCreate login\nArchive\n\nLogin status: no account yet\n\n+ Add Team Member\n\n1 services · ₹200 earned today\n\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Search employees",
+        "placeholder": "Search employees"
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": " Include archived employees",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 1,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Employee List"
+      }
+    ]
+  },
+  {
+    "screen": "06_Employee_Profile",
+    "path": "/employees/217bc04b-0e7f-457c-9bb6-a641c196e746",
+    "text": "Employee Profile\nमराठी\nTB\nTest Barber\n\nbarber · Active\n\nEmployee photo\n1\n\nServices today\n\n₹200\n\nRevenue today\n\n25%\n\nCommission\n\nContact & details\n\nPhone\n\n9876543210\n\nJoined\n\n2026-12-19\nEstimated commission today\n₹50\nRecent services\nWalk-in customer\n₹200\nCapabilities\n\nExtra access beyond this role's standard permissions.\n\nRecord visits & payments\n\nCreate invoices and collect receipts\n\nManage customers\n\nAdd and edit customer records\n\nManage appointments\n\nAdd, edit and cancel bookings\n\nManage services & pricing\n\nEdit the service catalog\n\nManage expenses\n\nRecord shop expenses\n\nActivity history\n\nLoading activity…\n\nManage employee\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "file",
+        "name": "",
+        "readOnly": false,
+        "label": "Employee photo",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": "Record visits & payments",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": "Manage customers",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": "Manage appointments",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": "Manage services & pricing",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": "Manage expenses",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 5,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Employee Profile"
+      },
+      {
+        "level": "H2",
+        "text": "Test Barber"
+      },
+      {
+        "level": "H2",
+        "text": "Contact & details"
+      },
+      {
+        "level": "H2",
+        "text": "Recent services"
+      },
+      {
+        "level": "H2",
+        "text": "Capabilities"
+      },
+      {
+        "level": "H2",
+        "text": "Activity history"
+      }
+    ]
+  },
+  {
+    "screen": "07_Customer_List",
+    "path": "/customers",
+    "text": "Customer List\nमराठी\n Include archived customers\nTC\nTest Customer\nLast visit No visits • 0 visits\nEdit customer\nArchive\nPrevious\n1 customers · Page 1\nNext\n+ Add Customer\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Name or mobile number",
+        "placeholder": "Name or mobile number"
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": " Include archived customers",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 1,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Customer List"
+      }
+    ]
+  },
+  {
+    "screen": "08_Customer_Profile",
+    "path": "/customers/68778538-a261-4c58-8a05-2c25788acade",
+    "text": "Customer Profile\nमराठी\nTC\nTest Customer\n\nNew customer\n\n0\n\nTotal visits\n\n₹0\n\nTotal spend\n\nNo visits\n\nLast visit\n\nContact & preferences\n\nPhone\n\nAnonymous\n\nPreferences\n\nNo preferences recorded\n\nRecent visits\n\nNo services recorded.\n\n+ Create New Bill\nManage customer\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Customer Profile"
+      },
+      {
+        "level": "H2",
+        "text": "Test Customer"
+      },
+      {
+        "level": "H2",
+        "text": "Contact & preferences"
+      },
+      {
+        "level": "H2",
+        "text": "Recent visits"
+      }
+    ]
+  },
+  {
+    "screen": "09_Payments",
+    "path": "/payments",
+    "text": "Payments\nमराठी\nALL\nCASH\nUPI\nPENDING\n\nCollected today\n\n₹150\n\nRecent payments\nView all\nW\nWalk-in customer\n\nCASH · 11:34 pm\n\n₹150\n\npaid\n\nView receiptReverse receipt\nW\nWalk-in customer\n\nPENDING · 11:34 pm\n\n₹50\n\npending\n\nView receiptVoid invoice\n+ Collect Payment\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Search transactions",
+        "placeholder": "Search transactions"
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Payments"
+      },
+      {
+        "level": "H2",
+        "text": "Recent payments"
+      }
+    ]
+  },
+  {
+    "screen": "10_Collect_Payment",
+    "path": "/payments/collect?invoiceId=c474a470-a924-45f6-aa30-e4d5b52527d1",
+    "text": "Collect Payment\nमराठी\nCustomer\nW\nWalk-in customer\n\nTest Barber\n\nBill details\nTest Haircut\n₹200\nDiscount\n₹0\nPayment method\nCASH\nUPI\nCARD\nSPLIT\nPay later\nOutstanding\n₹50\nAmount received\nReceipt / reference (optional)\nI have confirmed receipt of this payment.\n\nUPI and card receipts are recorded manually. Confirm settlement before saving.\n\nConfirm received payment ₹50\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "amount",
+        "readOnly": false,
+        "label": "Amount received",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "reference",
+        "readOnly": false,
+        "label": "Receipt / reference (optional)",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "name": "",
+        "readOnly": false,
+        "label": "I have confirmed receipt of this payment.",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 1,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Collect Payment"
+      },
+      {
+        "level": "H2",
+        "text": "Customer"
+      },
+      {
+        "level": "H2",
+        "text": "Bill details"
+      },
+      {
+        "level": "H2",
+        "text": "Payment method"
+      }
+    ]
+  },
+  {
+    "screen": "11_Expenses",
+    "path": "/expenses",
+    "text": "Expenses\nमराठी\nAll\nShop supplies\nFrom\nTo\n\nTOTAL EXPENSES IN PERIOD\n\n₹30\n\nT\nTest supplies\n\n2026-12-19 · Shop supplies · cash\n\n₹30\nEdit\nDelete\n+ Add Expense\nManage expense categories\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "from",
+        "readOnly": false,
+        "label": "From",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "to",
+        "readOnly": false,
+        "label": "To",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Expenses"
+      }
+    ]
+  },
+  {
+    "screen": "12_Add_Expense",
+    "path": "/expenses/new",
+    "text": "Add Expense\nमराठी\nExpense category\nShop supplies\nAmount (₹)\nExpense date\nPayment method\nCash\nUPI\nCard\nBank transfer\nDescription\nNotes (optional)\nReceipt image (optional)\nSave Expense\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "category",
+        "label": "Expense category\nShop supplies",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "amount",
+        "readOnly": false,
+        "label": "Amount (₹)",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "date",
+        "readOnly": false,
+        "label": "Expense date",
+        "placeholder": null
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "paidUsing",
+        "label": "Payment method\nCash\nUPI\nCard\nBank transfer",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "title",
+        "readOnly": false,
+        "label": "Description",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "notes",
+        "readOnly": false,
+        "label": "Notes (optional)",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "file",
+        "name": "",
+        "readOnly": false,
+        "label": "Receipt image (optional)",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Add Expense"
+      }
+    ]
+  },
+  {
+    "screen": "13_Daily_Closing",
+    "path": "/closing",
+    "text": "Daily Closing\nमराठी\nClosing date\n\nDay Closed Successfully\n\nTotal revenue\n₹200\nTotal expenses\n₹30\nNet earnings\n₹170\nPayment breakdown\nCash\n₹150\nUPI\n₹0\nCard\n₹0\nOpening cash\nCounted cash\nExpected cash\n₹170\nCash difference\n₹0\nClose Business Day\nClosing history\nView reports\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "readOnly": true,
+        "label": "Closing date",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "openingCash",
+        "readOnly": false,
+        "label": "Opening cash",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "number",
+        "name": "countedCash",
+        "readOnly": false,
+        "label": "Counted cash",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Daily Closing"
+      },
+      {
+        "level": "H2",
+        "text": "Payment breakdown"
+      }
+    ]
+  },
+  {
+    "screen": "14_Reports___Insights",
+    "path": "/reports",
+    "text": "Reports & Insights\nमराठी\nFrom\nTo\nToday\nThis Week\nThis Month\nThis Year\n\nTotal revenue\n\n₹200\n\nDaily revenue\n2026-12-01\n2026-12-19\nView chart data\nKey insights\nServices completed\n1\nCustomer visits\n1\nPending dues\n₹50\nTop services\nTest Haircut\n₹200\n\n1 services\n\nEmployee performance\nTest Barber\n₹200\nExport CSV\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "readOnly": false,
+        "label": "From",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "date",
+        "name": "",
+        "readOnly": false,
+        "label": "To",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Reports & Insights"
+      },
+      {
+        "level": "H3",
+        "text": "Daily revenue"
+      },
+      {
+        "level": "H2",
+        "text": "Key insights"
+      },
+      {
+        "level": "H2",
+        "text": "Top services"
+      },
+      {
+        "level": "H2",
+        "text": "Employee performance"
+      }
+    ]
+  },
+  {
+    "screen": "15_Notifications",
+    "path": "/notifications",
+    "text": "Notifications\nमराठी\nAll\nUnread\nPayment\nPending\nClosing\n\n1 unread\n\nMark all read\nPayment received\n\nA payment was recorded for this salon.\n\n11:34 pm\n\n●\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Notifications"
+      }
+    ]
+  },
+  {
+    "screen": "16_Settings",
+    "path": "/settings",
+    "text": "Settings\nमराठी\nSalon Profile\nTeam & Permissions\nServices & Pricing\nPayments\nLanguage\nNotifications\nReports & Analytics\nDaily Closing\nLanguage: English\nDate format\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD\nUpdate date format\nReceipt preferences\nYour account & mobile verification\nLog out\n\nDadhiCutting · 1.0.0\n\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "dateFormat",
+        "label": "Date format\nDD/MM/YYYY\nMM/DD/YYYY\nYYYY-MM-DD",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Settings"
+      }
+    ]
+  },
+  {
+    "screen": "17_Salon_Profile",
+    "path": "/settings/salon",
+    "text": "Salon Profile\nमराठी\n\nSalon management\n\nSalon name\nPhone number\nAddress / city\nOpening time\nClosing time\nSalon timezone\nEnglish\nमराठी\nSalon logo\nSave Profile\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Salon name",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "tel",
+        "name": "",
+        "readOnly": false,
+        "label": "Phone number",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Address / city",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Opening time",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Closing time",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "",
+        "readOnly": false,
+        "label": "Salon timezone",
+        "placeholder": null
+      },
+      {
+        "tag": "INPUT",
+        "type": "file",
+        "name": "",
+        "readOnly": false,
+        "label": "Salon logo",
+        "placeholder": null
+      }
+    ],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Salon Profile"
+      }
+    ]
+  },
+  {
+    "screen": "18_Appointments",
+    "path": "/appointments",
+    "text": "Appointments\nमराठी\nAll\nToday\nUpcoming\nCompleted\nSalon schedule\n10:30\nT\nTest Customer\n\nHaircut\n\n2026-12-19 · Booked\n\nDone\nCancel\nEdit\nDelete\n+ New Appointment\nHome\nServices\nAdd\nPayments\nMore",
+    "inputs": [],
+    "unnamedButtons": 0,
+    "smallTargets": 0,
+    "unlabelledInputs": 0,
+    "lang": "en",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Appointments"
+      },
+      {
+        "level": "H2",
+        "text": "Salon schedule"
+      }
+    ]
+  }
+]

@@ -61,6 +61,8 @@ try {
         opening_hours: { opening: '09:00', closing: '21:00' },
         timezone: 'Asia/Kolkata',
         language: 'en',
+        date_format: 'DD/MM/YYYY',
+        receipt_preferences: {},
         name_marathi: '',
         tagline: '',
         tagline_marathi: '',
@@ -318,7 +320,9 @@ try {
     [430, 932],
     [768, 1024],
     [1024, 768],
+    [1280, 800],
     [1440, 900],
+    [1920, 1080],
   ];
   async function captureScreen(name, path) {
     await page.goto('http://127.0.0.1:4173' + path);
@@ -334,7 +338,8 @@ try {
       }));
       const lastControlClear = await page.evaluate(() => {
         window.scrollTo(0, document.documentElement.scrollHeight);
-        const nav=document.querySelector('.dc-bottom-nav')?.getBoundingClientRect();
+        const navEl=document.querySelector('.dc-bottom-nav');
+        const nav=navEl && navEl.getClientRects().length ? navEl.getBoundingClientRect() : null;
         const controls=[...document.querySelectorAll('main button,main a,main input,main select,main textarea')].filter(el=>el.checkVisibility() && el.getBoundingClientRect().height>0);
         const last=controls.at(-1)?.getBoundingClientRect();
         const clear=!last || last.bottom <= (nav?.top ?? innerHeight)+1;
@@ -368,12 +373,12 @@ try {
     await page.locator('input[name=pwd]').fill('test-password');
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await page.waitForURL('**/dashboard');
-    await page.getByText('Salon overview').waitFor();
+    await page.getByText('Business overview').waitFor();
     assert.equal(loginCount, 1);
   });
   await check('session survives reload', async () => {
     await page.reload();
-    await page.getByText('Salon overview').waitFor();
+    await page.getByText('Business overview').waitFor();
     assert.equal(loginCount, 1);
   });
   await check('create employee through existing dialog', async () => {
@@ -454,7 +459,7 @@ try {
     await page.waitForURL('**/expenses');
     assert.equal(db.expenses.length, 1);
     await page.goto('http://127.0.0.1:4173/dashboard');
-    await page.getByText('Salon overview').waitFor();
+    await page.getByText('Business overview').waitFor();
     assert.ok((await page.locator('body').innerText()).includes('200'));
   });
   await check('daily closing persists entered cash and displays reports', async () => {
@@ -465,7 +470,7 @@ try {
     await page.getByText('Day Closed Successfully', { exact: true }).waitFor();
     assert.equal(db.daily_closings[0].difference, 0);
     await page.goto('http://127.0.0.1:4173/reports');
-    await page.getByText('Reports & Insights', { exact: true }).waitFor();
+    await page.getByText('Revenue report', { exact: true }).first().waitFor();
     await page.getByText('₹200', { exact: true }).first().waitFor();
   });
   await check('mobile layout stays within viewport', async () =>
@@ -602,6 +607,64 @@ try {
   await page.screenshot({path: screenshots+'/marathi-320.png',fullPage:true});
   await page.getByRole('button',{name:'Change language',exact:true}).click();
   await page.setViewportSize({width:390,height:844});
+  const waitUntil = async (fn, label) => {
+    for (let i = 0; i < 50; i++) {
+      if (fn()) return;
+      await page.waitForTimeout(100);
+    }
+    assert.ok(fn(), label);
+  };
+  await check('configurable date format and receipt preferences persist', async () => {
+    await page.goto('http://127.0.0.1:4173/settings');
+    await page.locator('select[name=dateFormat]').selectOption('YYYY-MM-DD');
+    await page.getByRole('button', { name: 'Update date format', exact: true }).click();
+    await waitUntil(() => db.salons[0].date_format === 'YYYY-MM-DD', 'date format saved');
+    await page.getByText('Receipt preferences', { exact: true }).click();
+    await page.getByLabel('Include customer phone on receipt').check();
+    await waitUntil(
+      () => db.salons[0].receipt_preferences?.includeCustomerPhone === true,
+      'receipt preference saved',
+    );
+    await page.reload();
+    await page.locator('select[name=dateFormat]').waitFor();
+    assert.equal(await page.locator('select[name=dateFormat]').inputValue(), 'YYYY-MM-DD');
+    await page.getByText('Receipt preferences', { exact: true }).click();
+    assert.equal(await page.getByLabel('Include customer phone on receipt').isChecked(), true);
+  });
+  await check('receipt page renders invoice details with print and share actions', async () => {
+    const entryId = db.service_entries[0].id;
+    await page.goto('http://127.0.0.1:4173/receipts/' + entryId);
+    await page.getByRole('heading', { name: 'Test Salon' }).waitFor();
+    await page.getByText('INVOICE', { exact: true }).waitFor();
+    assert.ok(await page.getByRole('button', { name: 'Print Receipt', exact: true }).isVisible());
+    assert.ok(await page.getByRole('button', { name: 'Share Receipt', exact: true }).isVisible());
+    assert.ok(await page.getByText('Test Salon', { exact: true }).isVisible());
+    await page.screenshot({ path: screenshots + '/20_Receipt.png', fullPage: true });
+  });
+  await check('reports CSV export downloads a dated file', async () => {
+    await page.goto('http://127.0.0.1:4173/reports');
+    const button = page.getByRole('button', { name: 'Export CSV', exact: true });
+    await button.waitFor();
+    assert.equal(await button.isDisabled(), false);
+    const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    assert.match(download.suggestedFilename(), /^dadhicutting-report-\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.csv$/);
+  });
+  await check('customer archive hides the customer and restore brings it back', async () => {
+    await page.goto('http://127.0.0.1:4173/customers');
+    await page.waitForLoadState('networkidle');
+    const target = db.customers.find((c) => c.active !== false);
+    const name = target.full_name;
+    await page.getByText(name, { exact: true }).first().waitFor();
+    await page.getByRole('button', { name: 'Archive', exact: true }).first().click();
+    await waitUntil(() => db.customers.some((c) => c.id === target.id && c.active === false), 'customer archived');
+    await page.getByText(name + ' (Archived)', { exact: true }).waitFor({ state: 'detached' });
+    await page.getByLabel('Include archived customers').check();
+    await page.getByText(name + ' (Archived)', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Restore', exact: true }).first().click();
+    await waitUntil(() => db.customers.some((c) => c.id === target.id && c.active === true), 'customer restored');
+    await page.getByLabel('Include archived customers').uncheck();
+    await page.getByText(name, { exact: true }).first().waitFor();
+  });
   await page.goto('http://127.0.0.1:4173/settings');
   await page.getByRole('button', { name: /log\s*out/i }).click();
   await page.waitForURL('**/auth/login');

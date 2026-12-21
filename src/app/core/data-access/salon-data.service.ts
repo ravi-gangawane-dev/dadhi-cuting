@@ -72,9 +72,10 @@ export class SalonDataService {
       p_to: to,
     })) as unknown as ReportSummary;
   }
-  async customersPage(salon: string, search = '', page = 0, pageSize = 25) {
+  async customersPage(salon: string, search = '', page = 0, pageSize = 25, activeOnly = true) {
     const term = search.replace(/[%_(),.\\]/g, '').slice(0, 100);
     let q = this.client.from('customers').select('*', { count: 'exact' }).eq('salon_id', salon);
+    if (activeOnly) q = q.eq('active', true);
     if (term) q = q.or(`full_name.ilike.%${term}%,phone.ilike.%${term}%`);
     const { data, error, count } = await q
       .order('full_name')

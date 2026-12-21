@@ -135,6 +135,15 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'payments/pending',
+    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'payments' },
+    canActivate: [authGuard, featureGuard],
+    loadComponent: () =>
+      import('./features/payments/pending-payments/pending-payments.component').then(
+        (m) => m.PendingPaymentsComponent,
+      ),
+  },
+  {
     path: 'expenses',
     data: { roles: ['owner', 'manager'], feature: 'expenses' },
     canActivate: [authGuard, featureGuard],
@@ -153,12 +162,30 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'expenses/categories',
+    data: { roles: ['owner', 'manager'], feature: 'expenses' },
+    canActivate: [authGuard, featureGuard],
+    loadComponent: () =>
+      import('./features/expenses/expense-categories/expense-categories.component').then(
+        (m) => m.ExpenseCategoriesComponent,
+      ),
+  },
+  {
     path: 'closing',
     data: { roles: ['owner', 'manager'], feature: 'daily_closing' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/daily-closing/daily-closing.component').then(
         (m) => m.DailyClosingComponent,
+      ),
+  },
+  {
+    path: 'closing/history',
+    data: { roles: ['owner', 'manager'], feature: 'daily_closing' },
+    canActivate: [authGuard, featureGuard],
+    loadComponent: () =>
+      import('./features/daily-closing/closing-history/closing-history.component').then(
+        (m) => m.ClosingHistoryComponent,
       ),
   },
   {
@@ -177,6 +204,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'receipts/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/payments/receipt/receipt.component').then(
+        (m) => m.ReceiptComponent,
+      ),
+  },
+  {
     path: 'settings',
     canActivate: [authGuard],
     loadComponent: () =>
@@ -190,6 +225,12 @@ export const routes: Routes = [
       import('./features/settings/salon-profile/salon-profile.component').then(
         (m) => m.SalonProfileComponent,
       ),
+  },
+  {
+    path: 'settings/roles',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/settings/roles/roles.component').then((m) => m.RolesComponent),
   },
   {
     path: 'appointments',

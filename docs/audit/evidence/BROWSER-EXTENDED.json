@@ -1,0 +1,9 @@
+{
+  "id": "BROWSER-EXTENDED",
+  "command": "node scripts/audit/browser-fixture.generated.mjs",
+  "started": "2026-12-18T18:02:21.329Z",
+  "ended": "2026-12-18T18:03:51.369Z",
+  "durationMs": 90040,
+  "exitCode": 0,
+  "log": "evidence/BROWSER-EXTENDED.log"
+}

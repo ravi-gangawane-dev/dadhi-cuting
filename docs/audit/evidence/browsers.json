@@ -1,0 +1,24 @@
+[
+  {
+    "browser": "Edge",
+    "status": "Passed",
+    "scope": "Signed-out production-build login screen only",
+    "version": "159.0.4402.55"
+  },
+  {
+    "browser": "Chrome",
+    "status": "Passed",
+    "scope": "Signed-out production-build login screen only",
+    "version": "159.0.8154.107"
+  },
+  {
+    "browser": "Firefox",
+    "status": "Blocked",
+    "reason": "browserType.launch: Executable doesn't exist at C:\\Users\\ravig\\AppData\\Local\\ms-playwright\\firefox-1555\\firefox\\firefox.exe"
+  },
+  {
+    "browser": "WebKit",
+    "status": "Blocked",
+    "reason": "browserType.launch: Executable doesn't exist at C:\\Users\\ravig\\AppData\\Local\\ms-playwright\\webkit-2370\\Playwright.exe"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "id": "CURRENT-DB",
+  "command": "npm run test:db",
+  "started": "2026-12-19T18:03:13.362Z",
+  "ended": "2026-12-19T18:03:19.037Z",
+  "durationMs": 5675,
+  "exitCode": 0,
+  "log": "evidence/CURRENT-DB.log"
+}

@@ -1,0 +1,38 @@
+{
+  "sales": 540.7,
+  "receipts": 420.45,
+  "expenses": 20.2,
+  "report": {
+    "chart": [
+      {
+        "label": "2026-12-20",
+        "value": 540.7
+      }
+    ],
+    "visits": 3,
+    "methods": {
+      "upi": 100.1,
+      "card": 100,
+      "cash": 220.35
+    },
+    "revenue": 540.7,
+    "expenses": 20.2,
+    "services": 5,
+    "employees": [
+      {
+        "visits": 3,
+        "revenue": 540.7,
+        "employee_id": "4a13c6da-25ee-4354-a9f4-8bd7fbde0ea0"
+      }
+    ],
+    "outstanding": 120.25,
+    "topServices": [
+      {
+        "name": "CHARUSADH-20261220 service",
+        "count": 5,
+        "revenue": 540.7
+      }
+    ]
+  },
+  "note": "Isolated real SQL; no hosted writes"
+}

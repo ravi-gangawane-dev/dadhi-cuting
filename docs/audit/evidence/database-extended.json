@@ -1,0 +1,203 @@
+[
+  {
+    "id": "SQL-EMP",
+    "requirements": [
+      "EMP-001",
+      "EMP-004",
+      "EMP-005",
+      "EMP-006"
+    ],
+    "name": "Employee CRUD and archive",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.385Z",
+    "durationMs": 14
+  },
+  {
+    "id": "SQL-CUSTOMER",
+    "requirements": [
+      "CUST-001",
+      "CUST-004",
+      "CUST-005",
+      "CUST-006",
+      "CUST-007"
+    ],
+    "name": "Customer edits archive and 25-row paging",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.408Z",
+    "durationMs": 60
+  },
+  {
+    "id": "SQL-CATEGORY",
+    "requirements": [
+      "CAT-001",
+      "CAT-003",
+      "CAT-004",
+      "CAT-005",
+      "CAT-006"
+    ],
+    "name": "Category lifecycle and exact duplicate rejection",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.477Z",
+    "durationMs": 12
+  },
+  {
+    "id": "SQL-SERVICE",
+    "requirements": [
+      "SVC-001",
+      "SVC-004",
+      "SVC-006",
+      "SVC-007",
+      "SVC-008",
+      "CAT-007"
+    ],
+    "name": "Service price duration and category persist",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.497Z",
+    "durationMs": 5
+  },
+  {
+    "id": "SQL-INVOICE",
+    "requirements": [
+      "POS-007",
+      "POS-008",
+      "POS-009",
+      "BILL-005",
+      "BILL-006",
+      "BILL-007"
+    ],
+    "name": "Quantity and decimal discount produce exact invoice",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.509Z",
+    "durationMs": 15
+  },
+  {
+    "id": "SQL-PRICE-HISTORY",
+    "requirements": [
+      "SVC-013"
+    ],
+    "name": "Changing catalog price preserves invoice snapshot",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.531Z",
+    "durationMs": 5
+  },
+  {
+    "id": "SQL-BOUNDARIES",
+    "requirements": [
+      "POS-007",
+      "POS-009",
+      "PAY-009"
+    ],
+    "name": "Invalid quantities discounts zero and negative receipts rejected",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.545Z",
+    "durationMs": 16
+  },
+  {
+    "id": "SQL-PAYMENTS",
+    "requirements": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006",
+      "DUE-003",
+      "DUE-004",
+      "DUE-005",
+      "DUE-006"
+    ],
+    "name": "Cash UPI card and split receipts reconcile",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.570Z",
+    "durationMs": 14
+  },
+  {
+    "id": "SQL-RETRY",
+    "requirements": [
+      "PAY-011",
+      "POS-013"
+    ],
+    "name": "Repeated concurrent queued request is idempotent",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.595Z",
+    "durationMs": 20
+  },
+  {
+    "id": "SQL-ATOMIC",
+    "requirements": [
+      "PAY-012",
+      "PAY-013"
+    ],
+    "name": "Invalid split rolls back all parts",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.630Z",
+    "durationMs": 10
+  },
+  {
+    "id": "SQL-EXPENSE",
+    "requirements": [
+      "EXP-001",
+      "EXP-003",
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-013"
+    ],
+    "name": "Expense edit date and decimal totals persist",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.654Z",
+    "durationMs": 10
+  },
+  {
+    "id": "SQL-REPORT",
+    "requirements": [
+      "REP-001",
+      "REP-004",
+      "REP-005",
+      "REP-006",
+      "REP-007",
+      "REP-008",
+      "REP-009",
+      "REP-011",
+      "REP-015"
+    ],
+    "name": "Report reconciles populated synthetic records",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.673Z",
+    "durationMs": 30
+  },
+  {
+    "id": "SQL-CLOSING",
+    "requirements": [
+      "CLOSE-002",
+      "CLOSE-003",
+      "CLOSE-004",
+      "CLOSE-005",
+      "CLOSE-006",
+      "CLOSE-008",
+      "CLOSE-009",
+      "CLOSE-010",
+      "CLOSE-011",
+      "CLOSE-012",
+      "CLOSE-013",
+      "CLOSE-014"
+    ],
+    "name": "Closing reconciles decimal cash and locks historical writes",
+    "status": "Passed",
+    "actual": "Assertions passed",
+    "started": "2026-12-19T18:03:24.714Z",
+    "durationMs": 14
+  }
+]

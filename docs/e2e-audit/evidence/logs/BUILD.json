@@ -1,0 +1,9 @@
+{
+  "id": "BUILD",
+  "command": "npm run build",
+  "started": "2026-12-20T08:27:26.972Z",
+  "ended": "2026-12-20T08:28:00.054Z",
+  "durationMs": 33082,
+  "exitCode": 0,
+  "log": "evidence/BUILD.log"
+}

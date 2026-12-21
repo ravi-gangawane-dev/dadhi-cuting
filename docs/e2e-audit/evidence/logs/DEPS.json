@@ -1,0 +1,9 @@
+{
+  "id": "DEPS",
+  "command": "npm audit --json",
+  "started": "2026-12-20T08:30:59.961Z",
+  "ended": "2026-12-20T08:31:04.969Z",
+  "durationMs": 5008,
+  "exitCode": 1,
+  "log": "evidence/DEPS.log"
+}

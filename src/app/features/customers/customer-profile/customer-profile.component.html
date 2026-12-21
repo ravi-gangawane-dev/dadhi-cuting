@@ -1,52 +1,115 @@
-<app-header title="Customer Profile" [showBack]="true" backUrl="/customers" />
-<div class="dc-content">
+<app-header title="Customer Profile" eyebrow="Customer Management" [showBack]="true" backUrl="/customers" />
+
+<div class="dc-content cp-page">
   @if (customer(); as cust) {
-    <section class="text-center">
-      <div class="dc-avatar dc-avatar-large">{{ cust.initials }}</div>
-      <h2 class="dc-page-title">{{ cust.name }}</h2>
-      <p class="dc-muted">{{ cust.badge }}</p>
-    </section>
-    <div class="grid grid-cols-3 gap-2">
-      <div class="dc-card text-center !px-2">
-        <strong>{{ cust.visitsCount }}</strong>
-        <p class="dc-muted">Total visits</p>
-      </div>
-      <div class="dc-card text-center !px-2">
-        <strong>₹{{ cust.lifetimeSpend }}</strong>
-        <p class="dc-muted">Total spend</p>
-      </div>
-      <div class="dc-card text-center !px-2">
-        <strong class="text-sm">{{ cust.lastVisit || 'No visits' }}</strong>
-        <p class="dc-muted">Last visit</p>
-      </div>
-    </div>
-    <h2 class="dc-heading">Contact & preferences</h2>
-    <div class="dc-card dc-row">
-      <app-icon name="phone" />
-      <div>
-        <p class="dc-muted">Phone</p>
-        <strong>{{ cust.phone }}</strong>
-      </div>
-    </div>
-    <div class="dc-card">
-      <p class="dc-muted">Preferences</p>
-      <p>{{ cust.notes || 'No preferences recorded' }}</p>
-    </div>
-    <h2 class="dc-heading">Recent visits</h2>
-    @for (entry of customerEntries(); track entry.id) {
-      <div class="dc-card dc-row justify-between">
-        <div>
-          <strong>{{ entry.services[0]?.name }}</strong>
-          <p class="dc-muted">{{ entry.businessDate }}</p>
+    <section class="cp-hero" aria-label="Customer summary">
+      <div class="cp-hero-main">
+        <div class="cp-avatar">
+          <span class="cp-avatar-initials">{{ cust.initials || (cust.name || 'C').slice(0, 2).toUpperCase() }}</span>
         </div>
-        <strong>₹{{ entry.total }}</strong>
+
+        <div class="cp-identity">
+          <p class="dc-eyebrow">Client</p>
+          <h2 class="cp-name">{{ cust.name || 'Customer' }}</h2>
+          <p class="cp-badge">{{ cust.badge || 'Customer' }}</p>
+          <div class="cp-status-row">
+            <span class="cp-status-pill" [class.is-active]="cust.active" [class.is-inactive]="!cust.active">
+              <span class="cp-status-dot" aria-hidden="true"></span>
+              {{ cust.active ? 'Active' : 'Archived' }}
+            </span>
+            <span class="dc-muted">Last visit {{ cust.lastVisit || 'No visits' }}</span>
+          </div>
+        </div>
       </div>
-    } @empty {
-      <p class="dc-muted">No services recorded.</p>
-    }
-    <a routerLink="/services/new" class="dc-button">+ Create New Bill</a
-    ><a routerLink="/customers" class="dc-button dc-outline">Manage customer</a>
+
+      <div class="cp-hero-side" aria-hidden="true">
+        <app-icon name="user" [size]="26" />
+      </div>
+    </section>
+
+    <section class="cp-stats" aria-label="Customer summary metrics">
+      <div class="cp-stat-card">
+        <p class="cp-stat-label">Total visits</p>
+        <p class="cp-stat-value">{{ cust.visitsCount }}</p>
+      </div>
+      <div class="cp-stat-card">
+        <p class="cp-stat-label">Total spend</p>
+        <p class="cp-stat-value cp-stat-value-accent">₹{{ cust.lifetimeSpend }}</p>
+      </div>
+      <div class="cp-stat-card">
+        <p class="cp-stat-label">Last visit</p>
+        <p class="cp-stat-value cp-stat-value-date">{{ cust.lastVisit || 'No visits' }}</p>
+      </div>
+    </section>
+
+    <section class="cp-section" aria-label="Contact and preferences">
+      <div class="cp-section-head">
+        <div>
+          <h2 class="cp-section-title">Contact &amp; preferences</h2>
+          <p class="cp-section-sub">Details that help personalise every visit.</p>
+        </div>
+      </div>
+
+      <div class="cp-detail-grid">
+        <div class="cp-detail-card">
+          <div class="cp-detail-icon" aria-hidden="true">
+            <app-icon name="phone" [size]="18" />
+          </div>
+          <div>
+            <p class="cp-detail-label">Phone</p>
+            <p class="cp-detail-value">{{ cust.phone || 'Not recorded' }}</p>
+          </div>
+        </div>
+
+        <div class="cp-detail-card">
+          <div class="cp-detail-icon" aria-hidden="true">
+            <app-icon name="info" [size]="18" />
+          </div>
+          <div>
+            <p class="cp-detail-label">Preferences</p>
+            <p class="cp-detail-value">{{ cust.notes || 'No preferences recorded' }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cp-section" aria-label="Recent visits">
+      <div class="cp-section-head">
+        <div>
+          <h2 class="cp-section-title">Recent visits</h2>
+          <p class="cp-section-sub">Completed services recorded for this customer.</p>
+        </div>
+      </div>
+
+      <div class="cp-list">
+        @for (entry of customerEntries(); track entry.id) {
+          <div class="cp-list-row">
+            <div class="cp-list-main">
+              <div class="cp-list-icon" aria-hidden="true">
+                <app-icon name="receipt" [size]="17" />
+              </div>
+              <div class="cp-list-text">
+                <span class="cp-list-title">{{ entry.services[0]?.name || 'Service' }}</span>
+                <span class="cp-list-meta">{{ entry.businessDate }}</span>
+              </div>
+            </div>
+            <strong class="cp-list-amount">₹{{ entry.total }}</strong>
+          </div>
+        } @empty {
+          <div class="cp-empty">
+            <p class="dc-muted">No services recorded.</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <div class="cp-actions">
+      <a routerLink="/services/new" class="dc-button cp-primary-btn">+ Create New Bill</a>
+      <a routerLink="/customers" class="dc-button dc-outline cp-secondary-btn">Manage customer</a>
+    </div>
   } @else {
-    <p class="dc-card dc-muted">Customer not found.</p>
+    <div class="dc-card cp-empty">
+      <p class="dc-muted">Customer not found.</p>
+    </div>
   }
 </div>
