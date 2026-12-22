@@ -7,7 +7,7 @@ process.on('uncaughtException', (e) => {
 });
 const db = new PGlite();
 await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
- create schema auth;create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz default now());
+ create schema auth;create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz default now(), raw_app_meta_data jsonb default '{}', raw_user_meta_data jsonb default '{}', encrypted_password text);
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;
  create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
@@ -308,7 +308,7 @@ await check('receptionist cannot manage staff, expenses or close days', async ()
 });
 await db.exec(`reset role;update public.employees set user_id='${staff}' where id='${employee}';`);
 await as(staff);
-await check('employee reads only linked work and cannot collect payments', async () => {
+await check('employee reads linked work/payments but cannot pay a closed or settled invoice', async () => {
   // Both invoices belong to the linked employee, including the voided one.
   assert.equal(await scalar('select count(*) from public.service_entries'), 2);
   assert.equal(
@@ -316,7 +316,7 @@ await check('employee reads only linked work and cannot collect payments', async
     1,
   );
   assert.equal(await scalar('select count(*) from public.customers'), 0);
-  assert.equal(await scalar('select count(*) from public.payments'), 0);
+  assert.equal(await scalar('select count(*) from public.payments'), 3);
   await denied(pay, [
     salon,
     entry,
@@ -664,7 +664,7 @@ const capService = await scalar(
 const capCreate =
   'select public.create_service_entry($1,$2,$3,$4,0,\'\',$5)';
 await as(staff);
-await check('employee cannot create service entries without a capability grant', () =>
+await check('employee without an active identity mapping cannot create service entries', () =>
   denied(capCreate, [capabilitySalon, capEmployee, null, JSON.stringify([{ service_id: capService, quantity: 1 }]), crypto.randomUUID()]),
 );
 await check('employee cannot read customer records without a grant', async () => {
@@ -689,12 +689,17 @@ await check('owner grant is audited', async () => {
   assert.equal(Number(n), 1);
 });
 await as(staff);
-await check('granted employee creates a service entry', async () => {
+await db.exec('reset role');
+await db.query('update public.employees set user_id=null where user_id=$1', [staff]);
+await db.query('update public.employees set user_id=$1 where id=$2', [staff, capEmployee]);
+await as(staff);
+await check('active linked employee creates own service entry with a grant', async () => {
   await scalar(capCreate, [capabilitySalon, capEmployee, capCustomer, JSON.stringify([{ service_id: capService, quantity: 1 }]), crypto.randomUUID()]);
 });
 await check('granted employee can read the customers needed to record visits', async () => {
-  const rows = await db.query('select id from public.customers where salon_id=$1', [capabilitySalon]);
+  const rows = await db.query('select id from public.employee_customers($1)', [capabilitySalon]);
   assert.ok(rows.rows.length > 0);
+  assert.equal(await scalar('select count(*) from public.customers where salon_id=$1', [capabilitySalon]), 0);
 });
 await check('granted employee still cannot manage staff accounts', () =>
   denied('select public.set_member_active($1,$2,false)', [capabilitySalon, reception]),
@@ -710,8 +715,8 @@ await check('owner revokes the capability', async () => {
   await scalar('select public.set_member_permission($1,$2,$3,false)', [capabilitySalon, staff, 'record_services']);
 });
 await as(staff);
-await check('revoked employee loses the added access again', () =>
-  denied(capCreate, [capabilitySalon, capEmployee, capCustomer, JSON.stringify([{ service_id: capService, quantity: 1 }]), crypto.randomUUID()]),
+await check('revoking a grant retains role-default own service creation', () =>
+  scalar(capCreate, [capabilitySalon, capEmployee, capCustomer, JSON.stringify([{ service_id: capService, quantity: 1 }]), crypto.randomUUID()]),
 );
 await as(owner);
 

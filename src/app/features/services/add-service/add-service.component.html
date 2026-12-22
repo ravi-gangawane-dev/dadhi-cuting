@@ -49,15 +49,20 @@
               class="as-employee-chip"
               [class.selected]="selectedEmployeeId() === emp.id"
               [attr.aria-pressed]="selectedEmployeeId() === emp.id"
+              [disabled]="store.isEmployee()"
               (click)="chooseStaff(emp)"
             >
-              <span class="as-employee-avatar">{{ emp.initials || emp.name.slice(0, 2).toUpperCase() }}</span>
+              <span class="as-employee-avatar">{{
+                emp.initials || emp.name.slice(0, 2).toUpperCase()
+              }}</span>
               <span class="as-employee-copy">
                 <strong>{{ emp.name || 'Employee' }}</strong>
                 <small>{{ emp.roleDisplay || 'barber' }}</small>
               </span>
               @if (selectedEmployeeId() === emp.id) {
-                <span class="as-chip-check" aria-hidden="true"><app-icon name="check" [size]="14" /></span>
+                <span class="as-chip-check" aria-hidden="true"
+                  ><app-icon name="check" [size]="14"
+                /></span>
               }
             </button>
           } @empty {
@@ -102,11 +107,15 @@
               </span>
               <span class="as-service-copy">
                 <strong>{{ service.name || 'Service' }}</strong>
-                <small>{{ service.category || 'General' }} · {{ service.durationMinutes }} min</small>
+                <small
+                  >{{ service.category || 'General' }} · {{ service.durationMinutes }} min</small
+                >
               </span>
               <span class="as-service-price">₹{{ service.price }}</span>
               @if (isServiceSelected(service.id)) {
-                <span class="as-service-check" aria-hidden="true"><app-icon name="check" [size]="14" /></span>
+                <span class="as-service-check" aria-hidden="true"
+                  ><app-icon name="check" [size]="14"
+                /></span>
               }
             </button>
           } @empty {
@@ -153,18 +162,23 @@
           }
         </div>
 
-        <label class="dc-field as-discount">
-          Discount (₹)
-          <input
-            type="number"
-            name="discount"
-            [ngModel]="discount()"
-            (ngModelChange)="discount.set($event)"
-            min="0"
-            step="0.01"
-          />
-        </label>
-
+        @if (store.canApplyDiscounts()) {
+          <label class="dc-field as-discount">
+            Discount (₹)
+            <input
+              type="number"
+              name="discount"
+              [ngModel]="discount()"
+              (ngModelChange)="discount.set($event)"
+              min="0"
+              step="0.01"
+              [attr.max]="store.isEmployee() ? discountMax() : null"
+            />
+            @if (store.isEmployee()) {
+              <small class="as-discount-limit">Maximum discount ₹{{ discountMax() }}</small>
+            }
+          </label>
+        }
         <div class="as-total">
           <span>Estimated total</span>
           <strong>₹{{ estimatedTotal().toLocaleString('en-IN') }}</strong>
@@ -201,15 +215,20 @@
         type="button"
         class="as-option"
         [class.selected]="selectedEmployeeId() === emp.id"
+        [disabled]="store.isEmployee()"
         (click)="chooseStaff(emp)"
       >
-        <span class="as-option-avatar">{{ emp.initials || emp.name.slice(0, 2).toUpperCase() }}</span>
+        <span class="as-option-avatar">{{
+          emp.initials || emp.name.slice(0, 2).toUpperCase()
+        }}</span>
         <span class="as-option-copy">
           <strong>{{ emp.name || 'Employee' }}</strong>
           <small>{{ emp.roleDisplay || 'barber' }} · {{ emp.servicesToday }} services today</small>
         </span>
         @if (selectedEmployeeId() === emp.id) {
-          <span class="as-option-check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
+          <span class="as-option-check" aria-hidden="true"
+            ><app-icon name="check" [size]="18"
+          /></span>
         }
       </button>
     }
@@ -223,6 +242,32 @@
   subtitle="Choose an existing client or walk-in guest"
   (closed)="showCustomerModal.set(false)"
 >
+  @if (store.flags.flags()['customers']?.available) {
+    <form (ngSubmit)="createCustomer()" class="as-card">
+      <label class="dc-field"
+        >Customer name<input
+          name="customerName"
+          maxlength="120"
+          required
+          [ngModel]="newCustomerName()"
+          (ngModelChange)="newCustomerName.set($event)"
+      /></label>
+      <label class="dc-field"
+        >Customer phone<input
+          name="customerPhone"
+          maxlength="30"
+          [ngModel]="newCustomerPhone()"
+          (ngModelChange)="newCustomerPhone.set($event)"
+      /></label>
+      <button
+        class="dc-button"
+        type="submit"
+        [disabled]="store.saving() || !newCustomerName().trim()"
+      >
+        Create customer
+      </button>
+    </form>
+  }
   <div class="as-modal-list">
     <button
       type="button"
@@ -236,28 +281,44 @@
         <small>Quick anonymous service</small>
       </span>
       @if (selectedCustomerId() === 'cust_walkin') {
-        <span class="as-option-check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
+        <span class="as-option-check" aria-hidden="true"
+          ><app-icon name="check" [size]="18"
+        /></span>
       }
     </button>
 
-    @for (cust of store.customers(); track cust.id) {
-      @if (!cust.isWalkIn) {
+    <label class="dc-field">Search customers
+      <input name="customerSearch" maxlength="100" [ngModel]="customerQuery()"
+        (ngModelChange)="customerQuery.set($event); customerPage.set(0)" />
+    </label>
+    @if (customerLoading()) { <p role="status">Loading customers…</p> }
+    @if (customerError()) { <p role="alert">{{ customerError() }}</p> }
+    @for (cust of customerResults(); track cust.id) {
+      @if (!cust.isWalkIn && cust.active) {
         <button
           type="button"
           class="as-option"
           [class.selected]="selectedCustomerId() === cust.id"
           (click)="chooseCustomer(cust)"
         >
-          <span class="as-option-avatar">{{ cust.initials || (cust.name || 'C').slice(0, 2).toUpperCase() }}</span>
+          <span class="as-option-avatar">{{
+            cust.initials || (cust.name || 'C').slice(0, 2).toUpperCase()
+          }}</span>
           <span class="as-option-copy">
             <strong>{{ cust.name || 'Customer' }}</strong>
             <small>{{ cust.phone || 'No phone' }} · {{ cust.visitsCount }} visits</small>
           </span>
           @if (selectedCustomerId() === cust.id) {
-            <span class="as-option-check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
+            <span class="as-option-check" aria-hidden="true"
+              ><app-icon name="check" [size]="18"
+            /></span>
           }
         </button>
       }
+    }
+    @if (store.isEmployee()) {
+      <button type="button" [disabled]="customerPage() === 0 || customerLoading()" (click)="customerPage.set(customerPage() - 1)">Previous customers</button>
+      <button type="button" [disabled]="customerResults().length < 50 || customerLoading()" (click)="customerPage.set(customerPage() + 1)">Next customers</button>
     }
   </div>
 </app-custom-dialog>

@@ -63,6 +63,47 @@
     }
   </div>
 
+  @if (store.canManage() && store.correctionRequests().length) {
+    <section class="pay-list-head" aria-label="Correction requests">
+      <div>
+        <h2 class="pay-heading">Correction requests</h2>
+        <p class="pay-sub">Employee requests for review.</p>
+      </div>
+    </section>
+    <div class="pay-list">
+      @for (req of store.correctionRequests(); track req.id) {
+        <article class="pay-card">
+          <div class="pay-card-main">
+            <span class="pay-details">
+              <strong>Invoice #{{ shortEntry(req.service_entry_id) }}</strong>
+              <span class="pay-meta">{{ req.reason }} · {{ req.status }}</span>
+            </span>
+          </div>
+          @if (req.status === 'pending') {
+            <div class="pay-actions">
+              <button
+                type="button"
+                class="pay-action"
+                (click)="reviewCorrection(req.id, true)"
+                [disabled]="store.saving()"
+              >
+                Approve
+              </button>
+              <button
+                type="button"
+                class="pay-action pay-action-danger"
+                (click)="reviewCorrection(req.id, false)"
+                [disabled]="store.saving()"
+              >
+                Reject
+              </button>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+
   <div class="pay-list-head">
     <div>
       <h2 class="pay-heading">Recent payments</h2>

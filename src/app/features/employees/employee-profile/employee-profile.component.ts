@@ -64,7 +64,15 @@ export class EmployeeProfileComponent {
     { key: 'manage_appointments', label: 'Manage appointments', desc: 'Add, edit and cancel bookings' },
     { key: 'manage_services', label: 'Manage services & pricing', desc: 'Edit the service catalog' },
     { key: 'manage_expenses', label: 'Manage expenses', desc: 'Record shop expenses' },
+    { key: 'apply_discounts', label: 'Apply discounts', desc: 'Apply a discount up to the set maximum' },
+    { key: 'collect_pending_payments', label: 'Collect pending payments', desc: 'Collect outstanding balances for salon invoices' },
+    { key: 'view_own_commission', label: 'View own commission', desc: 'See own commission rate and estimate' },
+    { key: 'view_own_history', label: 'View own transaction history', desc: 'See own transactions from earlier dates' },
+    { key: 'share_receipts', label: 'Share customer receipts', desc: 'Share a receipt link from the receipt screen' },
+    { key: 'request_corrections', label: 'Request transaction corrections', desc: 'Ask the owner to correct an own transaction' },
+    { key: 'view_other_availability', label: 'View team availability', desc: 'See other staff busy slots without customer details' },
   ] as const;
+  readonly discountLimitKey = 'max_discount';
   readonly capabilities = signal<Map<string, boolean>>(new Map());
 
   constructor() {
@@ -109,6 +117,30 @@ export class EmployeeProfileComponent {
       this.capabilities.set(
         new Map(this.capabilities()).set(key, !granted),
       );
+      this.toast.error(this.store.message(e));
+    }
+  }
+
+  discountLimit(): number {
+    const userId = this.employee()?.userId;
+    return userId ? (this.store.memberPermissionLimits().get(userId)?.get(this.discountLimitKey) ?? 0) : 0;
+  }
+
+  async setDiscountLimit(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const emp = this.employee();
+    if (!emp?.userId) return;
+    const value = Number(input.value);
+    if (!Number.isFinite(value) || value < 0) {
+      input.value = String(this.discountLimit());
+      this.toast.error('Enter a valid discount limit.');
+      return;
+    }
+    try {
+      await this.store.setMemberPermissionLimit(emp.userId, this.discountLimitKey, value);
+      this.toast.success(value > 0 ? 'Discount limit saved' : 'Discount limit removed', emp.name);
+    } catch (e) {
+      input.value = String(this.discountLimit());
       this.toast.error(this.store.message(e));
     }
   }

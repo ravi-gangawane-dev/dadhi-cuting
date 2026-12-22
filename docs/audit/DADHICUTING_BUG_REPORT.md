@@ -1,5 +1,7 @@
 # DadhiCuting — current working-tree audit
 
+> **Employee/Barber follow-up — 2026-12-21:** The dedicated [RBAC audit](../rbac-audit/barber/19-final-updated-report.md) retests BUG-ROLE-001 as BAR-02 and adds isolated cross-employee authorization findings. Its source, offline SQL and browser-fixture scope is separate from this historical audit; actual Supabase authentication and deployed API/RLS verification remain blocked. Do not combine the two audits' counts or treat either run as production verification.
+
 Audit finalized 2026-12-19T18:14:26.024Z (UTC; local zone Asia/Calcutta). Repository main, HEAD c3667384e4e251a8924704a824110851d05e4ec6, **dirty working tree** identified by [238-file SHA-256 manifest](evidence/resume-20261219/snapshot.json) and [final hash verification](evidence/resume-20261219/revision-validation.json). Evidence from the original clean revision and previous reports is historical; current conclusions use CURRENT-* logs and resume-20261219 evidence. Prior reports are preserved in [prior-reports](evidence/resume-20261219/prior-reports/). Do not combine their counts with this audit.
 
 Audit only: no product logic/schema changes, hosted business writes, deployments, dependency installation, commits or pushes were performed during this audit. Existing user changes were preserved.

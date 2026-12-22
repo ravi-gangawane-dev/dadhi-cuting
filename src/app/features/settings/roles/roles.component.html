@@ -105,6 +105,17 @@
                     <span>{{ cap.label }}</span>
                   </label>
                 }
+                <label class="rl-cap rl-limit">
+                  <span>Max discount (₹)</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="discountLimit(row.userId)"
+                    [attr.aria-label]="'Max discount for ' + row.name"
+                    (change)="setDiscountLimit(row.userId, $event)"
+                  />
+                </label>
               </div>
             }
           </div>

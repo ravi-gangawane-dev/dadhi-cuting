@@ -151,7 +151,8 @@ Deno.serve(async (req) => {
         email,
         password: temporaryPassword,
         email_confirm: true,
-        user_metadata: { full_name: employee.full_name, must_change_password: true },
+        user_metadata: { full_name: employee.full_name },
+        app_metadata: { must_change_password: true, password_reset_nonce: crypto.randomUUID() },
       });
       if (createError) return fail(String(createError.message));
       userId = createdUser.user?.id ?? null;
@@ -193,6 +194,7 @@ Deno.serve(async (req) => {
     const temporaryPassword = password();
     const { error: updateError } = await admin.auth.admin.updateUserById(userId, {
       password: temporaryPassword,
+      app_metadata: { must_change_password: true, password_reset_nonce: crypto.randomUUID() },
     });
     if (updateError) return fail(String(updateError.message));
     await audit('salon_members', member.id, 'RESET_PASSWORD');

@@ -4,6 +4,12 @@ import { platformGuard, platformSetupGuard } from './core/services/platform.guar
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  {
+    path: 'change-password',
+    data: { 'password-change': true },
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/employee-workspace/required-password.component').then(m => m.RequiredPasswordComponent),
+  },
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   {
     path: 'auth/login',
@@ -11,7 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'auth/signup',
-    loadComponent: () => import('./features/signup/signup.component').then((m) => m.SignupComponent),
+    loadComponent: () =>
+      import('./features/signup/signup.component').then((m) => m.SignupComponent),
   },
   {
     path: 'account-locked',
@@ -40,13 +47,55 @@ export const routes: Routes = [
         (m) => m.PlatformShellComponent,
       ),
     children: [
-      { path: '', loadComponent: () => import('./features/platform-admin/platform-dashboard.component').then((m) => m.PlatformDashboardComponent) },
-      { path: 'salons', loadComponent: () => import('./features/platform-admin/platform-salons.component').then((m) => m.PlatformSalonsComponent) },
-      { path: 'salons/:id', loadComponent: () => import('./features/platform-admin/platform-salon-detail.component').then((m) => m.PlatformSalonDetailComponent) },
-      { path: 'users', loadComponent: () => import('./features/platform-admin/platform-users.component').then((m) => m.PlatformUsersComponent) },
-      { path: 'features', loadComponent: () => import('./features/platform-admin/platform-features.component').then((m) => m.PlatformFeaturesComponent) },
-      { path: 'audit', loadComponent: () => import('./features/platform-admin/platform-audit.component').then((m) => m.PlatformAuditComponent) },
-      { path: 'settings', loadComponent: () => import('./features/platform-admin/platform-settings.component').then((m) => m.PlatformSettingsComponent) },
+      {
+        path: '',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-dashboard.component').then(
+            (m) => m.PlatformDashboardComponent,
+          ),
+      },
+      {
+        path: 'salons',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-salons.component').then(
+            (m) => m.PlatformSalonsComponent,
+          ),
+      },
+      {
+        path: 'salons/:id',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-salon-detail.component').then(
+            (m) => m.PlatformSalonDetailComponent,
+          ),
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-users.component').then(
+            (m) => m.PlatformUsersComponent,
+          ),
+      },
+      {
+        path: 'features',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-features.component').then(
+            (m) => m.PlatformFeaturesComponent,
+          ),
+      },
+      {
+        path: 'audit',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-audit.component').then(
+            (m) => m.PlatformAuditComponent,
+          ),
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./features/platform-admin/platform-settings.component').then(
+            (m) => m.PlatformSettingsComponent,
+          ),
+      },
     ],
   },
   {
@@ -64,7 +113,7 @@ export const routes: Routes = [
   },
   {
     path: 'services/new',
-    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'services' },
+    data: { access: '/services/new', feature: 'services' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/services/add-service/add-service.component').then(
@@ -100,7 +149,7 @@ export const routes: Routes = [
   },
   {
     path: 'customers',
-    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'customers' },
+    data: { access: '/customers', feature: 'customers' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/customers/customers-list/customers-list.component').then(
@@ -109,7 +158,7 @@ export const routes: Routes = [
   },
   {
     path: 'customers/:id',
-    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'customers' },
+    data: { access: '/customers/:id', feature: 'customers' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/customers/customer-profile/customer-profile.component').then(
@@ -118,7 +167,7 @@ export const routes: Routes = [
   },
   {
     path: 'payments',
-    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'payments' },
+    data: { access: '/payments', feature: 'payments' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/payments/payments-list/payments-list.component').then(
@@ -127,7 +176,7 @@ export const routes: Routes = [
   },
   {
     path: 'payments/collect',
-    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'payments' },
+    data: { access: '/payments/collect', feature: 'payments' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/payments/collect-payment/collect-payment.component').then(
@@ -136,7 +185,7 @@ export const routes: Routes = [
   },
   {
     path: 'payments/pending',
-    data: { roles: ['owner', 'manager', 'receptionist'], feature: 'payments' },
+    data: { access: '/payments/pending', feature: 'payments' },
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/payments/pending-payments/pending-payments.component').then(
@@ -207,12 +256,11 @@ export const routes: Routes = [
     path: 'receipts/:id',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/payments/receipt/receipt.component').then(
-        (m) => m.ReceiptComponent,
-      ),
+      import('./features/payments/receipt/receipt.component').then((m) => m.ReceiptComponent),
   },
   {
     path: 'settings',
+    data: { access: '/settings' },
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/settings/settings.component').then((m) => m.SettingsComponent),
@@ -228,6 +276,7 @@ export const routes: Routes = [
   },
   {
     path: 'settings/roles',
+    data: { access: '/settings/roles' },
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/settings/roles/roles.component').then((m) => m.RolesComponent),
@@ -238,6 +287,24 @@ export const routes: Routes = [
     canActivate: [authGuard, featureGuard],
     loadComponent: () =>
       import('./features/appointments/appointments.component').then((m) => m.AppointmentsComponent),
+  },
+  {
+    path: 'my/profile',
+    data: { access: '/my/profile' },
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/employee-workspace/employee-profile.component').then(
+        (m) => m.EmployeeProfileComponent,
+      ),
+  },
+  {
+    path: 'my/performance',
+    data: { access: '/my/performance', feature: 'reports' },
+    canActivate: [authGuard, featureGuard],
+    loadComponent: () =>
+      import('./features/employee-workspace/employee-performance.component').then(
+        (m) => m.EmployeePerformanceComponent,
+      ),
   },
   { path: '**', redirectTo: '/dashboard' },
 ];

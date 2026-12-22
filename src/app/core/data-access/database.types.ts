@@ -168,7 +168,18 @@ export interface SalonPermissionRow {
   user_id: string;
   permission: string;
   granted: boolean;
+  limit_value?: number | null;
   created_at: string;
+  updated_at: string;
+}
+export interface CorrectionRequestRow extends Base {
+  service_entry_id: string;
+  requested_by: string;
+  reason: string;
+  status: 'pending' | 'approved' | 'rejected';
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  review_note: string;
   updated_at: string;
 }
 export type Tables = {
@@ -203,6 +214,7 @@ export type Tables = {
   feature_flags: FeatureFlagRow;
   salon_feature_overrides: SalonFeatureOverrideRow;
   salon_permissions: SalonPermissionRow;
+  correction_requests: CorrectionRequestRow;
   platform_admins: UserAccountRow;
   platform_audit_logs: PlatformAuditRow;
 };
@@ -220,6 +232,23 @@ export interface Database {
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
     Functions: {
+      password_change_required: { Args: Record<string, never>; Returns: boolean };
+      employee_search_customers: {
+        Args: { p_salon: string; p_search?: string; p_offset?: number };
+        Returns: { id: string; salon_id: string; full_name: string; phone: string; active: boolean }[];
+      };
+      employee_invoice_customers: {
+        Args: { p_salon: string };
+        Returns: { id: string; salon_id: string; full_name: string; phone: string; active: boolean }[];
+      };
+      employee_customers: {
+        Args: { p_salon: string; p_offset: number };
+        Returns: Pick<CustomerRow, 'id' | 'salon_id' | 'full_name' | 'phone' | 'active'>[];
+      };
+      employee_create_customer: {
+        Args: { p_salon: string; p_name: string; p_phone: string };
+        Returns: string;
+      };
       create_my_salon: { Args: { p_name: string }; Returns: string };
       email_for_mobile: { Args: { p_mobile: string }; Returns: string | null };
       is_platform_admin: { Args: Record<string, never>; Returns: boolean };
@@ -238,6 +267,50 @@ export interface Database {
           p_permission: string;
           p_granted: boolean;
         };
+        Returns: undefined;
+      };
+      set_member_permission_limit: {
+        Args: {
+          p_salon: string;
+          p_user: string;
+          p_permission: string;
+          p_limit: number | null;
+        };
+        Returns: undefined;
+      };
+      employee_pending_invoices: {
+        Args: { p_salon: string };
+        Returns: {
+          service_entry_id: string;
+          customer_name: string;
+          employee_name: string;
+          service_date: string;
+          total_amount: number;
+          paid_amount: number;
+          outstanding: number;
+          service_names: string;
+        }[];
+      };
+      employee_commission_summary: {
+        Args: { p_salon: string; p_from: string; p_to: string };
+        Returns: { rate: number; sales: number; commission: number };
+      };
+      employee_team_availability: {
+        Args: { p_salon: string; p_date: string };
+        Returns: {
+          employee_id: string;
+          employee_name: string;
+          start_time: string | null;
+          end_time: string | null;
+          status: string;
+        }[];
+      };
+      request_transaction_correction: {
+        Args: { p_salon: string; p_entry: string; p_reason: string };
+        Returns: string;
+      };
+      review_transaction_correction: {
+        Args: { p_request: string; p_approve: boolean; p_note?: string };
         Returns: undefined;
       };
       feature_state: { Args: { p_salon: string }; Returns: Json };

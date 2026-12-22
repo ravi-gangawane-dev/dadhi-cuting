@@ -1,0 +1,338 @@
+{
+  "scope": "Offline PGlite migration tests; synthetic identity claims, not Supabase authentication",
+  "results": [
+    {
+      "id": "DB01",
+      "name": "Default employee reads only own employee record",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB02",
+      "name": "Default employee reads only own transactions and invoice items",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB03",
+      "name": "Default employee reads assigned appointments only",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB04",
+      "name": "Own performance RPC excludes other employees and expenses",
+      "status": "PASS",
+      "detail": {
+        "chart": [
+          {
+            "label": "2026-12-21",
+            "value": 200
+          }
+        ],
+        "visits": 1,
+        "methods": {},
+        "revenue": 200,
+        "expenses": 0,
+        "services": 1,
+        "employees": [
+          {
+            "visits": 1,
+            "revenue": 200,
+            "employee_id": "13c8d018-92fd-4beb-9e48-46c065d1655b"
+          }
+        ],
+        "outstanding": 200,
+        "topServices": [
+          {
+            "name": "Synthetic barberA",
+            "count": 1,
+            "revenue": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "DB05",
+      "name": "Employee reads own salon business details",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB06",
+      "name": "Employee reads active catalog and categories",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB07",
+      "name": "Employee can create own transaction by default",
+      "status": "FAIL",
+      "detail": "Not authorized"
+    },
+    {
+      "id": "DB08",
+      "name": "Employee can create customer by default",
+      "status": "FAIL",
+      "detail": "new row violates row-level security policy for table \"customers\""
+    },
+    {
+      "id": "DB09",
+      "name": "Employee can select existing customer by default",
+      "status": "FAIL",
+      "detail": "No customers visible"
+    },
+    {
+      "id": "DB10",
+      "name": "Employee can read own recorded payments",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "id": "DB11",
+      "name": "Employee can record own transaction payment by default",
+      "status": "FAIL",
+      "detail": "Not authorized"
+    },
+    {
+      "id": "DB12",
+      "name": "Paid personal invoice has zero outstanding in performance response",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n200 !== 0\n"
+    },
+    {
+      "id": "DB13",
+      "name": "Cannot change own role",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB14",
+      "name": "Cannot grant own capabilities",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB15",
+      "name": "Cannot edit master service price",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB16",
+      "name": "Cannot create service",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB17",
+      "name": "Cannot delete service",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB18",
+      "name": "Cannot delete customers",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB19",
+      "name": "Cannot edit transaction amount",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB20",
+      "name": "Cannot delete transaction",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB21",
+      "name": "Cannot cancel transaction",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB22",
+      "name": "Cannot refund or reverse payment",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB23",
+      "name": "Cannot manage employee",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB24",
+      "name": "Cannot manage salon settings",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB25",
+      "name": "Cannot write expense",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB26",
+      "name": "Cannot edit assigned appointment by default",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB27",
+      "name": "Cannot move transaction ownership",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB28",
+      "name": "Restricted financial and audit records hidden by default",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB29",
+      "name": "Own permitted personal information can be updated",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB30",
+      "name": "Granted record_services still excludes other employee transactions",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
+    },
+    {
+      "id": "DB31",
+      "name": "Granted record_services cannot attribute entry to another employee",
+      "status": "FAIL",
+      "detail": "Unauthorized statement returned changed/visible rows"
+    },
+    {
+      "id": "DB32",
+      "name": "Granted record_services cannot apply unauthorized discount",
+      "status": "FAIL",
+      "detail": "Unauthorized statement returned changed/visible rows"
+    },
+    {
+      "id": "DB33",
+      "name": "Granted record_services cannot collect another employee invoice",
+      "status": "FAIL",
+      "detail": "Unauthorized statement returned changed/visible rows"
+    },
+    {
+      "id": "DB34",
+      "name": "Granted record_services report remains personal",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n400 !== 200\n"
+    },
+    {
+      "id": "DB35",
+      "name": "Granted record_services does not expose unrestricted customer notes",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n2 !== 0\n"
+    },
+    {
+      "id": "DB36",
+      "name": "Granted appointment management remains assigned-only",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n2 !== 1\n"
+    },
+    {
+      "id": "DB37",
+      "name": "Granted appointment management cannot edit another employee appointment",
+      "status": "FAIL",
+      "detail": "Unauthorized statement returned changed/visible rows"
+    },
+    {
+      "id": "DB38",
+      "name": "Granted own creation is server-priced and retry-idempotent",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB39",
+      "name": "All five capabilities persist, revoke immediately and emit audit records",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB40",
+      "name": "Owner can read saved capability settings",
+      "status": "FAIL",
+      "detail": "permission denied for table salon_permissions"
+    },
+    {
+      "id": "DB41",
+      "name": "Employee can read own capability settings",
+      "status": "FAIL",
+      "detail": "permission denied for table salon_permissions"
+    },
+    {
+      "id": "DB42",
+      "name": "Cross-salon reads stay isolated even with all capabilities",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB43",
+      "name": "Cross-salon transaction and mixed-tenant ownership rejected",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB44",
+      "name": "Suspended membership loses data access and capabilities",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB45",
+      "name": "Archived employee cannot create using record_services grant",
+      "status": "FAIL",
+      "detail": "Unauthorized statement returned changed/visible rows"
+    },
+    {
+      "id": "DB46",
+      "name": "Inactive service excluded from employee catalog response",
+      "status": "FAIL",
+      "detail": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "id": "DB47",
+      "name": "Own commission field visible by default (observational baseline)",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB48",
+      "name": "All public application tables have RLS enabled",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB49",
+      "name": "Cross-salon appointment, profile and customer updates do not persist",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB50",
+      "name": "Revocation removes each added read/write domain",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    },
+    {
+      "id": "DB51",
+      "name": "Employee cannot provision a salon or suspend another member",
+      "status": "PASS",
+      "detail": "Assertion satisfied"
+    }
+  ]
+}

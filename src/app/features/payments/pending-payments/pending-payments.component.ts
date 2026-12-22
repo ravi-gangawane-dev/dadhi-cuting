@@ -13,6 +13,16 @@ interface CustomerBalance {
   invoices: number;
 }
 
+interface PendingRow {
+  id: string;
+  invoiceId: string;
+  customerName: string;
+  employeeName: string;
+  amount: number;
+  date: string;
+  time: string;
+}
+
 @Component({
   selector: 'app-pending-payments',
   standalone: true,
@@ -27,15 +37,35 @@ export class PendingPaymentsComponent {
 
   readonly query = signal('');
 
-  readonly pendingRows = computed(() => {
+  readonly pendingRows = computed<PendingRow[]>(() => {
     const q = this.query().trim().toLowerCase();
-    return this.store
-      .payments()
-      .filter((p) => p.status === 'pending')
+    const rows: PendingRow[] = this.store.canCollectPendingPayments()
+      ? this.store.employeePendingInvoices().map((r) => ({
+          id: r.service_entry_id,
+          invoiceId: r.service_entry_id,
+          customerName: r.customer_name || 'Walk-in customer',
+          employeeName: r.employee_name || 'Front desk',
+          amount: Number(r.outstanding),
+          date: r.service_date,
+          time: r.service_date,
+        }))
+      : this.store
+          .payments()
+          .filter((p) => p.status === 'pending')
+          .map((p) => ({
+            id: p.id,
+            invoiceId: p.invoiceId,
+            customerName: p.customerName || 'Walk-in customer',
+            employeeName: p.employeeName,
+            amount: p.amount,
+            date: p.date,
+            time: p.time,
+          }));
+    return rows
       .filter(
         (p) =>
           !q ||
-          (p.customerName + ' ' + p.employeeName + ' ' + (p.reference ?? ''))
+          (p.customerName + ' ' + p.employeeName + ' ' + p.date)
             .toLowerCase()
             .includes(q),
       )
@@ -43,20 +73,15 @@ export class PendingPaymentsComponent {
   });
 
   readonly totalPending = computed(() =>
-    this.store
-      .payments()
-      .filter((p) => p.status === 'pending')
-      .reduce((s, p) => s + p.amount, 0),
+    this.pendingRows().reduce((s, p) => s + p.amount, 0),
   );
 
-  readonly pendingInvoices = computed(
-    () => this.store.payments().filter((p) => p.status === 'pending').length,
-  );
+  readonly pendingInvoices = computed(() => this.pendingRows().length);
 
   readonly balances = computed<CustomerBalance[]>(() => {
     const q = this.query().trim().toLowerCase();
     const map = new Map<string, CustomerBalance>();
-    for (const p of this.store.payments().filter((row) => row.status === 'pending')) {
+    for (const p of this.pendingRows()) {
       const name = p.customerName || 'Walk-in customer';
       const row = map.get(name) ?? { name, amount: 0, invoices: 0 };
       row.amount += p.amount;

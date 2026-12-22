@@ -99,10 +99,57 @@
     </div>
     <div class="dc-row justify-between mt-6 no-print">
       <button class="dc-button" (click)="printReceipt()">Print Receipt</button>
-      <button class="dc-button dc-outline" (click)="shareReceipt()">Share Receipt</button>
+      @if (store.canShareReceipts()) {
+        <button class="dc-button dc-outline" (click)="shareReceipt()">Share Receipt</button>
+      }
+      @if (store.canRequestCorrections()) {
+        <button class="dc-button dc-outline" (click)="openCorrection()">Request correction</button>
+      }
       <a class="dc-button dc-outline" [routerLink]="['/payments']">Back to Payments</a>
     </div>
+    @if (store.canRequestCorrections()) {
+      @if (existingRequest(); as req) {
+        <p class="dc-muted no-print" role="status">Correction request: {{ req.status }}</p>
+      }
+      @if (correctionMessage()) {
+        <p class="dc-muted no-print" role="status">{{ correctionMessage() }}</p>
+      }
+    }
   } @else {
     <p class="dc-muted">Receipt not found.</p>
   }
 </div>
+
+<app-custom-dialog
+  [isOpen]="showCorrection()"
+  title="Request correction"
+  subtitle="The owner or manager reviews this request"
+  (closed)="showCorrection.set(false)"
+>
+  <div class="dc-stack">
+    <p class="dc-muted">Describe what is wrong with this transaction.</p>
+    <label class="dc-field" for="correctionRequestReason">
+      Reason
+      <input
+        id="correctionRequestReason"
+        type="text"
+        name="correctionRequestReason"
+        maxlength="500"
+        [ngModel]="correctionReason()"
+        (ngModelChange)="correctionReason.set($event)"
+        placeholder="e.g. Wrong service amount"
+      />
+    </label>
+    @if (correctionError()) {
+      <p role="alert">{{ correctionError() }}</p>
+    }
+    <button
+      type="button"
+      class="dc-button"
+      (click)="submitCorrection()"
+      [disabled]="correctionBusy() || store.saving() || correctionReason().trim().length < 3"
+    >
+      {{ correctionBusy() || store.saving() ? 'Sending…' : 'Send request' }}
+    </button>
+  </div>
+</app-custom-dialog>

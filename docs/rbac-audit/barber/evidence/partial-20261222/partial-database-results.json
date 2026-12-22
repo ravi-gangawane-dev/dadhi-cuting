@@ -1,0 +1,153 @@
+{
+  "scope": "Disposable PGlite SQL with synthetic identities; password transitions simulated through trusted database writes, not real Supabase Auth; no hosted HTTP/RLS verification",
+  "results": [
+    {
+      "id": "catalog",
+      "assessments": [
+        "ACT23"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "appointment-assignment",
+      "assessments": [
+        "ACT33",
+        "ACT34",
+        "CFG04"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "appointments-granted-persist",
+      "assessments": [
+        "ACT33",
+        "ACT34",
+        "CFG04",
+        "ISO01",
+        "SES09"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "password-protected-state",
+      "assessments": [
+        "SES03"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "own-profile-and-salon",
+      "assessments": [
+        "ACT05",
+        "SAL01"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "report-dates",
+      "assessments": [
+        "ACT27",
+        "DASH07",
+        "DASH08",
+        "DASH10"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "report-grant-isolation",
+      "assessments": [
+        "ACT28",
+        "ACT29",
+        "ACT39",
+        "DASH07",
+        "DASH08",
+        "DASH14",
+        "ISO01"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "grants-individually",
+      "assessments": [
+        "ACT09",
+        "ACT14",
+        "ACT18",
+        "ACT21",
+        "ACT28",
+        "ACT29",
+        "ACT39",
+        "DASH05",
+        "DASH12",
+        "DASH13",
+        "DASH14",
+        "ISO01"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "grant-isolation",
+      "assessments": [
+        "ACT09",
+        "ACT14",
+        "ACT18",
+        "ACT21",
+        "ACT28",
+        "ACT29",
+        "ACT39",
+        "DASH05",
+        "DASH12",
+        "DASH14",
+        "ISO01",
+        "SES09"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "customer-lookup-bounds",
+      "assessments": [
+        "ACT20",
+        "ACT21"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "archived-suspended-all-grants",
+      "assessments": [
+        "SES05",
+        "SES09",
+        "ISO01"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "staff-role-preservation",
+      "assessments": [
+        "ACT07",
+        "ACT15",
+        "ACT23"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "dashboard-refresh-isolation",
+      "assessments": [
+        "DASH05",
+        "DASH07",
+        "DASH08",
+        "DASH10",
+        "DASH11",
+        "DASH12"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "privilege-escalation-denied",
+      "assessments": [
+        "ACT36",
+        "ACT37",
+        "SES09"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

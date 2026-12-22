@@ -1,0 +1,98 @@
+{
+  "runDate": "2026-12-22",
+  "timezone": "Asia/Calcutta",
+  "baselineAudit": "2026-12-21 (docs/rbac-audit/barber/permission-results.json)",
+  "scope": "Disposable PGlite SQL and actual Angular browser with intercepted requests; synthetic Auth identities. Hosted project qtsvejbzvdizavoevnoi read-only API checks after migration push; no hosted payment written.",
+  "summary": {
+    "originalFailed": 11,
+    "fixed": 11,
+    "remainingFailed": 0,
+    "excludedConfigurableItemsUnchanged": ["CFG01", "CFG02", "CFG03", "CFG05", "CFG06", "CFG07", "CFG08", "CFG09"]
+  },
+  "harnesses": {
+    "test-employee:db": "18/18 PASS",
+    "test-employee:browser": "27/27 PASS, 0 page errors",
+    "test:db": "84 checks PASS",
+    "ng test --watch=false": "76/76 PASS (45 files)",
+    "ng build": "PASS"
+  },
+  "results": [
+    {
+      "id": "ACT07",
+      "status": "PASS",
+      "databaseChecks": ["ACT07: Default employee creates own transaction with server prices"],
+      "browserChecks": ["desktop-ACT19-ACT07", "mobile-ACT19-ACT07", "granted-ACT19-ACT07"]
+    },
+    {
+      "id": "ACT15",
+      "status": "PASS",
+      "databaseChecks": ["ACT15: Own partial/full payment and replay preserve exact balance"],
+      "browserChecks": ["desktop-ACT15-POS06", "mobile-ACT15-POS06", "granted-ACT15-POS06"]
+    },
+    {
+      "id": "ACT17",
+      "status": "PASS",
+      "resolution": "Fixed denial: employee discounts are rejected by server and no discount input is shown in POS (not a configurable CFG control)",
+      "databaseChecks": ["ACT17: Discount denied by default and with record_services grant"],
+      "browserChecks": ["desktop-DASH09-POS02", "mobile-DASH09-POS02", "granted-DASH09-POS02"]
+    },
+    {
+      "id": "ACT19",
+      "status": "PASS",
+      "databaseChecks": ["ACT19: Limited customer creation works without raw customer access", "PRIVILEGES"],
+      "browserChecks": ["desktop-ACT19-ACT07", "mobile-ACT19-ACT07", "granted-ACT19-ACT07"]
+    },
+    {
+      "id": "ACT20",
+      "status": "PASS",
+      "databaseChecks": ["ACT20: Customer projection has no notes, gender or financial aggregates", "CUSTOMER-GRANTS"],
+      "browserChecks": ["desktop-ACT20", "mobile-ACT20", "granted-ACT20"]
+    },
+    {
+      "id": "DASH03",
+      "status": "PASS",
+      "databaseChecks": ["DASH03: Two transactions with five units aggregate as two visits"],
+      "browserChecks": ["desktop-DASH03", "mobile-DASH03", "granted-DASH03"]
+    },
+    {
+      "id": "DASH09",
+      "status": "PASS",
+      "databaseChecks": ["ACT07", "ISOLATION"],
+      "browserChecks": ["desktop-DASH09-POS02", "mobile-DASH09-POS02", "granted-DASH09-POS02"]
+    },
+    {
+      "id": "POS02",
+      "status": "PASS",
+      "databaseChecks": ["POS02: Colleague assignment denied even with all financial grants", "POS04", "ISOLATION"],
+      "browserChecks": ["desktop-DASH09-POS02", "mobile-DASH09-POS02", "granted-DASH09-POS02"]
+    },
+    {
+      "id": "POS04",
+      "status": "PASS",
+      "databaseChecks": ["POS04: Own request replay stable; altered payload rejected", "ACT07"],
+      "browserChecks": ["desktop-ACT19-ACT07", "mobile-ACT19-ACT07", "granted-ACT19-ACT07"]
+    },
+    {
+      "id": "POS06",
+      "status": "PASS",
+      "databaseChecks": ["ACT07", "ACT15", "ISOLATION"],
+      "browserChecks": ["desktop-ACT15-POS06", "mobile-ACT15-POS06", "granted-ACT15-POS06"]
+    },
+    {
+      "id": "NAV01",
+      "status": "PASS",
+      "databaseChecks": ["CAPABILITIES", "APPOINTMENTS"],
+      "browserChecks": [
+        "desktop-NAV01", "mobile-NAV01", "granted-NAV01",
+        "desktop-personal-routes", "mobile-personal-routes", "granted-personal-routes",
+        "desktop-logout", "mobile-logout", "granted-logout"
+      ]
+    }
+  ],
+  "hostedReadOnlyChecks": [
+    "salon_permissions GET -> 200 [] (was 403 42501)",
+    "rpc/employee_customers GET -> 200 limited projection (was 404 PGRST202)",
+    "rpc/record_payment with nonexistent invoice -> 'Only your own payments are allowed' (was 'Not authorized')",
+    "rpc/record_payment on real invoice with empty p_parts -> 'Invalid payment parts', no insert"
+  ]
+}

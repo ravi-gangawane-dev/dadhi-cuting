@@ -25,7 +25,7 @@ describe('Authentication and role guard', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
-        { provide: SalonStoreService, useValue: store },
+        { provide: SalonStoreService, useValue: { auth: { mustChangePassword: () => false }, ...(store as object) } },
         { provide: PlatformAuthService, useValue: { ...platformStub, ...(extra.platform ?? {}) } },
       ],
     });
@@ -46,6 +46,14 @@ describe('Authentication and role guard', () => {
     };
     const result = await run(store);
     expect(TestBed.inject(Router).serializeUrl(result as never)).toBe('/auth/login');
+  });
+  it('redirects protected routes until the server password requirement is completed', async () => {
+    const result = await run({ ensureLoaded: async () => {}, auth: { mustChangePassword: () => true } });
+    expect(TestBed.inject(Router).serializeUrl(result as never)).toBe('/change-password');
+  });
+  it('allows the required password form while business access is locked', async () => {
+    expect(await run({ ensureLoaded: async () => {}, auth: { mustChangePassword: () => true } },
+      undefined, { route: { 'password-change': true } })).toBe(true);
   });
   it('blocks a receptionist from manager routes', async () => {
     const result = await run(
@@ -88,6 +96,43 @@ describe('Authentication and role guard', () => {
       currentUser: () => ({ role: 'employee' }),
     });
     expect(TestBed.inject(Router).serializeUrl(result as never)).toBe('/account-locked');
+  });
+  it('prioritizes suspension over onboarding', async () => {
+    const result = await run({
+      ensureLoaded: async () => {},
+      needsOnboarding: () => true,
+      accountSuspended: () => true,
+      currentUser: () => ({ role: 'employee' }),
+    });
+    expect(TestBed.inject(Router).serializeUrl(result as never)).toBe('/account-locked');
+  });
+  it('admits employee operations through effective access checks', async () => {
+    const result = await run(
+      {
+        ensureLoaded: async () => {},
+        needsOnboarding: () => false,
+        accountSuspended: () => false,
+        currentUser: () => ({ role: 'employee' }),
+        canAccess: (path: string) => path === '/services/new',
+      },
+      undefined,
+      { route: { access: '/services/new' } },
+    );
+    expect(result).toBe(true);
+  });
+  it('blocks denied operation routes', async () => {
+    const result = await run(
+      {
+        ensureLoaded: async () => {},
+        needsOnboarding: () => false,
+        accountSuspended: () => false,
+        currentUser: () => ({ role: 'employee' }),
+        canAccess: () => false,
+      },
+      undefined,
+      { route: { access: '/settings/roles' } },
+    );
+    expect(TestBed.inject(Router).serializeUrl(result as never)).toBe('/dashboard');
   });
   it('routes a confirmed platform administrator into the portal', async () => {
     const result = await run(

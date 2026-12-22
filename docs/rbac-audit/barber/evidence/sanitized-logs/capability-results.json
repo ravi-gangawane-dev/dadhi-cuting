@@ -1,0 +1,50 @@
+{
+  "scope": "Offline migration tests; synthetic SQL identities, no real Auth",
+  "results": [
+    {
+      "id": "CAP01",
+      "name": "manage_customers enables then revokes write access",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP02",
+      "name": "manage_services enables then revokes write access",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP03",
+      "name": "manage_appointments enables then revokes write access",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP04",
+      "name": "manage_expenses enables then revokes expense updates",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP05",
+      "name": "Member role changes are enforced on subsequent database queries",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP06",
+      "name": "Anonymous role cannot read business records",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP07",
+      "name": "Employee cannot upload or read cross-salon storage metadata",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP08",
+      "name": "Employee cannot reverse a known valid own payment",
+      "status": "PASS"
+    },
+    {
+      "id": "CAP09",
+      "name": "Granted employee cannot collect foreign salon invoice",
+      "status": "PASS"
+    }
+  ]
+}

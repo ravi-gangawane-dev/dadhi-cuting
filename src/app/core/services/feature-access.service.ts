@@ -26,6 +26,18 @@ export class FeatureAccessService {
   readonly loadedFor = signal('');
   readonly loading = signal(false);
   readonly lastDenied = signal('');
+  readonly loadError = signal('');
+  private generation = 0;
+  private pending: Promise<void> | null = null;
+  clear(): void {
+    this.generation++;
+    this.pending = null;
+    this.flags.set({});
+    this.loadedFor.set('');
+    this.loading.set(false);
+    this.lastDenied.set('');
+    this.loadError.set('');
+  }
 
   get(key: string): FeatureStatus | undefined {
     return this.flags()[key];
@@ -43,22 +55,41 @@ export class FeatureAccessService {
     const target = salonId ?? this.loadedFor();
     if (!target) return;
     if (this.loadedFor() === target && Object.keys(this.flags()).length) return;
-    if (this.loading()) return;
-    this.loading.set(true);
-    try {
-      await this.reload(target);
-    } finally {
-      this.loading.set(false);
+    if (this.pending) {
+      await this.pending.catch(() => {});
+      if (this.loadedFor() === target && Object.keys(this.flags()).length) return;
     }
+    const generation = this.generation;
+    const run = (async () => {
+      this.loading.set(true);
+      try {
+        await this.reload(target);
+      } finally {
+        if (this.generation === generation) {
+          this.loading.set(false);
+          this.pending = null;
+        }
+      }
+    })();
+    this.pending = run;
+    return run;
   }
 
   async reload(salonId: string): Promise<void> {
+    const generation = ++this.generation;
+    this.loadError.set('');
     const { data, error } = await this.client.rpc('feature_state', {
       p_salon: salonId,
     });
-    if (error) throw error;
+    if (error) {
+      if (generation === this.generation)
+        this.loadError.set('Unable to verify available features. Please retry.');
+      throw error;
+    }
+    if (generation !== this.generation) return;
     this.flags.set((data as unknown as FeatureStateMap) ?? {});
     this.loadedFor.set(salonId);
+    this.lastDenied.set('');
   }
 
   /** Super Admin only; the database rejects everyone else. */

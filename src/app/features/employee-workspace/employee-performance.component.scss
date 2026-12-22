@@ -1,0 +1,278 @@
+:host {
+  display: block;
+  color: #2b2118;
+}
+
+.perf-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: none;
+  width: 100%;
+  padding: 16px 16px 28px;
+}
+
+/* Date range */
+.perf-range {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: #fffdf9;
+  border: 1px solid #ece3d6;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(43, 33, 24, 0.04);
+}
+
+.perf-range-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.perf-range-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.perf-range-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f3e7d8;
+  color: #7a4a2b;
+}
+
+.perf-range-title h2,
+.perf-card-head h2 {
+  margin: 0;
+  color: #2b2118;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.perf-range-title p,
+.perf-card-head p {
+  margin: 2px 0 0;
+  color: #8a7f72;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.perf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.perf-chip {
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid #e6dccd;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: #5c5045;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.perf-chip:hover {
+  border-color: #c39a6b;
+}
+
+.perf-chip.active {
+  background: #2f241c;
+  border-color: #2f241c;
+  color: #ffffff;
+}
+
+.perf-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.perf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: #5c5045;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.perf-field input {
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2b2118;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.perf-field input:focus {
+  outline: none;
+  border-color: #c39a6b;
+  box-shadow: 0 0 0 1px #c39a6b;
+}
+
+/* Summary */
+.perf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: #fffdf9;
+  border: 1px solid #ece3d6;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(43, 33, 24, 0.04);
+}
+
+.perf-state {
+  margin: 0;
+  padding: 18px;
+  border-radius: 11px;
+  background: #f7f3ec;
+  color: #716457;
+  font-size: 13px;
+  text-align: center;
+}
+
+.perf-error {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #f0d6cf;
+  border-radius: 10px;
+  background: #fbece8;
+  color: #a63c2a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.perf-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.perf-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px;
+  background: #fbf7f0;
+  border: 1px solid #f0e7da;
+  border-radius: 12px;
+}
+
+.perf-kpi dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5c5045;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.perf-kpi dd {
+  margin: 0;
+  color: #2b2118;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.perf-kpi-note {
+  margin: 0;
+  color: #8a7f72;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.perf-tile {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f3ebe0;
+  color: #7a4a2b;
+}
+
+.perf-tile.warn {
+  background: #f8e9cf;
+  color: #8a5a12;
+}
+
+.perf-kpi.primary {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #7a4a2b 0%, #5d3820 100%);
+  border-color: #6a3f24;
+  color: #ffffff;
+}
+
+.perf-kpi.primary dt {
+  color: #f3e7d8;
+}
+
+.perf-kpi.primary dd {
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.perf-kpi.primary .perf-kpi-note {
+  color: #e3d4c2;
+}
+
+.perf-kpi.primary .perf-tile {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .perf-page {
+    padding: 20px 24px 32px;
+  }
+
+  .perf-range,
+  .perf-card {
+    padding: 18px;
+  }
+
+  .perf-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .perf-kpi.primary {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .perf-page {
+    padding: 20px 32px 40px;
+  }
+}

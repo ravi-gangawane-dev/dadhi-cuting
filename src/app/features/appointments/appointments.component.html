@@ -4,24 +4,15 @@
   <div class="ap-toolbar">
     <div class="ap-chips" role="group" aria-label="Filter appointments">
       @for (filter of ['all', 'today', 'upcoming', 'completed']; track filter) {
-        <button
-          type="button"
-          class="ap-chip capitalize"
-          [class.active]="scheduleFilter() === filter"
-          [attr.aria-pressed]="scheduleFilter() === filter"
-          (click)="scheduleFilter.set(filter)"
-        >
-          {{ filter }}
-        </button>
+      <button type="button" class="ap-chip capitalize" [class.active]="scheduleFilter() === filter"
+        [attr.aria-pressed]="scheduleFilter() === filter" (click)="scheduleFilter.set(filter)">
+        {{ filter }}
+      </button>
       }
     </div>
 
-    <button
-      type="button"
-      class="dc-button ap-new-btn"
-      (click)="showBooking.set(true)"
-      [disabled]="!store.canOperate()"
-    >
+    <button type="button" class="dc-button ap-new-btn" (click)="showBooking.set(true)"
+      [disabled]="!store.canManageAppointments()">
       + New Appointment
     </button>
   </div>
@@ -60,139 +51,128 @@
 
   <div class="ap-list" role="region" tabindex="0" aria-label="Appointment list">
     @for (apt of visibleAppointments(); track apt.id) {
-      <article class="ap-card">
-        <div class="ap-card-main">
-          <span class="ap-time">
-            <app-icon name="clock" [size]="13" />
-            {{ apt.time }}
-          </span>
-          <span class="ap-avatar">{{ apt.customerName.slice(0, 1) || '?' }}</span>
-          <div class="ap-details">
-            <strong>{{ apt.customerName }}</strong>
-            <span class="ap-meta">
-              <span class="ap-service">{{ apt.serviceName || 'Appointment' }}</span>
-              <span class="ap-dot" aria-hidden="true">·</span>
-              <span>{{ apt.date }}</span>
-            </span>
-          </div>
-          <span
-            class="ap-status"
-            [class.is-booked]="apt.status === 'Booked'"
-            [class.is-done]="apt.status === 'Done'"
-            [class.is-cancelled]="apt.status === 'Cancelled'"
-          >
-            {{ apt.status }}
+    <article class="ap-card">
+      <div class="ap-card-main">
+        <span class="ap-time">
+          <app-icon name="clock" [size]="13" />
+          {{ apt.time }}
+        </span>
+        <span class="ap-avatar">{{ apt.customerName.slice(0, 1) || '?' }}</span>
+        <div class="ap-details">
+          <strong>{{ apt.customerName }}</strong>
+          <span class="ap-meta">
+            <span class="ap-service">{{ apt.serviceName || 'Appointment' }}</span>
+            <span class="ap-dot" aria-hidden="true">·</span>
+            <span>{{ apt.date }}</span>
           </span>
         </div>
-
-        @if (store.canOperate()) {
-          <div class="ap-actions">
-            @if (apt.status === 'Booked') {
-              <button type="button" class="ap-action" (click)="markDone(apt.id)">
-                <app-icon name="check" [size]="15" />
-                <span>Done</span>
-              </button>
-              <button type="button" class="ap-action" (click)="markCancelled(apt.id)">
-                <app-icon name="close" [size]="15" />
-                <span>Cancel</span>
-              </button>
-            }
-            <button type="button" class="ap-action" (click)="openReschedule(apt)">
-              <app-icon name="edit" [size]="15" />
-              <span>Edit</span>
-            </button>
-            <button type="button" class="ap-action ap-action-danger" (click)="deleting.set(apt)">
-              <app-icon name="trash" [size]="15" />
-              <span>Delete</span>
-            </button>
-          </div>
-        }
-      </article>
-    } @empty {
-      <div class="ap-empty">
-        <span class="ap-empty-tile" aria-hidden="true"><app-icon name="calendar" [size]="22" /></span>
-        <p class="ap-empty-title">No appointments scheduled.</p>
-        <p class="ap-muted">Tap "+ New Appointment" to add the first booking.</p>
+        <span class="ap-status" [class.is-booked]="apt.status === 'Booked'" [class.is-done]="apt.status === 'Done'"
+          [class.is-cancelled]="apt.status === 'Cancelled'">
+          {{ apt.status }}
+        </span>
       </div>
+
+      @if (store.canManageAppointments()) {
+      <div class="ap-actions">
+        @if (apt.status === 'Booked') {
+        <button type="button" class="ap-action" (click)="markDone(apt.id)">
+          <app-icon name="check" [size]="15" />
+          <span>Done</span>
+        </button>
+        <button type="button" class="ap-action" (click)="markCancelled(apt.id)">
+          <app-icon name="close" [size]="15" />
+          <span>Cancel</span>
+        </button>
+        }
+        <button type="button" class="ap-action" (click)="openReschedule(apt)">
+          <app-icon name="edit" [size]="15" />
+          <span>Edit</span>
+        </button>
+        <button type="button" class="ap-action ap-action-danger" (click)="deleting.set(apt)">
+          <app-icon name="trash" [size]="15" />
+          <span>Delete</span>
+        </button>
+      </div>
+      }
+    </article>
+    } @empty {
+    <div class="ap-empty">
+      <span class="ap-empty-tile" aria-hidden="true"><app-icon name="calendar" [size]="22" /></span>
+      <p class="ap-empty-title">No appointments scheduled.</p>
+      <p class="ap-muted">Tap "+ New Appointment" to add the first booking.</p>
+    </div>
     }
   </div>
+
+  @if (store.canViewTeamAvailability()) {
+  <section aria-label="Team availability">
+    <div class="ap-list-head">
+      <h2 class="ap-heading">Team availability</h2>
+      <p class="ap-sub">Busy slots for other staff today. Customer details stay private.</p>
+    </div>
+    <div class="ap-list">
+      @for (row of store.teamAvailability(); track row.employee_id + '-' + $index) {
+      <article class="ap-card">
+        <div class="ap-card-main">
+          <div class="ap-details">
+            <strong>{{ row.employee_name }}</strong>
+            <span class="ap-meta">
+              @if (row.start_time) {
+              {{ row.start_time.slice(0, 5) }}–{{ (row.end_time ?? '').slice(0, 5) }} · {{ row.status }}
+              } @else {
+              Free
+              }
+            </span>
+          </div>
+        </div>
+      </article>
+      } @empty {
+      <p class="ap-muted">No other active team members.</p>
+      }
+    </div>
+  </section>
+  }
 </div>
 
-<app-custom-dialog
-  [isOpen]="showBooking()"
-  title="Book appointment"
-  (closed)="showBooking.set(false)"
->
+<app-custom-dialog [isOpen]="showBooking()" title="Book appointment" (closed)="showBooking.set(false)">
   <form (ngSubmit)="book()" class="dc-stack">
     <label class="dc-field">
       Customer
-      <select
-        required
-        name="customer"
-        [ngModel]="customerId()"
-        (ngModelChange)="customerId.set($event)"
-      >
+      <select required name="customer" [ngModel]="customerId()" (ngModelChange)="customerId.set($event)">
         <option value="">Select customer</option>
         @for (c of store.customers(); track c.id) {
-          <option [value]="c.id">{{ c.name }}</option>
+        <option [value]="c.id">{{ c.name }}</option>
         }
       </select>
     </label>
     <label class="dc-field">
       Employee
-      <select
-        required
-        name="employee"
-        [ngModel]="employeeId()"
-        (ngModelChange)="employeeId.set($event)"
-      >
+      <select required name="employee" [ngModel]="employeeId()" (ngModelChange)="employeeId.set($event)">
         <option value="">Select employee</option>
         @for (e of store.employees(); track e.id) {
-          @if (e.active) {
-            <option [value]="e.id">{{ e.name }}</option>
-          }
+        @if (e.active) {
+        <option [value]="e.id">{{ e.name }}</option>
+        }
         }
       </select>
     </label>
     <label class="dc-field">
       Date
-      <input
-        required
-        type="date"
-        name="date"
-        [ngModel]="bookingDate()"
-        (ngModelChange)="bookingDate.set($event)"
-      />
+      <input required type="date" name="date" [ngModel]="bookingDate()" (ngModelChange)="bookingDate.set($event)" />
     </label>
     <div class="ap-form-row">
       <label class="dc-field">
         Start
-        <input
-          required
-          type="time"
-          name="start"
-          [ngModel]="startTime()"
-          (ngModelChange)="startTime.set($event)"
-        />
+        <input required type="time" name="start" [ngModel]="startTime()" (ngModelChange)="startTime.set($event)" />
       </label>
       <label class="dc-field">
         End
-        <input
-          required
-          type="time"
-          name="end"
-          [ngModel]="endTime()"
-          (ngModelChange)="endTime.set($event)"
-        />
+        <input required type="time" name="end" [ngModel]="endTime()" (ngModelChange)="endTime.set($event)" />
       </label>
     </div>
     <label class="dc-field">
       Service / notes
-      <input
-        name="notes"
-        [ngModel]="serviceName()"
-        (ngModelChange)="serviceName.set($event)"
-      />
+      <input name="notes" [ngModel]="serviceName()" (ngModelChange)="serviceName.set($event)" />
     </label>
     <button type="submit" [disabled]="store.saving()" class="dc-button ap-save-btn w-full">
       Book appointment
@@ -201,93 +181,57 @@
 </app-custom-dialog>
 
 <!-- Reschedule -->
-<app-custom-dialog
-  [isOpen]="editing() !== null"
-  title="Reschedule appointment"
-  subtitle="The server rejects overlapping slots"
-  (closed)="editing.set(null)"
->
+<app-custom-dialog [isOpen]="editing() !== null" title="Reschedule appointment"
+  subtitle="The server rejects overlapping slots" (closed)="editing.set(null)">
   @if (editing(); as e) {
-    <form (ngSubmit)="saveReschedule()" class="dc-stack">
+  <form (ngSubmit)="saveReschedule()" class="dc-stack">
+    <label class="dc-field">
+      Employee
+      <select name="rsEmployee" [ngModel]="e.employeeId" (ngModelChange)="patchEditing({ employeeId: $event })">
+        @for (emp of store.employees(); track emp.id) {
+        @if (emp.active) {
+        <option [value]="emp.id">{{ emp.name }}</option>
+        }
+        }
+      </select>
+    </label>
+    <label class="dc-field">
+      Date
+      <input required type="date" name="rsDate" [ngModel]="e.date" (ngModelChange)="patchEditing({ date: $event })" />
+    </label>
+    <div class="ap-form-row">
       <label class="dc-field">
-        Employee
-        <select
-          name="rsEmployee"
-          [ngModel]="e.employeeId"
-          (ngModelChange)="patchEditing({ employeeId: $event })"
-        >
-          @for (emp of store.employees(); track emp.id) {
-            @if (emp.active) {
-              <option [value]="emp.id">{{ emp.name }}</option>
-            }
-          }
-        </select>
+        Start
+        <input required type="time" name="rsStart" [ngModel]="e.time"
+          (ngModelChange)="patchEditing({ time: $event })" />
       </label>
       <label class="dc-field">
-        Date
-        <input
-          required
-          type="date"
-          name="rsDate"
-          [ngModel]="e.date"
-          (ngModelChange)="patchEditing({ date: $event })"
-        />
+        End
+        <input required type="time" name="rsEnd" [ngModel]="e.endTime"
+          (ngModelChange)="patchEditing({ endTime: $event })" />
       </label>
-      <div class="ap-form-row">
-        <label class="dc-field">
-          Start
-          <input
-            required
-            type="time"
-            name="rsStart"
-            [ngModel]="e.time"
-            (ngModelChange)="patchEditing({ time: $event })"
-          />
-        </label>
-        <label class="dc-field">
-          End
-          <input
-            required
-            type="time"
-            name="rsEnd"
-            [ngModel]="e.endTime"
-            (ngModelChange)="patchEditing({ endTime: $event })"
-          />
-        </label>
-      </div>
-      <label class="dc-field">
-        Service / notes
-        <input
-          name="rsNotes"
-          [ngModel]="e.serviceName"
-          (ngModelChange)="patchEditing({ serviceName: $event })"
-        />
-      </label>
-      <button type="submit" [disabled]="store.saving()" class="dc-button ap-save-btn w-full">
-        {{ store.saving() ? 'Saving…' : 'Save changes' }}
-      </button>
-    </form>
+    </div>
+    <label class="dc-field">
+      Service / notes
+      <input name="rsNotes" [ngModel]="e.serviceName" (ngModelChange)="patchEditing({ serviceName: $event })" />
+    </label>
+    <button type="submit" [disabled]="store.saving()" class="dc-button ap-save-btn w-full">
+      {{ store.saving() ? 'Saving…' : 'Save changes' }}
+    </button>
+  </form>
   }
 </app-custom-dialog>
 
 <!-- Delete -->
-<app-custom-dialog
-  [isOpen]="deleting() !== null"
-  title="Delete appointment"
-  subtitle="This deletion is written to the audit log"
-  (closed)="deleting.set(null)"
->
+<app-custom-dialog [isOpen]="deleting() !== null" title="Delete appointment"
+  subtitle="This deletion is written to the audit log" (closed)="deleting.set(null)">
   <div class="dc-stack">
     <p class="ap-dialog-copy">
       Delete {{ deleting()?.customerName }}'s appointment on {{ deleting()?.date }} at
       {{ deleting()?.time }}?
     </p>
-    <button
-      type="button"
-      (click)="confirmDelete()"
-      [disabled]="store.saving()"
-      class="dc-button dc-danger ap-danger-btn w-full"
-    >
+    <button type="button" (click)="confirmDelete()" [disabled]="store.saving()"
+      class="dc-button dc-danger ap-danger-btn w-full">
       {{ store.saving() ? 'Deleting…' : 'Delete appointment' }}
     </button>
   </div>

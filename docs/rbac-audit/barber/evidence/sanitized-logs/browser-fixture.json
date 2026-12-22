@@ -1,0 +1,230 @@
+{
+  "salons": [
+    {
+      "id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Synthetic Salon A",
+      "phone": "",
+      "address": "",
+      "logo_url": null,
+      "opening_hours": {
+        "closing": "21:00",
+        "opening": "09:00"
+      },
+      "timezone": "Asia/Kolkata",
+      "language": "en",
+      "name_marathi": "",
+      "tagline": "",
+      "tagline_marathi": "",
+      "created_at": "2026-12-21T17:01:21.998Z",
+      "updated_at": "2026-12-21T17:01:21.998Z",
+      "date_format": "DD/MM/YYYY",
+      "receipt_preferences": {}
+    }
+  ],
+  "salon_members": [
+    {
+      "id": "6c355ec2-fdc6-4f3b-9a32-5146ef4b2b35",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "user_id": "10000000-0000-0000-0000-000000000003",
+      "role": "employee",
+      "active": true,
+      "created_at": "2026-12-21T17:01:22.106Z"
+    }
+  ],
+  "user_profiles": [],
+  "employees": [
+    {
+      "id": "13c8d018-92fd-4beb-9e48-46c065d1655b",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "user_id": "10000000-0000-0000-0000-000000000003",
+      "full_name": "barberA",
+      "phone": "",
+      "designation": "barber",
+      "avatar_url": null,
+      "active": true,
+      "commission_rate": "10.00",
+      "created_at": "2026-12-21T17:01:22.113Z",
+      "updated_at": "2026-12-21T17:01:22.119Z"
+    }
+  ],
+  "customers": [],
+  "services": [
+    {
+      "id": "9f7d4e5a-a64f-43ee-bc5f-7262a38a42ab",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "category_id": null,
+      "name": "Synthetic barberA",
+      "price": "200.00",
+      "duration_minutes": 30,
+      "active": true,
+      "created_at": "2026-12-21T17:01:22.129Z",
+      "updated_at": "2026-12-21T17:01:22.129Z",
+      "description": "",
+      "image_url": null
+    },
+    {
+      "id": "a6a67061-1978-4809-9acf-53cffffcafa2",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "category_id": null,
+      "name": "Synthetic barberB",
+      "price": "200.00",
+      "duration_minutes": 30,
+      "active": true,
+      "created_at": "2026-12-21T17:01:22.165Z",
+      "updated_at": "2026-12-21T17:01:22.165Z",
+      "description": "",
+      "image_url": null
+    },
+    {
+      "id": "ff494f3a-c478-4f56-990b-996a28343d5c",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "category_id": null,
+      "name": "Synthetic archived",
+      "price": "99.00",
+      "duration_minutes": 20,
+      "active": false,
+      "created_at": "2026-12-21T17:01:22.211Z",
+      "updated_at": "2026-12-21T17:01:22.211Z",
+      "description": "",
+      "image_url": null
+    }
+  ],
+  "service_categories": [
+    {
+      "id": "c509e98f-ad35-41c4-8955-fba248e7913b",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Hair",
+      "active": true
+    },
+    {
+      "id": "a821ec46-2e10-4de4-b83e-324ddbddcea3",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Beard",
+      "active": true
+    },
+    {
+      "id": "ce9f66f6-c080-4fc0-adf8-4d52865a9b8b",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Combo",
+      "active": true
+    },
+    {
+      "id": "29d02c24-6e6a-484b-a691-b36a3492d736",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Facial",
+      "active": true
+    },
+    {
+      "id": "e85f1a5c-b881-4877-9166-af6be663133f",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Wellness",
+      "active": true
+    },
+    {
+      "id": "95a24905-df35-4cde-9169-2d1188795fb7",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "name": "Treatment",
+      "active": true
+    }
+  ],
+  "service_entries": [
+    {
+      "id": "b6b48e46-bdcf-4a56-819d-8d7364b20cd1",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "customer_id": "5dd7cbd4-54bf-4fea-bd11-efe4f839e7d0",
+      "employee_id": "13c8d018-92fd-4beb-9e48-46c065d1655b",
+      "service_date": "2026-12-21T00:00:00.000Z",
+      "status": "completed",
+      "subtotal": "200.00",
+      "discount_amount": "0.00",
+      "total_amount": "200.00",
+      "notes": "",
+      "request_id": "d64ba6d8-146f-45cb-ae0d-ef9b1ef9bfb2",
+      "request_payload": {
+        "items": [
+          {
+            "quantity": 1,
+            "service_id": "9f7d4e5a-a64f-43ee-bc5f-7262a38a42ab"
+          }
+        ],
+        "notes": "",
+        "customer": "5dd7cbd4-54bf-4fea-bd11-efe4f839e7d0",
+        "discount": 0,
+        "employee": "13c8d018-92fd-4beb-9e48-46c065d1655b"
+      },
+      "created_by": "10000000-0000-0000-0000-000000000001",
+      "created_at": "2026-12-21T17:01:22.134Z",
+      "updated_at": "2026-12-21T17:01:22.134Z"
+    }
+  ],
+  "service_entry_items": [
+    {
+      "id": "fc4b80b1-27d9-411f-af61-1afaef9a6ed1",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "service_entry_id": "b6b48e46-bdcf-4a56-819d-8d7364b20cd1",
+      "service_id": "9f7d4e5a-a64f-43ee-bc5f-7262a38a42ab",
+      "service_name": "Synthetic barberA",
+      "quantity": 1,
+      "unit_price": "200.00",
+      "line_total": "200.00"
+    }
+  ],
+  "payments": [],
+  "expenses": [],
+  "expense_categories": [],
+  "daily_closings": [],
+  "appointments": [
+    {
+      "id": "0309a6b1-ae9b-4d95-aa81-40147241d50e",
+      "salon_id": "537ba555-da77-4034-9732-84c9899fc73a",
+      "customer_id": "5dd7cbd4-54bf-4fea-bd11-efe4f839e7d0",
+      "employee_id": "13c8d018-92fd-4beb-9e48-46c065d1655b",
+      "appointment_date": "2026-12-21T00:00:00.000Z",
+      "start_time": "10:00:00",
+      "end_time": "10:30:00",
+      "status": "Booked",
+      "notes": "",
+      "created_at": "2026-12-21T17:01:22.149Z",
+      "updated_at": "2026-12-21T17:01:22.149Z"
+    }
+  ],
+  "notifications": [],
+  "report": {
+    "chart": [
+      {
+        "label": "2026-12-21",
+        "value": 200
+      }
+    ],
+    "visits": 1,
+    "methods": {},
+    "revenue": 200,
+    "expenses": 0,
+    "services": 1,
+    "employees": [
+      {
+        "visits": 1,
+        "revenue": 200,
+        "employee_id": "13c8d018-92fd-4beb-9e48-46c065d1655b"
+      }
+    ],
+    "outstanding": 200,
+    "topServices": [
+      {
+        "name": "Synthetic barberA",
+        "count": 1,
+        "revenue": 200
+      }
+    ]
+  },
+  "ids": {
+    "salon": "537ba555-da77-4034-9732-84c9899fc73a",
+    "otherSalon": "efc28ad6-fdeb-43f7-9655-6c6ef99d13b2",
+    "user": "10000000-0000-0000-0000-000000000003",
+    "ownEmployee": "13c8d018-92fd-4beb-9e48-46c065d1655b",
+    "otherEmployee": "64912f7b-dac5-49b5-b7c4-f35f4a0d46b3",
+    "ownEntry": "b6b48e46-bdcf-4a56-819d-8d7364b20cd1",
+    "otherEntry": "8f691120-254d-4185-86b7-d6230e045c1e",
+    "foreignEntry": "0daaef48-798a-4b9a-ae70-1bd577cac033"
+  }
+}

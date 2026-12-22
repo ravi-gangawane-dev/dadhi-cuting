@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
@@ -22,7 +22,13 @@ export class AddServiceComponent {
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
 
-  readonly activeEmployees = computed(() => this.store.employees().filter((e) => e.active));
+  readonly activeEmployees = computed(() =>
+    this.store
+      .employees()
+      .filter(
+        (e) => e.active && (!this.store.isEmployee() || e.id === this.store.ownEmployee()?.id),
+      ),
+  );
   readonly serviceQuery = signal('');
   readonly activeServices = computed(() =>
     this.store
@@ -42,10 +48,35 @@ export class AddServiceComponent {
   // Selector Modals
   showStaffModal = signal<boolean>(false);
   showCustomerModal = signal<boolean>(false);
+  readonly customerQuery = signal('');
+  readonly customerPage = signal(0);
+  readonly customerResults = signal<Customer[]>([]);
+  readonly customerLoading = signal(false);
+  readonly customerError = signal('');
+  readonly chosenCustomer = signal<Customer | null>(null);
 
   readonly requestId = crypto.randomUUID();
   constructor() {
-    this.selectedEmployeeId.set(this.store.employees().find((e) => e.active)?.id ?? '');
+    effect((cleanup) => {
+      const open = this.showCustomerModal(), query = this.customerQuery(), page = this.customerPage();
+      let cancelled = false;
+      cleanup(() => { cancelled = true; });
+      this.customerResults.set([]);
+      this.customerError.set('');
+      this.customerLoading.set(false);
+      if (!open) return;
+      this.customerLoading.set(true);
+      void this.store.searchPosCustomers(query, page * 50).then(rows => {
+        if (!cancelled) this.customerResults.set(rows);
+      }).catch(error => {
+        if (!cancelled) this.customerError.set(this.store.message(error));
+      }).finally(() => { if (!cancelled) this.customerLoading.set(false); });
+    });
+    effect(() => {
+      if (this.store.isEmployee()) this.selectedEmployeeId.set(this.store.ownEmployee()?.id ?? '');
+      else if (!this.selectedEmployeeId())
+        this.selectedEmployeeId.set(this.activeEmployees()[0]?.id ?? '');
+    });
     // No default service is billed.
     const defaultSrv = this.store.services().find((s) => s.id === 'srv_3');
     if (defaultSrv) {
@@ -62,16 +93,21 @@ export class AddServiceComponent {
       return { name: 'Walk-in customer', phone: 'Anonymous guest' };
     }
     return (
-      this.store.customers().find((c) => c.id === this.selectedCustomerId()) || {
+      this.store.customers().find((c) => c.id === this.selectedCustomerId()) || this.chosenCustomer() || {
         name: 'Walk-in customer',
         phone: '',
       }
     );
   });
 
+  readonly discountMax = computed(() =>
+    this.store.isEmployee() ? this.store.ownDiscountLimit() : Number.POSITIVE_INFINITY,
+  );
+
   readonly estimatedTotal = computed(() => {
     const subtotal = this.selectedServices().reduce((sum, s) => sum + s.price, 0);
-    return Math.max(0, subtotal - this.discount());
+    const discount = this.store.canApplyDiscounts() ? Math.max(0, Number(this.discount()) || 0) : 0;
+    return Math.max(0, subtotal - discount);
   });
 
   isServiceSelected(serviceId: string): boolean {
@@ -88,11 +124,13 @@ export class AddServiceComponent {
   }
 
   chooseStaff(emp: Employee): void {
+    if (this.store.isEmployee()) return;
     this.selectedEmployeeId.set(emp.id);
     this.showStaffModal.set(false);
   }
 
   chooseCustomer(cust: Customer | null): void {
+    this.chosenCustomer.set(cust);
     if (cust) {
       this.selectedCustomerId.set(cust.id);
     } else {
@@ -101,6 +139,24 @@ export class AddServiceComponent {
     this.showCustomerModal.set(false);
   }
 
+  readonly newCustomerName = signal('');
+  readonly newCustomerPhone = signal('');
+  async createCustomer(): Promise<void> {
+    if (this.store.saving()) return;
+    try {
+      const id = await this.store.createPosCustomer(
+        this.newCustomerName(),
+        this.newCustomerPhone(),
+      );
+      this.selectedCustomerId.set(id);
+      this.chosenCustomer.set({ name: this.newCustomerName(), phone: this.newCustomerPhone() } as Customer);
+      this.newCustomerName.set('');
+      this.newCustomerPhone.set('');
+      this.showCustomerModal.set(false);
+    } catch (e) {
+      this.toast.error(this.store.message(e));
+    }
+  }
   async continueToPayment(): Promise<void> {
     if (this.store.saving()) return;
     try {
@@ -109,14 +165,19 @@ export class AddServiceComponent {
         return;
       }
 
+      const discount = this.store.canApplyDiscounts() ? Math.max(0, Number(this.discount()) || 0) : 0;
+      if (this.store.isEmployee() && discount > this.store.ownDiscountLimit())
+        throw new Error('Discount exceeds the allowed limit.');
       // Save service entry to store
       const entry = await this.store.createServiceEntry(
         {
-          employeeId: this.selectedEmployeeId(),
+          employeeId: this.store.isEmployee()
+            ? (this.store.ownEmployee()?.id ?? '')
+            : this.selectedEmployeeId(),
           customerId: this.selectedCustomerId(),
           customerName: this.selectedCustomer().name,
           selectedServices: this.selectedServices(),
-          discount: this.discount(),
+          discount,
           paymentMethod: 'pending',
         },
         this.requestId,

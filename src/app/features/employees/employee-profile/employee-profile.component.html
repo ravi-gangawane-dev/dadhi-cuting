@@ -132,6 +132,21 @@
               />
             </label>
           }
+          <label class="ep-cap-card">
+            <div class="dc-grow">
+              <p class="ep-cap-title">Maximum discount limit (₹)</p>
+              <p class="ep-cap-desc">Largest discount this person can apply on one invoice</p>
+            </div>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              class="ep-cap-limit"
+              aria-label="Maximum discount limit"
+              [value]="discountLimit()"
+              (change)="setDiscountLimit($event)"
+            />
+          </label>
         </div>
       </section>
 

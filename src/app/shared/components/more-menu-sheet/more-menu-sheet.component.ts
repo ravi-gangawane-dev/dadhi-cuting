@@ -6,6 +6,8 @@ import { TranslationService } from '../../../core/services/translation.service';
 import { SalonStoreService } from '../../../core/services/salon-store.service';
 import { FeatureAccessService } from '../../../core/services/feature-access.service';
 
+import { employeeNavigation } from '../../../core/services/employee-navigation';
+
 interface MenuItem {
   title: string;
   titleMarathi: string;
@@ -32,11 +34,41 @@ export class MoreMenuSheetComponent {
   readonly closed = output<void>();
 
   readonly menuItems: MenuItem[] = [
-    { title: 'Employees', titleMarathi: 'कर्मचारी', icon: 'users', route: '/employees', feature: 'employees' },
-    { title: 'Customers', titleMarathi: 'ग्राहक', icon: 'user', route: '/customers', feature: 'customers' },
-    { title: 'Expenses', titleMarathi: 'खर्च नोंद', icon: 'receipt', route: '/expenses', feature: 'expenses' },
-    { title: 'Daily Closing', titleMarathi: 'दिवसाचा हिशेब', icon: 'wallet', route: '/closing', feature: 'daily_closing' },
-    { title: 'Reports & Insights', titleMarathi: 'अहवाल', icon: 'trending-up', route: '/reports', feature: 'reports' },
+    {
+      title: 'Employees',
+      titleMarathi: 'कर्मचारी',
+      icon: 'users',
+      route: '/employees',
+      feature: 'employees',
+    },
+    {
+      title: 'Customers',
+      titleMarathi: 'ग्राहक',
+      icon: 'user',
+      route: '/customers',
+      feature: 'customers',
+    },
+    {
+      title: 'Expenses',
+      titleMarathi: 'खर्च नोंद',
+      icon: 'receipt',
+      route: '/expenses',
+      feature: 'expenses',
+    },
+    {
+      title: 'Daily Closing',
+      titleMarathi: 'दिवसाचा हिशेब',
+      icon: 'wallet',
+      route: '/closing',
+      feature: 'daily_closing',
+    },
+    {
+      title: 'Reports & Insights',
+      titleMarathi: 'अहवाल',
+      icon: 'trending-up',
+      route: '/reports',
+      feature: 'reports',
+    },
     { title: 'Notifications', titleMarathi: 'सूचना', icon: 'bell', route: '/notifications' },
     {
       title: 'Appointments',
@@ -54,7 +86,10 @@ export class MoreMenuSheetComponent {
   ];
 
   readonly visibleMenuItems = computed(() =>
-    this.menuItems.filter(
+    (this.store.isEmployee()
+      ? employeeNavigation.map((i) => ({ ...i, title: i.label, titleMarathi: i.label }))
+      : this.menuItems
+    ).filter(
       (item) =>
         this.store.canAccess(item.route) &&
         (!item.feature || this.flags.flags()[item.feature]?.available !== false),
@@ -66,6 +101,15 @@ export class MoreMenuSheetComponent {
     this.router.navigateByUrl(route);
   }
 
+  async logout(): Promise<void> {
+    try {
+      await this.store.logout();
+      this.closed.emit();
+      await this.router.navigateByUrl('/auth/login');
+    } catch (e) {
+      this.store.error.set(this.store.message(e));
+    }
+  }
   async onReset(): Promise<void> {
     try {
       await this.store.refresh();

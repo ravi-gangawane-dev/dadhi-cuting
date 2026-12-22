@@ -16,6 +16,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists archive_customer_audit on public.customers;
 create trigger archive_customer_audit
   before update of active on public.customers
   for each row execute function private.audit_customer_archive();

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CustomDialogComponent } from '../../shared/components/custom-dialog/custom-dialog.component';
@@ -79,6 +79,12 @@ export class AppointmentsComponent {
   readonly customerId = signal('');
   readonly employeeId = signal('');
   readonly serviceName = signal('');
+  constructor() {
+    effect(() => {
+      const own = this.store.ownEmployee();
+      if (this.store.isEmployee() && own) this.employeeId.set(own.id);
+    });
+  }
   async book() {
     if (this.store.saving()) return;
     try {
@@ -87,7 +93,7 @@ export class AppointmentsComponent {
         time: this.startTime(),
         endTime: this.endTime(),
         customerId: this.customerId(),
-        employeeId: this.employeeId(),
+        employeeId: this.store.isEmployee() ? (this.store.ownEmployee()?.id ?? '') : this.employeeId(),
         serviceName: this.serviceName(),
       });
       this.showBooking.set(false);
@@ -98,12 +104,13 @@ export class AppointmentsComponent {
   readonly deleting = signal<Appointment | null>(null);
 
   openReschedule(apt: Appointment): void {
+    if (this.store.isEmployee() && apt.employeeId !== this.store.ownEmployee()?.id) return;
     this.editing.set({
       id: apt.id,
       date: apt.date,
       time: apt.time,
       endTime: this.plusMinutes(apt.time, 30),
-      employeeId: apt.employeeId,
+      employeeId: this.store.isEmployee() ? (this.store.ownEmployee()?.id ?? apt.employeeId) : apt.employeeId,
       serviceName: apt.serviceName,
     });
   }
@@ -121,7 +128,7 @@ export class AppointmentsComponent {
         date: e.date,
         time: e.time,
         endTime: e.endTime,
-        employeeId: e.employeeId,
+        employeeId: this.store.isEmployee() ? (this.store.ownEmployee()?.id ?? e.employeeId) : e.employeeId,
         serviceName: e.serviceName,
       });
       this.editing.set(null);

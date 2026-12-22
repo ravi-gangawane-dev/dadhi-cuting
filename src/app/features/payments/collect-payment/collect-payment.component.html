@@ -1,6 +1,6 @@
 <app-header title="Collect payment" eyebrow="Payment Management" [showBack]="true" backUrl="/payments" />
 <div class="dc-content">
-  @if (entry(); as bill) {
+  @if (entry() || pendingInvoice()) {
     <h2 class="dc-heading">Customer</h2>
     <div class="dc-card dc-row">
       <span class="dc-avatar">{{ customerName().slice(0, 1) }}</span>
@@ -10,15 +10,22 @@
       </div>
     </div>
     <h2 class="dc-heading">Bill details</h2>
-    @for (service of bill.services; track $index) {
+    @if (entry(); as bill) {
+      @for (service of bill.services; track $index) {
+        <div class="dc-card dc-row justify-between">
+          <strong>{{ service.name }}</strong
+          ><strong>₹{{ service.price }}</strong>
+        </div>
+      }
+      <div class="dc-row justify-between">
+        <span>Discount</span><strong>₹{{ bill.discount }}</strong>
+      </div>
+    } @else if (pendingInvoice(); as pending) {
       <div class="dc-card dc-row justify-between">
-        <strong>{{ service.name }}</strong
-        ><strong>₹{{ service.price }}</strong>
+        <strong>{{ pending.service_names || 'Invoice' }}</strong
+        ><strong>₹{{ pending.total_amount }}</strong>
       </div>
     }
-    <div class="dc-row justify-between">
-      <span>Discount</span><strong>₹{{ bill.discount }}</strong>
-    </div>
     <h2 class="dc-heading">Payment method</h2>
     <div class="dc-chips">
       @for (method of paymentMethods; track method) {
@@ -80,7 +87,7 @@
         UPI and card receipts are recorded manually. Confirm settlement before saving.
       </p>
     }
-    <button class="dc-button" (click)="confirmPayment()" [disabled]="store.saving() || !entry()">
+    <button class="dc-button" (click)="confirmPayment()" [disabled]="store.saving() || (!entry() && !pendingInvoice())">
       {{
         selectedMethod() === 'pending'
           ? 'Keep payment pending'

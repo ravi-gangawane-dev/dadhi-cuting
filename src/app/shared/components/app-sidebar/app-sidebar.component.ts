@@ -8,6 +8,8 @@ import { FeatureAccessService } from '../../../core/services/feature-access.serv
 import { IconComponent } from '../icon/icon.component';
 import { NotificationItem } from '../../../shared/models/salon.models';
 
+import { employeeNavigation } from '../../../core/services/employee-navigation';
+
 interface NavItem {
   key: string;
   label: string;
@@ -47,40 +49,125 @@ export class AppSidebarComponent {
   readonly recentNotifications = computed(() => this.store.notifications().slice(0, 6));
 
   readonly menuIcons: Record<string, string> = {
-    dashboard: 'home', employees: 'users', customers: 'user', services: 'scissors',
-    pos: 'plus', payments: 'wallet', expenses: 'receipt', closing: 'check',
-    reports: 'chart', authentication: 'lock', 'salon-profile': 'scissors',
-    roles: 'shield', settings: 'settings',
+    dashboard: 'home',
+    employees: 'users',
+    customers: 'user',
+    services: 'scissors',
+    pos: 'plus',
+    payments: 'wallet',
+    expenses: 'receipt',
+    closing: 'check',
+    reports: 'chart',
+    authentication: 'lock',
+    'salon-profile': 'scissors',
+    roles: 'shield',
+    settings: 'settings',
+    appointments: 'calendar',
+    profile: 'user',
   };
 
-  readonly menuGroups = computed(() => [
-    { label: 'Workspace', keys: ['dashboard', 'pos', 'customers', 'employees', 'services'] },
-    { label: 'Business', keys: ['payments', 'expenses', 'closing', 'reports'] },
-    { label: 'Administration', keys: ['roles', 'settings', 'authentication'] },
-  ].map(group => ({
-    label: group.label,
-    items: group.keys.flatMap(key => this.visibleItems().filter(item => item.key === key)),
-  })).filter(group => group.items.length > 0));
+  readonly menuGroups = computed(() =>
+    (this.store.isEmployee()
+      ? [{ label: 'My workspace', keys: employeeNavigation.map((i) => i.key) }]
+      : [
+          { label: 'Workspace', keys: ['dashboard', 'pos', 'customers', 'employees', 'services'] },
+          { label: 'Business', keys: ['payments', 'expenses', 'closing', 'reports'] },
+          { label: 'Administration', keys: ['roles', 'settings', 'authentication'] },
+        ]
+    )
+      .map((group) => ({
+        label: group.label,
+        items: group.keys.flatMap((key) => this.visibleItems().filter((item) => item.key === key)),
+      }))
+      .filter((group) => group.items.length > 0),
+  );
 
   /** Sidebar order follows the Figma workspace navigation. */
   private readonly navItems: NavItem[] = [
-    { key: 'authentication', label: 'Authentication', route: '/settings', query: { section: 'account' }, basePath: '/settings' },
-    { key: 'salon-profile', label: 'Salon Profile', route: '/settings/salon', basePath: '/settings/salon' },
+    {
+      key: 'authentication',
+      label: 'Authentication',
+      route: '/settings',
+      query: { section: 'account' },
+      basePath: '/settings',
+    },
+    {
+      key: 'salon-profile',
+      label: 'Salon Profile',
+      route: '/settings/salon',
+      basePath: '/settings/salon',
+    },
     { key: 'dashboard', label: 'Dashboard', route: '/dashboard', basePath: '/dashboard' },
-    { key: 'employees', label: 'Employee Management', route: '/employees', basePath: '/employees', feature: 'employees' },
-    { key: 'customers', label: 'Customer Management', route: '/customers', basePath: '/customers', feature: 'customers' },
-    { key: 'services', label: 'Service Management', route: '/catalog/services', basePath: '/catalog/services', feature: 'services' },
-    { key: 'pos', label: 'POS / Service Entry', route: '/services/new', basePath: '/services/new', feature: 'services' },
-    { key: 'payments', label: 'Payment Management', route: '/payments', basePath: '/payments', feature: 'payments' },
-    { key: 'expenses', label: 'Expense Management', route: '/expenses', basePath: '/expenses', feature: 'expenses' },
-    { key: 'closing', label: 'Daily Closing', route: '/closing', basePath: '/closing', feature: 'daily_closing' },
-    { key: 'reports', label: 'Reports & Analytics', route: '/reports', basePath: '/reports', feature: 'reports' },
-    { key: 'roles', label: 'Role Management', route: '/settings/roles', basePath: '/settings/roles' },
+    {
+      key: 'employees',
+      label: 'Employee Management',
+      route: '/employees',
+      basePath: '/employees',
+      feature: 'employees',
+    },
+    {
+      key: 'customers',
+      label: 'Customer Management',
+      route: '/customers',
+      basePath: '/customers',
+      feature: 'customers',
+    },
+    {
+      key: 'services',
+      label: 'Service Management',
+      route: '/catalog/services',
+      basePath: '/catalog/services',
+      feature: 'services',
+    },
+    {
+      key: 'pos',
+      label: 'POS / Service Entry',
+      route: '/services/new',
+      basePath: '/services/new',
+      feature: 'services',
+    },
+    {
+      key: 'payments',
+      label: 'Payment Management',
+      route: '/payments',
+      basePath: '/payments',
+      feature: 'payments',
+    },
+    {
+      key: 'expenses',
+      label: 'Expense Management',
+      route: '/expenses',
+      basePath: '/expenses',
+      feature: 'expenses',
+    },
+    {
+      key: 'closing',
+      label: 'Daily Closing',
+      route: '/closing',
+      basePath: '/closing',
+      feature: 'daily_closing',
+    },
+    {
+      key: 'reports',
+      label: 'Reports & Analytics',
+      route: '/reports',
+      basePath: '/reports',
+      feature: 'reports',
+    },
+    {
+      key: 'roles',
+      label: 'Role Management',
+      route: '/settings/roles',
+      basePath: '/settings/roles',
+    },
     { key: 'settings', label: 'Settings', route: '/settings', basePath: '/settings' },
   ];
 
-  readonly visibleItems = computed(() =>
-    this.navItems.filter((item) => {
+  readonly visibleItems = computed<NavItem[]>(() =>
+    (this.store.isEmployee()
+      ? employeeNavigation.map((i) => ({ ...i, basePath: i.route }))
+      : this.navItems
+    ).filter((item) => {
       if (item.feature && this.flags.flags()[item.feature]?.available === false) return false;
       return this.store.canAccess(item.basePath);
     }),
@@ -100,6 +187,9 @@ export class AppSidebarComponent {
     const path = '/' + (primary?.segments ?? []).map((s) => s.path).join('/');
     const query = tree.queryParams;
     if (path === '/dashboard' || path === '/') return 'dashboard';
+    if (path === '/my/profile') return 'profile';
+    if (path === '/my/performance') return 'reports';
+    if (path === '/appointments') return 'appointments';
     if (path.startsWith('/settings/salon')) return 'salon-profile';
     if (path.startsWith('/settings/roles')) return 'roles';
     if (path.startsWith('/employees')) return 'employees';
@@ -216,7 +306,9 @@ export class AppSidebarComponent {
 
   openUserProfile(): void {
     this.closeUserMenu();
-    void this.router.navigate(['/settings'], { queryParams: { section: 'account' } });
+    void this.router.navigate([this.store.isEmployee() ? '/my/profile' : '/settings'], {
+      queryParams: { section: 'account' },
+    });
   }
 
   openSalonProfile(): void {

@@ -111,7 +111,15 @@ export class RolesComponent {
     { key: 'manage_appointments', label: 'Manage appointments' },
     { key: 'manage_services', label: 'Manage services & pricing' },
     { key: 'manage_expenses', label: 'Manage expenses' },
+    { key: 'apply_discounts', label: 'Apply discounts' },
+    { key: 'collect_pending_payments', label: 'Collect pending payments' },
+    { key: 'view_own_commission', label: 'View own commission' },
+    { key: 'view_own_history', label: 'View own transaction history' },
+    { key: 'share_receipts', label: 'Share customer receipts' },
+    { key: 'request_corrections', label: 'Request transaction corrections' },
+    { key: 'view_other_availability', label: 'View team availability' },
   ] as const;
+  readonly discountLimitKey = 'max_discount';
 
   readonly assignableRoles: AssignableRole[] = ['manager', 'receptionist', 'employee', 'accountant'];
 
@@ -223,5 +231,28 @@ export class RolesComponent {
     return this.staff()
       .find((s) => s.userId === userId)
       ?.caps.has(key) ?? false;
+  }
+
+  discountLimit(userId: string): number {
+    return this.store.memberPermissionLimits().get(userId)?.get(this.discountLimitKey) ?? 0;
+  }
+
+  async setDiscountLimit(userId: string, event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const value = Number(input.value);
+    const member = this.staff().find((s) => s.userId === userId);
+    if (!member) return;
+    if (!Number.isFinite(value) || value < 0) {
+      input.value = String(this.discountLimit(userId));
+      this.toast.error('Enter a valid discount limit.');
+      return;
+    }
+    try {
+      await this.store.setMemberPermissionLimit(userId, this.discountLimitKey, value);
+      this.toast.success(value > 0 ? 'Discount limit saved' : 'Discount limit removed', member.name);
+    } catch (e) {
+      input.value = String(this.discountLimit(userId));
+      this.toast.error(this.store.message(e));
+    }
   }
 }

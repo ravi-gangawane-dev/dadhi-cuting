@@ -1,0 +1,45 @@
+{
+  "scope": "Disposable PGlite SQL with synthetic identities; no deployed Auth/API verification",
+  "results": [
+    {
+      "id": "CFG01-CFG02",
+      "name": "Discounts need apply_discounts and stay within the owner-set maximum",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG03",
+      "name": "Collect pending payments is a separate same-salon grant with a limited projection",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG05",
+      "name": "Own commission summary needs view_own_commission and stays personal",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG06",
+      "name": "Own history cutoff hides earlier own transactions until view_own_history is granted",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG07",
+      "name": "Share receipts is an owner-managed grant with audit and revocation",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG08",
+      "name": "Correction request workflow is permission-gated, scoped and reviewed by owner/manager",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG09",
+      "name": "Team availability needs view_other_availability and returns only busy slots without customers",
+      "status": "PASS"
+    },
+    {
+      "id": "CFG-AUDIT",
+      "name": "Every new boolean option persists, revokes and writes audit rows; old grants stay compatible",
+      "status": "PASS"
+    }
+  ]
+}

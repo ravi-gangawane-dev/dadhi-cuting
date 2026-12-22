@@ -14,7 +14,14 @@ export const featureGuard: CanActivateFn = async (route) => {
   const router = inject(Router);
   const key = route.data['feature'] as string | undefined;
   if (!key || !store.salon().id) return true;
-  await flags.ensureLoaded(store.salon().id);
+  try {
+    await flags.ensureLoaded(store.salon().id);
+  } catch {
+    // A failed entitlement read is not an empty permission state: fail closed
+    // and record the error so the dashboard can show a retry option.
+    flags.lastDenied.set(key);
+    return router.createUrlTree(['/dashboard']);
+  }
   if (flags.flags()[key]?.available) return true;
   flags.lastDenied.set(key);
   return router.createUrlTree(['/dashboard']);

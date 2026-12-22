@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-21",
+  "timezone": "Asia/Calcutta",
+  "localSupabase": "Unavailable",
+  "statusCommand": "supabase status",
+  "sanitizedError": "failed to inspect container health: docker: command not found (podman also not found)",
+  "angularEnvironmentFiles": [
+    "src/environments/environment.ts"
+  ],
+  "hostedProject": "One linked hosted project; deployment tier unconfirmed; endpoint and identifiers omitted",
+  "approvedNonProductionAccounts": "None confirmed",
+  "productionAccess": "None attempted",
+  "newHostedProvisioning": "Not performed",
+  "offlineIdentities": [
+    "Salon A Owner",
+    "Salon A Manager",
+    "Salon A Barber A",
+    "Salon A Barber B",
+    "Salon B Owner",
+    "Salon B Barber C"
+  ],
+  "fixtureRestrictions": "Synthetic auth.uid and Auth/Storage tables, not real JWT/session validation; browser responses intercepted",
+  "node": "v22.22.3"
+}

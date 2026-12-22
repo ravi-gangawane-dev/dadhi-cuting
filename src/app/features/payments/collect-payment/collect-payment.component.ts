@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
@@ -24,21 +24,32 @@ export class CollectPaymentComponent {
   readonly entry = computed(() =>
     this.store.serviceEntries().find((e) => e.id === this.invoiceId() && e.status === 'completed'),
   );
+  readonly pendingInvoice = computed(() =>
+    this.store.employeePendingInvoices().find((r) => r.service_entry_id === this.invoiceId()),
+  );
   readonly serviceName = computed(
     () =>
       this.entry()
         ?.services.map((s) => s.name)
-        .join(' + ') ?? 'Select an invoice from Payments',
+        .join(' + ') ??
+      this.pendingInvoice()?.service_names ??
+      'Select an invoice from Payments',
   );
-  readonly staffName = computed(() => this.entry()?.employeeName ?? '');
-  readonly customerName = computed(() => this.entry()?.customerName ?? '');
+  readonly staffName = computed(
+    () => this.entry()?.employeeName ?? this.pendingInvoice()?.employee_name ?? '',
+  );
+  readonly customerName = computed(
+    () => this.entry()?.customerName ?? this.pendingInvoice()?.customer_name ?? '',
+  );
   readonly outstanding = computed(() =>
-    this.store
-      .payments()
-      .filter((p) => p.invoiceId === this.invoiceId() && p.status === 'pending')
-      .reduce((s, p) => s + p.amount, 0),
+    this.entry()
+      ? this.store
+          .payments()
+          .filter((p) => p.invoiceId === this.invoiceId() && p.status === 'pending')
+          .reduce((s, p) => s + p.amount, 0)
+      : Number(this.pendingInvoice()?.outstanding ?? 0),
   );
-  readonly amount = signal(this.outstanding());
+  readonly amount = signal(0);
   readonly paymentMethods: PaymentMethod[] = ['cash', 'upi', 'card', 'split', 'pending'];
   readonly selectedMethod = signal<PaymentMethod>('cash');
   readonly splitCashAmount = signal(0);
@@ -47,6 +58,12 @@ export class CollectPaymentComponent {
   readonly reference = signal('');
   readonly isSplit = computed(() => this.selectedMethod() === 'split');
   private readonly requestId = crypto.randomUUID();
+  constructor() {
+    effect(() => {
+      const due = this.outstanding();
+      if (this.amount() <= 0 || this.amount() > due) this.amount.set(due);
+    });
+  }
   selectMethod(method: PaymentMethod) {
     this.selectedMethod.set(method);
     this.confirmed.set(false);
@@ -60,7 +77,9 @@ export class CollectPaymentComponent {
     if (this.store.saving()) return;
     try {
       const method = this.selectedMethod();
-      if (!this.entry()) throw new Error('Select an existing invoice from Payments.');
+      const ownEntry = !!this.entry();
+      if (!ownEntry && !this.pendingInvoice())
+        throw new Error('Select an existing invoice from Payments.');
       if (method === 'pending') {
         await this.router.navigateByUrl('/payments');
         return;
@@ -80,7 +99,7 @@ export class CollectPaymentComponent {
         this.requestId,
         { cash: Number(this.splitCashAmount()), upi: Number(this.splitUpiAmount()) },
       );
-      await this.router.navigateByUrl('/payments');
+      await this.router.navigateByUrl(ownEntry ? '/receipts/' + this.invoiceId() : '/payments/pending');
     } catch (e) {
       this.toast.error(this.store.message(e));
     }

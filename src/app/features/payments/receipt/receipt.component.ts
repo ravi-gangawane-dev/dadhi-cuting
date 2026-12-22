@@ -1,18 +1,19 @@
-import { Component, computed, inject, signal, effect } from '@angular/core';
-import { Router, ActivatedRoute, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import { UpperCasePipe } from '@angular/common';
-import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
-import { SalonStoreService } from '../../../core/services/salon-store.service';
-import { TranslationService } from '../../../core/services/translation.service';
-import { ToastService } from '../../../core/services/toast.service';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StorageService } from '../../../core/data-access/storage.service';
 import { formatDate } from '../../../core/services/date-format';
+import { SalonStoreService } from '../../../core/services/salon-store.service';
+import { ToastService } from '../../../core/services/toast.service';
+import { TranslationService } from '../../../core/services/translation.service';
+import { AppHeaderComponent } from '../../../shared/components/app-header/app-header.component';
+import { CustomDialogComponent } from '../../../shared/components/custom-dialog/custom-dialog.component';
 
 @Component({
   selector: 'app-receipt',
   standalone: true,
-  imports: [FormsModule, AppHeaderComponent, UpperCasePipe, RouterLink],
+  imports: [FormsModule, AppHeaderComponent, CustomDialogComponent, UpperCasePipe, RouterLink],
   templateUrl: './receipt.component.html',
   styleUrl: './receipt.component.scss',
 })
@@ -31,6 +32,14 @@ export class ReceiptComponent {
   readonly payments = signal<any[]>([]);
   readonly loading = signal(false);
   readonly logoUrl = signal<string | null>(null);
+  readonly showCorrection = signal(false);
+  readonly correctionReason = signal('');
+  readonly correctionMessage = signal('');
+  readonly correctionError = signal('');
+  readonly correctionBusy = signal(false);
+  readonly existingRequest = computed(
+    () => this.store.correctionRequests().find((r) => r.service_entry_id === this.invoiceId()) ?? null,
+  );
   private autoPrinted = false;
 
   /** Receipt preferences for the active salon; missing keys use safe defaults. */
@@ -71,6 +80,11 @@ export class ReceiptComponent {
           this.loading.set(false);
         });
     });
+    effect(() => {
+      if (this.store.canRequestCorrections() && this.invoiceId()) {
+        void this.store.loadCorrectionRequests().catch(() => { });
+      }
+    });
     effect((cleanup) => {
       const salon = this.store.salon();
       let cancelled = false;
@@ -95,7 +109,40 @@ export class ReceiptComponent {
     window.print();
   }
 
+  openCorrection(): void {
+    if (!this.store.canRequestCorrections()) return;
+    this.correctionReason.set('');
+    this.correctionError.set('');
+    this.correctionMessage.set('');
+    this.showCorrection.set(true);
+  }
+
+  async submitCorrection(): Promise<void> {
+    if (this.correctionBusy() || this.store.saving()) return;
+    const reason = this.correctionReason().trim();
+    if (reason.length < 3) {
+      this.correctionError.set('Enter a reason of 3 to 500 characters.');
+      return;
+    }
+    this.correctionBusy.set(true);
+    this.correctionError.set('');
+    try {
+      await this.store.requestCorrection(this.invoiceId(), reason);
+      this.showCorrection.set(false);
+      this.correctionMessage.set('Correction request sent to the owner.');
+      this.correctionReason.set('');
+    } catch (e) {
+      this.correctionError.set(this.store.message(e));
+    } finally {
+      this.correctionBusy.set(false);
+    }
+  }
+
   async shareReceipt() {
+    if (!this.store.canShareReceipts()) {
+      this.toast.error('Sharing receipts is not enabled for your account.');
+      return;
+    }
     const url = window.location.href;
     const title = `Invoice ${this.invoiceId()}`;
     try {

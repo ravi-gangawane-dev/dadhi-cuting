@@ -13,7 +13,7 @@
       ><span>POS</span></a
     >
   }
-  @if (flags.flags()['customers']?.available !== false) {
+  @if (store.canAccess('/customers') && flags.flags()['customers']?.available !== false) {
     <a
       routerLink="/customers"
       [class.active]="isTabActive('/customers')"

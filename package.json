@@ -10,7 +10,10 @@
     "test:db": "node scripts/test-database.mjs",
     "test:browser": "node scripts/test-browser.mjs",
     "bootstrap:admin": "node scripts/bootstrap-super-admin.mjs",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "test:employee:db": "node scripts/test-employee-self-service.mjs",
+    "test:employee:config": "node scripts/test-employee-configurable.mjs",
+    "test:employee:browser": "node scripts/test-employee-browser.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

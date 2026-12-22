@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,6 +45,27 @@ export class PaymentsListComponent {
     label: string;
   } | null>(null);
   readonly reason = signal('');
+
+  constructor() {
+    effect(() => {
+      if (this.store.canManage() && this.store.salon().id) {
+        void this.store.loadCorrectionRequests().catch(() => {});
+      }
+    });
+  }
+
+  async reviewCorrection(id: string, approve: boolean): Promise<void> {
+    if (this.store.saving()) return;
+    try {
+      await this.store.reviewCorrection(id, approve);
+    } catch {
+      /* Store surfaces the error. */
+    }
+  }
+
+  shortEntry(id: string): string {
+    return id.slice(0, 8);
+  }
 
   goToCollect(invoiceId?: string): void {
     if (invoiceId) {

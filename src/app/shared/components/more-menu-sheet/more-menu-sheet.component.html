@@ -54,14 +54,19 @@
               <div class="text-[13px] font-bold text-[var(--color-text-primary)] truncate">
                 {{ i18n.isMarathi() ? item.titleMarathi : item.title }}
               </div>
-              <div class="text-[10px] text-[var(--color-text-secondary)] truncate">
-                {{ i18n.isMarathi() ? item.title : item.titleMarathi }}
-              </div>
+              @if (item.title !== item.titleMarathi) {
+                <div class="text-[10px] text-[var(--color-text-secondary)] truncate">
+                  {{ i18n.isMarathi() ? item.title : item.titleMarathi }}
+                </div>
+              }
             </div>
           </button>
         }
       </div>
 
+      @if (store.isEmployee()) {
+        <button type="button" class="dc-button" (click)="logout()">Logout</button>
+      }
       <!-- Bottom Quick Actions: Refresh data -->
       <div class="pt-2 border-t border-[var(--color-border)] flex items-center justify-between">
         <button

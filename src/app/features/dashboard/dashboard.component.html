@@ -1,10 +1,8 @@
 <div class="dash-head">
   <div class="dash-head-text">
-    <p class="dc-eyebrow">
-      Business overview · {{ todayLabel() }}
-    </p>
+    <p class="dc-eyebrow">Business overview · {{ todayLabel() }}</p>
     <h1>{{ greeting() }}, {{ store.salon().name }}</h1>
-    <p class="dash-sub">Here's the complete picture of your salon today.</p>
+    <p class="dash-sub">Business summary for {{ rangeLabel() }}.</p>
   </div>
   <div class="dash-periods" role="group" aria-label="Date range">
     @for (p of periods; track p.key) {
@@ -21,17 +19,23 @@
 </div>
 
 <div class="dc-content dash-body">
-  @if (deniedFeatureLabel()) {
+  @if (features.loadError()) {
+    <div role="alert" class="dc-status dc-summary dash-feature-error">
+      <span>{{ features.loadError() }}</span>
+      <button type="button" class="dc-button" (click)="retryFeatures()">Retry</button>
+    </div>
+  } @else if (deniedFeatureLabel()) {
     <p role="alert" class="dc-status dc-summary">
-      {{ deniedFeatureLabel() }} is not available for this salon. Ask the platform administrator if you need it.
+      {{ deniedFeatureLabel() }} is not available for this salon. Ask the platform administrator if
+      you need it.
     </p>
   }
   @if (mustChangePassword()) {
     <form class="dc-card dc-stack" (ngSubmit)="completePasswordChange()">
       <strong>Change your temporary password</strong>
       <p class="dc-muted">
-        Your account was set up with a one-time password. Choose your own now — it is never stored or shown to
-        anyone again.
+        Your account was set up with a one-time password. Choose your own now — it is never stored
+        or shown to anyone again.
       </p>
       <label class="dc-field"
         >New password<input
@@ -43,12 +47,14 @@
           minlength="8"
           required
       /></label>
-      <button type="submit" class="dc-button" [disabled]="changingPassword()">Update password</button>
+      <button type="submit" class="dc-button" [disabled]="changingPassword()">
+        Update password
+      </button>
     </form>
   }
 
   <nav class="dash-actions" aria-label="Quick actions">
-    @for (a of quickActions; track a.label) {
+    @for (a of quickActions(); track a.label) {
       <a class="dash-action" [class.primary]="a.primary" [routerLink]="a.route">
         <span class="dash-action-icon"><app-icon [name]="a.icon" [size]="17" /></span>
         <span>{{ a.label }}</span>
@@ -56,7 +62,9 @@
     }
   </nav>
 
-  <section class="dash-kpis" aria-label="Today's key numbers">
+  <p role="status" [hidden]="!rangeLoading()">Loading selected period?</p>
+  <p role="alert" [hidden]="!rangeError()">{{ rangeError() }}</p>
+  <section class="dash-kpis" aria-label="Selected period key numbers">
     @for (k of kpis(); track k.label) {
       <article class="dash-card dash-kpi">
         <span class="dash-tile"><app-icon [name]="k.icon" [size]="18" /></span>
@@ -82,16 +90,16 @@
     }
   </section>
 
-  <section class="dash-card dash-collections" aria-label="Today's collections">
+  <section class="dash-card dash-collections" aria-label="Collections ? {{ rangeLabel() }}">
     <div class="dash-card-head">
       <div>
-        <h2>Today's collections</h2>
+        <h2>Collections ? {{ rangeLabel() }}</h2>
         <p class="dash-note">
-          {{ todayEntries().length }} transactions · {{ money(store.todayCollected()) }} collected
+          {{ periodEntries().length }} transactions · {{ money(collected()) }} collected
         </p>
       </div>
-      <span class="dash-pill" [class.green]="store.todayPending() === 0">
-        <app-icon [name]="store.todayPending() === 0 ? 'check' : 'clock'" [size]="13" />
+      <span class="dash-pill" [class.green]="metrics().outstanding === 0">
+        <app-icon [name]="metrics().outstanding === 0 ? 'check' : 'clock'" [size]="13" />
         {{ reconciledLabel() }}
       </span>
     </div>
@@ -109,7 +117,9 @@
           <div>
             <strong>{{ money(c.amount) }}</strong>
             <p class="dash-label">{{ c.label }} · {{ c.pct }}%</p>
-            <p class="dash-note">{{ c.count }} {{ c.count === 1 ? 'transaction' : 'transactions' }}</p>
+            <p class="dash-note">
+              {{ c.count }} {{ c.count === 1 ? 'transaction' : 'transactions' }}
+            </p>
           </div>
         </div>
       }
@@ -124,7 +134,7 @@
           <p class="dash-note">This week · {{ weekly().bars.length }} days</p>
         </div>
         @if (weekly().bars.length > 1) {
-          <span class="dash-pill">Last 7 days</span>
+          <span class="dash-pill">{{ rangeLabel() }}</span>
         }
       </div>
       <div class="dash-rev-total">
@@ -132,7 +142,7 @@
         <span class="dash-note">total revenue</span>
       </div>
       @if (weekly().bars.length > 1) {
-        <div class="dash-bars" role="img" aria-label="Revenue for the last 7 days">
+        <div class="dash-bars" role="img" aria-label="Revenue for the selected period">
           <svg viewBox="0 0 364 108" preserveAspectRatio="none" class="dash-bars-svg">
             @for (b of weekly().bars; track $index) {
               <rect
@@ -146,7 +156,12 @@
                 <title>{{ b.label }}: ₹{{ b.value }}</title>
               </rect>
             }
-            <polyline [attr.points]="weekly().line" fill="none" stroke="#c39a6b" stroke-width="1.5" />
+            <polyline
+              [attr.points]="weekly().line"
+              fill="none"
+              stroke="#c39a6b"
+              stroke-width="1.5"
+            />
           </svg>
           <div class="dash-bar-labels" aria-hidden="true">
             @for (b of weekly().bars; track $index) {
@@ -156,14 +171,25 @@
         </div>
         <div class="dash-rev-foot">
           <span class="dash-note">
-            Best day <strong>{{ weekly().bestLabel }}</strong> · {{ money(weekly().best?.value ?? 0) }}
+            Best day <strong>{{ weekly().bestLabel }}</strong> ·
+            {{ money(weekly().best?.value ?? 0) }}
           </span>
-          <span class="dash-note">Average/day <strong>{{ money(weekly().average) }}</strong></span>
-          <a class="dash-link" routerLink="/reports">View full report →</a>
+          <span class="dash-note"
+            >Average/day <strong>{{ money(weekly().average) }}</strong></span
+          >
+          @if (canViewReport()) {
+            <a class="dash-link" [routerLink]="reportRoute()">
+              {{ store.isEmployee() ? 'View my performance' : 'View full report' }} →
+            </a>
+          }
         </div>
       } @else {
         <p class="dash-empty">No revenue in this period.</p>
-        <a class="dash-link" routerLink="/reports">View full report →</a>
+        @if (canViewReport()) {
+          <a class="dash-link" [routerLink]="reportRoute()">
+            {{ store.isEmployee() ? 'View my performance' : 'View full report' }} →
+          </a>
+        }
       }
     </section>
 
@@ -175,30 +201,43 @@
             {{ todayAppointments().length }} booked · {{ todayPendingAppts() }} pending
           </p>
         </div>
-        <a class="dash-link" routerLink="/appointments">View all →</a>
+        @if (canViewAppointments()) {
+          <a class="dash-link" routerLink="/appointments">View all →</a>
+        }
       </div>
       <div class="dash-list">
         @for (apt of todayAppointments().slice(0, 4); track apt.id) {
           <div class="dash-row">
-            <div class="dash-time"><strong>{{ apt.time }}</strong><span>today</span></div>
+            <div class="dash-time">
+              <strong>{{ apt.time }}</strong
+              ><span>today</span>
+            </div>
             <span class="dash-avatar">{{ initials(apt.customerName) }}</span>
             <div class="dash-row-main">
               <strong>{{ apt.customerName }}</strong>
               <p class="dash-note">{{ apt.serviceName }} · {{ apt.employeeName }}</p>
             </div>
-            <span class="dash-status" [class.done]="apt.status === 'Done'" [class.cancel]="apt.status === 'Cancelled'">{{
-              apt.status === 'Booked' ? 'Pending' : apt.status
-            }}</span>
+            <span
+              class="dash-status"
+              [class.done]="apt.status === 'Done'"
+              [class.cancel]="apt.status === 'Cancelled'"
+              >{{ apt.status === 'Booked' ? 'Pending' : apt.status }}</span
+            >
           </div>
         } @empty {
           <p class="dash-empty">No appointments today.</p>
         }
       </div>
-      <a class="dash-slot" routerLink="/appointments">
-        <span class="dash-tile small"><app-icon name="calendar" [size]="15" /></span>
-        <span class="dash-row-main"><strong>Appointment book</strong><span class="dash-note">View and book slots</span></span>
-        <span class="dash-link">Open</span>
-      </a>
+      @if (canViewAppointments()) {
+        <a class="dash-slot" routerLink="/appointments">
+          <span class="dash-tile small"><app-icon name="calendar" [size]="15" /></span>
+          <span class="dash-row-main"
+            ><strong>Appointment book</strong
+            ><span class="dash-note">View and book slots</span></span
+          >
+          <span class="dash-link">Open</span>
+        </a>
+      }
     </section>
   </div>
 
@@ -207,12 +246,17 @@
       <div class="dash-card-head">
         <div>
           <h2>Service popularity</h2>
-          <p class="dash-note">Share of bookings today</p>
+          <p class="dash-note">Share of bookings ? {{ rangeLabel() }}</p>
         </div>
       </div>
       @if (serviceMix().items.length) {
         <div class="dash-mix">
-          <div class="dash-donut" [style.background]="serviceMix().gradient" role="img" aria-label="Bookings by service">
+          <div
+            class="dash-donut"
+            [style.background]="serviceMix().gradient"
+            role="img"
+            aria-label="Bookings by service"
+          >
             <div>
               <strong>{{ serviceMix().total }}</strong>
               <span>bookings</span>
@@ -230,7 +274,7 @@
           </ul>
         </div>
       } @else {
-        <p class="dash-empty">No bookings recorded today.</p>
+        <p class="dash-empty">No bookings in this period.</p>
       }
     </section>
 
@@ -240,7 +284,9 @@
           <h2>Employee performance</h2>
           <p class="dash-note">Sales today · {{ activeStaffCount() }} staff</p>
         </div>
-        <a class="dash-link" routerLink="/employees">View all staff →</a>
+        @if (!store.isEmployee() && store.canAccess('/employees')) {
+          <a class="dash-link" routerLink="/employees">View all staff →</a>
+        }
       </div>
       <div class="dash-list">
         @for (e of employeeRows(); track e.id) {
@@ -248,7 +294,10 @@
             <span class="dash-avatar">{{ e.initials || initials(e.name) }}</span>
             <div class="dash-row-main">
               <strong>{{ e.name }}</strong>
-              <p class="dash-note">{{ e.roleDisplay }} · {{ e.servicesToday }} {{ e.servicesToday === 1 ? 'job' : 'jobs' }}</p>
+              <p class="dash-note">
+                {{ e.roleDisplay }} · {{ e.servicesToday }}
+                {{ e.servicesToday === 1 ? 'job' : 'jobs' }}
+              </p>
               <div class="dash-progress"><span [style.width.%]="e.pct"></span></div>
             </div>
             <div class="dash-emp-val">
@@ -269,7 +318,9 @@
           <h2>Recent transactions</h2>
           <p class="dash-note">Latest payments · {{ rangeLabel() }}</p>
         </div>
-        <a class="dash-link" routerLink="/payments">View all →</a>
+        @if (store.canAccess('/payments')) {
+          <a class="dash-link" routerLink="/payments">View all →</a>
+        }
       </div>
       @if (recentEntries().length) {
         <div class="dash-table-wrap">
@@ -302,7 +353,9 @@
                       >{{ statusLabel(e.paymentStatus) }}</span
                     >
                   </td>
-                  <td class="num"><strong>{{ money(e.total) }}</strong></td>
+                  <td class="num">
+                    <strong>{{ money(e.total) }}</strong>
+                  </td>
                 </tr>
               }
             </tbody>
@@ -324,7 +377,10 @@
       <div class="dash-list">
         @for (apt of upcomingAppointments(); track apt.id) {
           <div class="dash-row">
-            <span class="dash-date"><strong>{{ dayPart(apt.date) }}</strong><span>{{ monthPart(apt.date) }}</span></span>
+            <span class="dash-date"
+              ><strong>{{ dayPart(apt.date) }}</strong
+              ><span>{{ monthPart(apt.date) }}</span></span
+            >
             <div class="dash-row-main">
               <strong>{{ apt.customerName }}</strong>
               <p class="dash-note">{{ apt.serviceName }}</p>
@@ -336,9 +392,12 @@
           <p class="dash-empty">No upcoming appointments.</p>
         }
       </div>
-      <a class="dash-schedule" routerLink="/appointments">
-        <app-icon name="calendar" [size]="15" /> Schedule appointment
-      </a>
+      @if (canViewAppointments()) {
+        <a class="dash-schedule" routerLink="/appointments">
+          <app-icon name="calendar" [size]="15" />
+          {{ store.canManageAppointments() ? 'Schedule appointment' : 'View appointments' }}
+        </a>
+      }
     </section>
   </div>
 </div>

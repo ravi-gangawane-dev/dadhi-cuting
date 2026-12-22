@@ -8,14 +8,18 @@ export class AuthService {
   private readonly client = inject(SupabaseService).client;
   readonly session = signal<Session | null>(null);
   readonly recovery = signal(false);
+  readonly mustChangePassword = signal(false);
+  readonly accessRevision = signal(0);
   readonly loggedIn = computed(() => !!this.session());
   readonly ready: Promise<void>;
 
   constructor() {
     const { data: listener } = this.client.auth.onAuthStateChange((event, session) => {
       this.session.set(session);
+      if (['SIGNED_IN', 'TOKEN_REFRESHED', 'USER_UPDATED'].includes(event))
+        this.accessRevision.update(value => value + 1);
       if (event === 'PASSWORD_RECOVERY') this.recovery.set(true);
-      if (event === 'SIGNED_OUT') this.recovery.set(false);
+      if (event === 'SIGNED_OUT') { this.recovery.set(false); this.mustChangePassword.set(false); }
     });
     inject(DestroyRef).onDestroy(()=>listener.subscription.unsubscribe());
     this.ready = this.client.auth.getSession().then(({ data, error }) => {
@@ -118,12 +122,17 @@ export class AuthService {
     const { error } = await this.client.auth.updateUser({ password });
     if (error) throw error;
     this.recovery.set(false);
+    await this.checkPasswordRequirement();
   }
-  /** Clears the provisioning hint once the visitor replaced a temp password. */
-  async clearMustChangePassword() {
-    const { error } = await this.client.auth.updateUser({
-      data: { must_change_password: false },
-    });
+  async checkPasswordRequirement(): Promise<boolean> {
+    const user = this.session()?.user.id;
+    const { data, error } = await this.client.rpc('password_change_required');
     if (error) throw error;
+    if (user === this.session()?.user.id) this.mustChangePassword.set(data === true);
+    return data === true;
+  }
+  /** Compatibility call: only a trusted Auth password write clears server state. */
+  async clearMustChangePassword() {
+    if (await this.checkPasswordRequirement()) throw new Error('Password change is still required. Please retry.');
   }
 }

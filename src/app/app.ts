@@ -49,6 +49,7 @@ export class App {
     return (
       this.store.isLoggedIn() &&
       !url.includes('/auth/') &&
+      !url.includes('/change-password') &&
       !url.includes('/onboarding') &&
       !url.includes('/platform-admin') &&
       !url.includes('/account-locked')

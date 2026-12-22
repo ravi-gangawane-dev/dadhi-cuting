@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { Database, ReportSummary, Tables } from './database.types';
+import { CustomerRow, Database, ReportSummary, Tables } from './database.types';
 
 @Injectable({ providedIn: 'root' })
 export class SalonDataService {
@@ -71,6 +71,22 @@ export class SalonDataService {
       p_from: from,
       p_to: to,
     })) as unknown as ReportSummary;
+  }
+  async employeeCustomers(salon: string): Promise<CustomerRow[]> {
+    const [initial, invoices] = await Promise.all([
+      this.searchEmployeeCustomers(salon),
+      this.rpc('employee_invoice_customers', { p_salon: salon }),
+    ]);
+    const rows = new Map(initial.map(row => [row.id, row]));
+    for (const row of invoices ?? [])
+      rows.set(row.id, { ...row, notes: '', gender: null, created_at: '', updated_at: '' });
+    return [...rows.values()];
+  }
+  async searchEmployeeCustomers(salon: string, search = '', offset = 0): Promise<CustomerRow[]> {
+    const rows = await this.rpc('employee_search_customers', {
+      p_salon: salon, p_search: search.slice(0, 100), p_offset: offset,
+    });
+    return (rows ?? []).map(row => ({ ...row, notes: '', gender: null, created_at: '', updated_at: '' }));
   }
   async customersPage(salon: string, search = '', page = 0, pageSize = 25, activeOnly = true) {
     const term = search.replace(/[%_(),.\\]/g, '').slice(0, 100);

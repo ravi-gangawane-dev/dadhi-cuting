@@ -1,0 +1,52 @@
+[
+  {
+    "text": "DADHICUTING",
+    "href": "/dashboard",
+    "visible": true
+  },
+  {
+    "text": "Dashboard",
+    "href": "/dashboard",
+    "visible": true
+  },
+  {
+    "text": "Employee Management",
+    "href": "/employees",
+    "visible": true
+  },
+  {
+    "text": "Service Management",
+    "href": "/catalog/services",
+    "visible": true
+  },
+  {
+    "text": "Role Management",
+    "href": "/settings/roles",
+    "visible": true
+  },
+  {
+    "text": "Settings",
+    "href": "/settings",
+    "visible": true
+  },
+  {
+    "text": "Authentication",
+    "href": "/settings?section=account",
+    "visible": true
+  },
+  {
+    "text": "DADHICUTING",
+    "href": "/dashboard",
+    "visible": false
+  },
+  {
+    "text": "Home",
+    "href": "/dashboard",
+    "visible": false
+  },
+  {
+    "text": "Clients",
+    "href": "/customers",
+    "visible": false
+  }
+]

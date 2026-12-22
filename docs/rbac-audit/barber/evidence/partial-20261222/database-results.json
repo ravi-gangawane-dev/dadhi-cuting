@@ -1,0 +1,95 @@
+{
+  "scope": "Disposable PGlite SQL with synthetic identities; no deployed Auth/API verification",
+  "results": [
+    {
+      "id": "ACT07",
+      "name": "Default employee creates own transaction with server prices",
+      "status": "PASS"
+    },
+    {
+      "id": "ACT19",
+      "name": "Limited customer creation works without raw customer access",
+      "status": "PASS"
+    },
+    {
+      "id": "ACT20",
+      "name": "Customer projection has no notes, gender or financial aggregates",
+      "status": "PASS"
+    },
+    {
+      "id": "ACT15",
+      "name": "Own partial/full payment and replay preserve exact balance",
+      "status": "PASS"
+    },
+    {
+      "id": "ACT17",
+      "name": "Discount denied by default and with record_services grant",
+      "status": "PASS"
+    },
+    {
+      "id": "POS02",
+      "name": "Colleague assignment denied even with all financial grants",
+      "status": "PASS"
+    },
+    {
+      "id": "POS04",
+      "name": "Own request replay stable; altered payload rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "ISOLATION",
+      "name": "Granted employee cannot read/pay colleague or foreign invoices",
+      "status": "PASS"
+    },
+    {
+      "id": "APPOINTMENTS",
+      "name": "Appointment grant stays scoped to assigned employee",
+      "status": "PASS"
+    },
+    {
+      "id": "CUSTOMER-GRANTS",
+      "name": "Existing broad grants cannot expose private customer notes",
+      "status": "PASS"
+    },
+    {
+      "id": "ARCHIVED",
+      "name": "Archived employee loses own operations and granted access",
+      "status": "PASS"
+    },
+    {
+      "id": "SUSPENDED",
+      "name": "Suspended membership loses default operations",
+      "status": "PASS"
+    },
+    {
+      "id": "CAPABILITIES",
+      "name": "Own/owner capability readback and revoke retain only role defaults",
+      "status": "PASS"
+    },
+    {
+      "id": "EXISTING-GRANTS",
+      "name": "Catalog and expense grants still enable/revoke their existing operations",
+      "status": "PASS"
+    },
+    {
+      "id": "DASH03",
+      "name": "Two transactions with five units aggregate as two visits",
+      "status": "PASS"
+    },
+    {
+      "id": "STAFF",
+      "name": "Owner and manager retain assignment, discount and payment authority",
+      "status": "PASS"
+    },
+    {
+      "id": "FEATURES",
+      "name": "Disabled services and customers reject writes",
+      "status": "PASS"
+    },
+    {
+      "id": "PRIVILEGES",
+      "name": "Anonymous callers cannot invoke customer RPCs",
+      "status": "PASS"
+    }
+  ]
+}

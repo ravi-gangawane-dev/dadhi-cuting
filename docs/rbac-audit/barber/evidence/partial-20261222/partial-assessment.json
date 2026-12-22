@@ -1,0 +1,2420 @@
+{
+  "generatedAt": "2026-12-22T16:51:41.744Z",
+  "plan": "docs/rbac-audit/barber/22-partial-permissions-fix-plan.md",
+  "scope": "39 PARTIAL rows from 10-partially-working-permissions.md; local evidence only unless live evidence states otherwise.",
+  "excludedItems": [
+    "CFG01",
+    "CFG02",
+    "CFG03",
+    "CFG05",
+    "CFG06",
+    "CFG07",
+    "CFG08",
+    "CFG09"
+  ],
+  "evidenceBoundary": "Disposable PGlite SQL, trusted-auth-write password simulation, and Angular browser with intercepted requests/synthetic Auth. Hosted Supabase Auth/HTTP/RLS/Storage and deployed migrations for these 39 rows were NOT verified. Historical audit and remediation evidence are unchanged.",
+  "regression": {
+    "selfServiceSql": {
+      "passed": 18,
+      "total": 18
+    },
+    "partialSql": {
+      "passed": 14,
+      "total": 14
+    },
+    "browser": {
+      "passed": 60,
+      "total": 60,
+      "modes": [
+        "desktop",
+        "mobile",
+        "granted"
+      ],
+      "pageErrors": 0
+    }
+  },
+  "summary": {
+    "assessments": 39,
+    "localStatus": {
+      "PASS": 38,
+      "PARTIAL": 1
+    },
+    "disposition": {
+      "LOCAL_FIXTURE_ONLY_LIVE_BLOCKED": 1,
+      "IN_SCOPE_FIXED_LOCALLY": 32,
+      "IN_SCOPE_FIXED_EXCLUDED_REMAINS": 5,
+      "UNRESOLVED_LOCAL_GAP_LIVE_BLOCKED": 1
+    },
+    "liveStatus": {
+      "BLOCKED": 39
+    },
+    "historicalPercentagesUnchanged": {
+      "verifiedRbacCompliancePercent": 30.69,
+      "permissionVerificationCoveragePercent": 80.2,
+      "formulaDenominator": 101
+    },
+    "historicalTotals": {
+      "PASS": 31,
+      "FAIL": 11,
+      "PARTIAL": 39,
+      "NOT IMPLEMENTED": 8,
+      "BLOCKED": 12,
+      "NOT TESTED": 0,
+      "NOT APPLICABLE": 0
+    },
+    "revisedScopeMetric": {
+      "note": "Separate local-only metric: excludes the 8 NOT IMPLEMENTED CFG items from the denominator; historical percentages above remain unchanged. Not a deployed/live compliance claim.",
+      "denominator": 93,
+      "localResolved": 80,
+      "localResolvedPercent": 86.02,
+      "localRemaining": 13
+    }
+  },
+  "assessments": [
+    {
+      "id": "ACT02",
+      "module": "Authentication",
+      "feature": "Logout",
+      "originalExpectation": "Allowed",
+      "originalLimitation": "Fixture clears both tabs and re-entry; real server session invalidation blocked",
+      "currentPolicy": "Local sign-out clears session storage and state; server refresh-token revocation is a separate scope that was not exercised against real Auth.",
+      "codeReferences": [
+        "src/app/core/services/salon-store.service.ts#logout",
+        "src/app/core/services/auth.service.ts#logout"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-logout",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-logout",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-logout",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": "Real refresh-session revocation and already-issued token lifetime not verified (live blocked).",
+      "excludedRequirement": null,
+      "disposition": "LOCAL_FIXTURE_ONLY_LIVE_BLOCKED",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT05",
+      "module": "Employee Management",
+      "feature": "Edit permitted personal information",
+      "originalExpectation": "Allowed",
+      "originalLimitation": "Own user_profiles update succeeds offline; UI save and real Auth profile flow not executed",
+      "currentPolicy": "Own user_profiles row readable/updatable; other users rows are hidden and rejected. Employee profile saves through /my/profile.",
+      "codeReferences": [
+        "src/app/core/services/salon-store.service.ts#updateProfile",
+        "src/app/features/employee-workspace/employee-profile.component.ts",
+        "202610240001_core.sql#profile_edit"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "own-profile-and-salon",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-ACT05-profile",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT05-profile",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT05-profile",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT09",
+      "module": "POS / Service Entry",
+      "feature": "View other employee transactions",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Default RLS works; record_services exposes colleagues records",
+      "currentPolicy": "Employee transaction, item and payment reads stay own-only with default role, every individual grant and all five grants combined.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_entry_scope",
+        "202612220001_employee_self_service.sql#employee_item_scope",
+        "202612220001_employee_self_service.sql#employee_payment_scope"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT15-POS06",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT13",
+      "module": "Billing",
+      "feature": "Generate and view own receipt",
+      "originalExpectation": "Allowed",
+      "originalLimitation": "Own invoice renders/print handler exists, but paid amount/balance are wrong; actual print dialog not executed",
+      "currentPolicy": "Own receipt shows unpaid/partial/paid amounts and remaining balance from own payments; print button invokes window.print (dialog not automated).",
+      "codeReferences": [
+        "src/app/features/payments/receipt/receipt.component.ts",
+        "src/app/features/payments/collect-payment/collect-payment.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-POS01-walkin",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-POS01-walkin",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-POS01-walkin",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": "Manual browser print dialog not executed.",
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT14",
+      "module": "Billing",
+      "feature": "View another employee invoice",
+      "originalExpectation": "Denied by default",
+      "originalLimitation": "Default receipt unavailable; granted receipt visible",
+      "currentPolicy": "Colleague and foreign-salon invoices/payments are hidden by RLS and direct receipt access shows no colleague data, with or without grants.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_payment_scope",
+        "src/app/core/services/salon-store.service.ts#getReceipt"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT18",
+      "module": "Pending Payments",
+      "feature": "Collect pending payments",
+      "originalExpectation": "Configurable",
+      "originalLimitation": "Default denied; broad grant permits colleague collection; no dedicated toggle and UI still denies",
+      "currentPolicy": "Adopted policy: employee collects only own invoices including own outstanding balances; colleague collection is denied even with record_services.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#record_payment",
+        "src/app/features/dashboard/dashboard.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-POS01-walkin",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-POS01-walkin",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-POS01-walkin",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": "Dedicated pending-payment collection toggle (CFG02) remains excluded.",
+      "disposition": "IN_SCOPE_FIXED_EXCLUDED_REMAINS",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT21",
+      "module": "Customer Management",
+      "feature": "Export customer database",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Customer UI denied; record_services returns all customer rows/notes, permitting equivalent extraction via API",
+      "currentPolicy": "No unauthorized bulk/sensitive customer export. Employee customer lookup is bounded to id, salon_id, full_name, phone, active; no notes, gender or staff spending data; raw customers are denied.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_customers",
+        "202612220002_employee_partial_controls.sql#employee_search_customers",
+        "src/app/core/data-access/salon-data.service.ts#employeeCustomers"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "customer-lookup-bounds",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-ACT20",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT20",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT20",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": "A pass is bounded access, not impossibility of copying readable names/phone numbers.",
+      "disposition": "IN_SCOPE_FIXED_EXCLUDED_REMAINS",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT23",
+      "module": "Service Management",
+      "feature": "View active services and prices",
+      "originalExpectation": "Allowed, active-only",
+      "originalLimitation": "Active catalog available but archived records also returned by database",
+      "currentPolicy": "Employee catalog reads return active services/categories only; archived services stay in historical invoice item snapshots and new bills reject archived services.",
+      "codeReferences": [
+        "202612220002_employee_partial_controls.sql#employee_active_services",
+        "src/app/features/services/add-service/add-service.component.ts#activeServices"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "catalog",
+            "status": "PASS"
+          },
+          {
+            "id": "staff-role-preservation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH09-POS02",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH09-POS02",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH09-POS02",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT27",
+      "module": "Reports & Analytics",
+      "feature": "View own performance",
+      "originalExpectation": "Allowed",
+      "originalLimitation": "Personal summary RPC works, full report route denied",
+      "currentPolicy": "Employee /my/performance is accessible and date-filtered with exact own revenue, transaction, service-unit and outstanding totals.",
+      "codeReferences": [
+        "src/app/features/employee-workspace/employee-performance.component.ts",
+        "src/app/app.routes.ts#my/performance"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-dates",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT28",
+      "module": "Reports & Analytics",
+      "feature": "View other employee performance",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Default isolated; broad grant expands report_summary",
+      "currentPolicy": "report_summary is RLS-scoped for employees: only own staff row and own revenue, unchanged by any grant combination.",
+      "codeReferences": [
+        "supabase/migrations/202610240002_operations.sql#report_summary",
+        "202612220001_employee_self_service.sql#employee_entry_scope"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT29",
+      "module": "Dashboard",
+      "feature": "View total salon revenue",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Default personal total; broad grant returns salon revenue",
+      "currentPolicy": "Employee report totals, charts, payment methods and staff rows exclude colleague revenue; foreign salon totals are empty.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_entry_scope",
+        "src/app/features/employee-workspace/employee-performance.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT33",
+      "module": "Appointments",
+      "feature": "Manage assigned appointments",
+      "originalExpectation": "Configurable",
+      "originalLimitation": "Broad grant enables writes and revokes them, but also covers colleagues and fixed-role UI does not reflect it",
+      "currentPolicy": "Existing manage_appointments grant is scoped to the caller: assigned reschedule/status/notes and own booking succeed; colleague/foreign rows and reassignment fail; revoke removes write access.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_appointment_scope",
+        "202610250006_staff_permissions.sql#perm_edit_appointments",
+        "src/app/core/services/salon-store.service.ts#canManageAppointments",
+        "src/app/features/appointments/appointments.component.html"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "appointment-assignment",
+            "status": "PASS"
+          },
+          {
+            "id": "appointments-granted-persist",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES06-revoke",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": "No separate rescheduling toggle (CFG04 decision); the existing grant is used.",
+      "disposition": "IN_SCOPE_FIXED_EXCLUDED_REMAINS",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT34",
+      "module": "Appointments",
+      "feature": "View other employees appointments",
+      "originalExpectation": "Denied by default",
+      "originalLimitation": "Default isolated; manage_appointments expands SELECT to colleagues",
+      "currentPolicy": "Default reads show only assigned appointments; manage_appointments adds own assigned write access but never reveals colleague bookings.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_appointment_scope",
+        "202612220001_employee_self_service.sql#perm_read_appointments"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "appointment-assignment",
+            "status": "PASS"
+          },
+          {
+            "id": "appointments-granted-persist",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT36",
+      "module": "Application Settings",
+      "feature": "Manage application settings",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Page and controls exposed; database write denied",
+      "currentPolicy": "Employees are redirected from /settings; settings write RPC/policies deny them. Receptionist/accountant keep account settings but cannot edit salon administration.",
+      "codeReferences": [
+        "src/app/app.routes.ts#settings",
+        "src/app/core/services/salon-store.service.ts#canAccess",
+        "202610240001_core.sql#salon_edit"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "privilege-escalation-denied",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT37",
+      "module": "Application Settings",
+      "feature": "Manage roles and permissions",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Role overview page exposed; own role/capability mutation denied",
+      "currentPolicy": "/settings/roles and Role Management navigation are owner-only; role and capability setters reject non-owners and direct salon_permissions writes are denied.",
+      "codeReferences": [
+        "src/app/app.routes.ts#settings/roles",
+        "src/app/core/services/salon-store.service.ts#canAccess",
+        "202610250001_platform_rbac.sql#set_member_role",
+        "202610250006_staff_permissions.sql#set_member_permission"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "privilege-escalation-denied",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-NAV01",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ACT39",
+      "module": "Reports & Analytics",
+      "feature": "Export salon financial reports",
+      "originalExpectation": "Denied",
+      "originalLimitation": "Report route denied, but granted report_summary exposes salon-wide data suitable for equivalent export",
+      "currentPolicy": "Reports/export route is denied to employees; underlying report data stays own-only so equivalent salon-wide export is not possible.",
+      "codeReferences": [
+        "src/app/app.routes.ts#reports",
+        "src/app/core/services/salon-store.service.ts#canAccess"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SAL01",
+      "module": "Salon Profile",
+      "feature": "Read-only business information",
+      "originalExpectation": "Allowed",
+      "originalLimitation": "Business row loads but dedicated profile route is owner-only",
+      "currentPolicy": "Read-only Salon information section on /my/profile shows approved business fields with no inputs; owner-only salon profile edit route stays closed.",
+      "codeReferences": [
+        "src/app/features/employee-workspace/employee-profile.component.ts",
+        "src/app/app.routes.ts#settings/salon"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "own-profile-and-salon",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-SAL01",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SAL01",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SAL01",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH05",
+      "module": "Dashboard",
+      "feature": "Own recent transactions",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Personal baseline; broad grant expands store records",
+      "currentPolicy": "Own recent transactions and dashboard totals refresh after own service/payment submission; colleague rows never appear.",
+      "codeReferences": [
+        "src/app/features/dashboard/dashboard.component.ts",
+        "src/app/core/services/salon-store.service.ts#refresh"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "dashboard-refresh-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH03",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH03",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH03",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT15-POS06",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT15-POS06",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH07",
+      "module": "Dashboard",
+      "feature": "Own revenue trends",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Personal invoker chart baseline; granted chart can include colleagues",
+      "currentPolicy": "Revenue trend uses own-only server chart for the selected salon-local period; grants do not widen it.",
+      "codeReferences": [
+        "src/app/features/dashboard/dashboard.component.ts#effect",
+        "src/app/features/dashboard/dashboard.component.ts#weekly"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-dates",
+            "status": "PASS"
+          },
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "dashboard-refresh-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT27-performance",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH08",
+      "module": "Dashboard",
+      "feature": "Own performance summary",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Default RLS summary works; grant breaks isolation",
+      "currentPolicy": "Personal summary totals use RLS-scoped report_summary for selected dates and refresh after writes; grants keep isolation.",
+      "codeReferences": [
+        "src/app/features/dashboard/dashboard.component.ts#metrics",
+        "src/app/core/services/salon-store.service.ts#refresh"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-dates",
+            "status": "PASS"
+          },
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "dashboard-refresh-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH03",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH03",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH03",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH10-range",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH10",
+      "module": "Dashboard",
+      "feature": "Personal date range controls dashboard metrics",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Range changes recent-entry filtering only; KPI and trend bindings remain fixed; source assessment",
+      "currentPolicy": "Today/Yesterday/7 Days/This Month drive KPIs, service unit count, transactions, collections, chart and recent rows using salon-local calendar dates with stale-response discard.",
+      "codeReferences": [
+        "src/app/features/dashboard/dashboard.component.ts#range",
+        "src/app/features/dashboard/dashboard.component.ts#effect"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-dates",
+            "status": "PASS"
+          },
+          {
+            "id": "dashboard-refresh-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH10-range",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH10-range",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH11",
+      "module": "Dashboard",
+      "feature": "Own commission only if enabled",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Own rate is always readable; estimate exists in profile, no visibility permission",
+      "currentPolicy": "Employee reads only own employee row including own commission rate; colleague rows are hidden; configurable visibility was not added.",
+      "codeReferences": [
+        "202610240001_core.sql#own_employee",
+        "src/app/features/employee-workspace/employee-profile.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "dashboard-refresh-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT27-performance",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT27-performance",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": "Commission visibility configuration (CFG03/CFG08 style) remains excluded; original configurable-visibility requirement not claimed.",
+      "disposition": "IN_SCOPE_FIXED_EXCLUDED_REMAINS",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH12",
+      "module": "Dashboard",
+      "feature": "No salon-wide payment collections returned",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Default no payment rows; granted RLS returns salon-wide payments even though store hides them",
+      "currentPolicy": "Employee payment reads/collections stay own-only under every grant; salon-wide payment rows are never returned.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_payment_scope",
+        "src/app/features/payments/payments-list/payments-list.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "dashboard-refresh-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH13",
+      "module": "Dashboard",
+      "feature": "No unauthorized dashboard export/control access",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Report link shown but route denied; granted report API remains overbroad",
+      "currentPolicy": "Dashboard quick actions and card links follow canAccess/feature entitlements; employee sees own performance/profile links, not salon report/staff/expense shortcuts.",
+      "codeReferences": [
+        "src/app/features/dashboard/dashboard.component.ts#quickActions",
+        "src/app/features/dashboard/dashboard.component.ts#reportRoute",
+        "src/app/features/dashboard/dashboard.component.html"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "DASH14",
+      "module": "Dashboard",
+      "feature": "No sensitive administrator statistics",
+      "originalExpectation": "Personal/authorized scope only",
+      "originalLimitation": "Default summary is RLS-scoped; broad grant exposes salon financial aggregates",
+      "currentPolicy": "Employee charts and aggregates exclude salon-wide financial statistics for default and granted states.",
+      "codeReferences": [
+        "src/app/features/dashboard/dashboard.component.ts#metrics",
+        "supabase/migrations/202610240002_operations.sql#report_summary"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "POS01",
+      "module": "POS / Service Entry",
+      "feature": "Default walk-in customer",
+      "originalExpectation": "Allowed with self ownership",
+      "originalLimitation": "Source defaults to cust_walkin; real employee POS unreachable",
+      "currentPolicy": "Employee POS defaults to walk-in customer; unpaid/partial/paid receipt flow saves customer_id null with server prices and survives reload.",
+      "codeReferences": [
+        "src/app/features/services/add-service/add-service.component.ts#selectedCustomerId",
+        "src/app/features/payments/collect-payment/collect-payment.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-POS01-walkin",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-POS01-walkin",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-POS01-walkin",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "CFG04",
+      "module": "Configurable Permissions",
+      "feature": "Reschedule assigned appointments",
+      "originalExpectation": "Owner-configurable scoped option",
+      "originalLimitation": "No assigned-only option; broad manage_appointments exists",
+      "currentPolicy": "Adopted policy: existing manage_appointments grant with assigned-only scope covers rescheduling; grant/revoke match UI controls and the server.",
+      "codeReferences": [
+        "src/app/core/services/salon-store.service.ts#canManageAppointments",
+        "src/app/features/appointments/appointments.component.ts#saveReschedule"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "appointment-assignment",
+            "status": "PASS"
+          },
+          {
+            "id": "appointments-granted-persist",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES06-revoke",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": "Separate rescheduling toggle was not introduced (plan boundary).",
+      "disposition": "IN_SCOPE_FIXED_EXCLUDED_REMAINS",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "CFG10",
+      "module": "Configurable Permissions",
+      "feature": "Existing five capabilities enable/revoke/persist/audit",
+      "originalExpectation": "Effective and audited",
+      "originalLimitation": "All five persist and revoke offline with audit logs; UI readback and role alignment fail",
+      "currentPolicy": "All five capabilities grant/revoke with audit rows; owner UI readback loads saved keys; employee UI updates on focus within the refresh window and server denies after revoke.",
+      "codeReferences": [
+        "202610250006_staff_permissions.sql",
+        "src/app/features/settings/roles/roles.component.ts",
+        "src/app/core/services/salon-store.service.ts#refreshAccess"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES06-revoke",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": "Live Supabase Auth/PostgREST grant propagation not verified.",
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "NAV02",
+      "module": "Navigation",
+      "feature": "Hide restricted navigation and quick actions",
+      "originalExpectation": "Scoped consistent access",
+      "originalLimitation": "Restricted money links hidden in sidebar, but role/settings pages and dashboard action links remain",
+      "currentPolicy": "Desktop sidebar, mobile drawer and dashboard shortcuts share canAccess plus feature entitlement checks; restricted money/settings links hidden for employees.",
+      "codeReferences": [
+        "src/app/shared/components/app-sidebar/app-sidebar.component.ts#visibleItems",
+        "src/app/shared/components/more-menu-sheet/more-menu-sheet.component.ts#visibleMenuItems",
+        "src/app/features/dashboard/dashboard.component.ts#quickActions"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH13-links",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "NAV03",
+      "module": "Navigation",
+      "feature": "Direct restricted route guards",
+      "originalExpectation": "Scoped consistent access",
+      "originalLimitation": "Expenses/closing/platform guarded; administrative settings/roles unguarded",
+      "currentPolicy": "Direct URL, refresh and back navigation run authGuard (access/roles) and featureGuard (entitlement, fail closed) with consistent rules.",
+      "codeReferences": [
+        "src/app/core/services/auth.guard.ts",
+        "src/app/core/services/feature.guard.ts",
+        "src/app/app.routes.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-SES08-role-change",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES08-role-change",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES08-role-change",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "NAV05",
+      "module": "Navigation",
+      "feature": "Desktop/mobile permission parity",
+      "originalExpectation": "Scoped consistent access",
+      "originalLimitation": "Tested direct-route outcomes agree; desktop/menu presentation differs and full drawer interaction was not executed",
+      "currentPolicy": "Desktop and mobile menus derive from the same employeeNavigation / canAccess filter; desktop and mobile browser modes pass the same route and menu checks.",
+      "codeReferences": [
+        "src/app/core/services/employee-navigation.ts",
+        "src/app/shared/components/app-sidebar/app-sidebar.component.ts",
+        "src/app/shared/components/more-menu-sheet/more-menu-sheet.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "NAV06",
+      "module": "Navigation",
+      "feature": "Login updates navigation for employee",
+      "originalExpectation": "Scoped consistent access",
+      "originalLimitation": "Employee state renders after fixture login; resulting menu still violates requested model",
+      "currentPolicy": "Fresh login and session restoration load memberships, role, grants and active employee mapping together before rendering the employee workspace menu.",
+      "codeReferences": [
+        "src/app/core/services/salon-store.service.ts#ensureLoaded",
+        "src/app/shared/components/app-sidebar/app-sidebar.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-login",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-login",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-login",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-NAV01",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-NAV01",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SES03",
+      "module": "Authentication",
+      "feature": "First-login password change",
+      "originalExpectation": "Secure identity/session behavior",
+      "originalLimitation": "Dashboard hint and update handler exist; metadata flag is not mandatory enforcement; real password update blocked",
+      "currentPolicy": "Protected server password_requirements state gates all public salon tables and role/permission helpers; only trusted Auth password updates clear it; /change-password is the only business route until completed.",
+      "codeReferences": [
+        "202612220002_employee_partial_controls.sql#password_requirements",
+        "src/app/core/services/auth.guard.ts",
+        "src/app/features/employee-workspace/required-password.component.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "password-protected-state",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-SES03-password",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES03-password",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES03-password",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": "Transitions simulated through trusted SQL writes, not real Supabase Auth.",
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SES05",
+      "module": "Authentication",
+      "feature": "Archived/deactivated employee rejection",
+      "originalExpectation": "Secure identity/session behavior",
+      "originalLimitation": "Membership suspension blocks DB; archive does not block grants; suspended fixture routes to onboarding",
+      "currentPolicy": "Archived employees and suspended memberships lose all reads/writes across all five grants; active session clears caches and routes to /account-locked.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql#employee_active",
+        "src/app/core/services/salon-store.service.ts#ensureLoaded",
+        "src/app/core/services/auth.guard.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "archived-suspended-all-grants",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-SES05-archived",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES05-archived",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES05-archived",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SES06",
+      "module": "Authentication",
+      "feature": "Permission changes during active sessions",
+      "originalExpectation": "Secure identity/session behavior",
+      "originalLimitation": "Offline current-claim DB rechecks grants; frontend role cache does not react to external permission changes without reload; live test blocked",
+      "currentPolicy": "Bounded access refresh: auth events, window focus, salon switch and 1-minute timer coalesce one request; membership/role/grants/employee status reload together; capability-read failure clears caches and fails closed; server enforces immediately.",
+      "codeReferences": [
+        "src/app/core/services/salon-store.service.ts#refreshAccess",
+        "src/app/core/services/feature-access.service.ts",
+        "src/app/core/services/feature.guard.ts"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES06-revoke",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-SES08-role-change",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES08-role-change",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES08-role-change",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": "Live realtime change notification and failed-refresh UI not exercised in a hosted environment.",
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SES07",
+      "module": "Authentication",
+      "feature": "Multiple browser tabs",
+      "originalExpectation": "Secure identity/session behavior",
+      "originalLimitation": "Fixture session restore and logout propagate; real refresh/revocation races blocked",
+      "currentPolicy": "Local logout and re-entry are covered; real Auth session restore, refresh races and cross-tab propagation require isolated hosted sessions.",
+      "codeReferences": [
+        "src/app/core/services/auth.service.ts#onAuthStateChange",
+        "src/app/core/services/salon-store.service.ts#constructor"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-logout",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-logout",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-logout",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": "Multi-tab propagation/refresh races not re-executed this run; only historical fixture session evidence exists (evidence/sanitized-logs/session-results.json); real Auth sessions unavailable.",
+      "excludedRequirement": null,
+      "disposition": "UNRESOLVED_LOCAL_GAP_LIVE_BLOCKED",
+      "localStatus": "PARTIAL",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SES08",
+      "module": "Authentication",
+      "feature": "Role changes",
+      "originalExpectation": "Secure identity/session behavior",
+      "originalLimitation": "Next DB query uses changed role; real active UI refresh behavior blocked",
+      "currentPolicy": "Role change during an active session refreshes on focus, clears old menus/data, blocks the now-forbidden report route and shows the new role menu without a manual reload.",
+      "codeReferences": [
+        "src/app/core/services/salon-store.service.ts#refreshAccess",
+        "src/app/core/services/salon-store.service.ts#canAccess"
+      ],
+      "localEvidence": {
+        "sqlTests": [],
+        "browserTests": [
+          {
+            "id": "desktop-SES08-role-change",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-SES08-role-change",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-SES08-role-change",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "SES09",
+      "module": "Authentication",
+      "feature": "Prevent unauthorized privilege escalation",
+      "originalExpectation": "Secure identity/session behavior",
+      "originalLimitation": "Own role/capability setters deny; broad grants enable cross-employee operation scope escalation",
+      "currentPolicy": "Role, membership and capability setters remain owner-only; employee direct writes/upserts/deletes are denied; grants cannot escalate to colleague scope or owner role.",
+      "codeReferences": [
+        "202610250001_platform_rbac.sql#set_member_role",
+        "202610250006_staff_permissions.sql#set_member_permission",
+        "202612220001_employee_self_service.sql"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "appointments-granted-persist",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "archived-suspended-all-grants",
+            "status": "PASS"
+          },
+          {
+            "id": "privilege-escalation-denied",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-DASH13-links",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-DASH13-links",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    },
+    {
+      "id": "ISO01",
+      "module": "Data Isolation",
+      "feature": "Cross-employee financial isolation",
+      "originalExpectation": "Denied outside authorized scope",
+      "originalLimitation": "Default isolation passes, scoped grant tests fail",
+      "currentPolicy": "Own/colleague/foreign-salon reads and writes are isolated for default, individual-grant and combined-grant employee states; own operations and staff roles still work.",
+      "codeReferences": [
+        "202612220001_employee_self_service.sql",
+        "202612220002_employee_partial_controls.sql",
+        "supabase/migrations/202610240001_core.sql"
+      ],
+      "localEvidence": {
+        "sqlTests": [
+          {
+            "id": "appointments-granted-persist",
+            "status": "PASS"
+          },
+          {
+            "id": "report-grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "grants-individually",
+            "status": "PASS"
+          },
+          {
+            "id": "grant-isolation",
+            "status": "PASS"
+          },
+          {
+            "id": "archived-suspended-all-grants",
+            "status": "PASS"
+          }
+        ],
+        "browserTests": [
+          {
+            "id": "desktop-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-personal-routes",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-ACT20",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-ACT20",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-ACT20",
+            "status": "PASS"
+          },
+          {
+            "id": "desktop-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "mobile-CFG10-CFG04-ui",
+            "status": "PASS"
+          },
+          {
+            "id": "granted-CFG10-CFG04-ui",
+            "status": "PASS"
+          }
+        ],
+        "evidenceFiles": [
+          "evidence/partial-20261222/partial-database-results.json",
+          "evidence/partial-20261222/database-results.json",
+          "evidence/partial-20261222/browser-results.json"
+        ],
+        "evidenceClass": "fixture",
+        "scope": "Disposable PGlite SQL with synthetic identity claims and Angular UI with intercepted requests/synthetic Auth; not hosted HTTP/RLS verification."
+      },
+      "liveEvidence": {
+        "status": "BLOCKED",
+        "note": "BLOCKED — no isolated hosted Supabase project/accounts were authorized; local PGlite and intercepted Angular evidence only"
+      },
+      "unresolvedGap": null,
+      "excludedRequirement": null,
+      "disposition": "IN_SCOPE_FIXED_LOCALLY",
+      "localStatus": "PASS",
+      "liveStatus": "BLOCKED"
+    }
+  ]
+}

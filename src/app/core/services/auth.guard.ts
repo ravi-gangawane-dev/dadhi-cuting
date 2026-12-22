@@ -8,6 +8,9 @@ export const authGuard: CanActivateFn = async (route) => {
   const router = inject(Router);
   try {
     await store.ensureLoaded();
+    if (store.auth.mustChangePassword())
+      return route.data['password-change'] ? true : router.createUrlTree(['/change-password']);
+    if (route.data['password-change']) return router.createUrlTree(['/dashboard']);
     // Platform administrators live in their own portal and never in a salon.
     // A failed admin verdict must not block salon access: the portal guard
     // still fails closed when the verdict is left undetermined.
@@ -17,14 +20,15 @@ export const authGuard: CanActivateFn = async (route) => {
         ? router.createUrlTree(['/platform-admin/mfa'])
         : router.createUrlTree(['/platform-admin']);
     }
+    if (store.accountSuspended())
+      return route.data['account-locked'] ? true : router.createUrlTree(['/account-locked']);
     // Signed-in accounts that have no salon yet must finish onboarding first.
     if (store.needsOnboarding()) {
       return route.data['onboarding'] ? true : router.createUrlTree(['/onboarding']);
     }
-    if (store.accountSuspended()) {
-      return route.data['account-locked'] ? true : router.createUrlTree(['/account-locked']);
-    }
     if (route.data['onboarding']) return router.createUrlTree(['/dashboard']);
+    const access = route.data['access'] as string | undefined;
+    if (access && !store.canAccess(access)) return router.createUrlTree(['/dashboard']);
     const roles = route.data['roles'] as string[] | undefined;
     return !roles || roles.includes(store.currentUser().role)
       ? true
